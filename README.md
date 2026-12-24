@@ -6,16 +6,16 @@ A 79-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Tr
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.3.2`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.4.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.3.2-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizon-builders-1.3.2-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.2.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizoncore-1.2.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.3.2-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizon-builders-1.3.2-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.3.2-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/builders-qol-datapack-1.3.2-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.2.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.4.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizon-builders-1.4.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.3.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizoncore-1.3.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.4.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizon-builders-1.4.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.4.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/builders-qol-datapack-1.4.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.3.0.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.2.0.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.3.0.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
@@ -23,7 +23,7 @@ Direct one-click downloads for **`v1.3.2`** (Minecraft **26.3** • NeoForge **`
 | **Tome of Enchantment Mastery** | Craftable upgrade tome (Book + 4 Lapis + 2 Amethyst Shards + 2 Gold Ingots). Combine in an **Anvil** or hold an enchanted item/book in your **offhand + Right-Click** to upgrade **every non-max enchantment by +1 level (up to MAX)** for a fair capped XP cost (4 levels/enchant, max 16). |
 | **Material Compass** | Anti-X-Ray prospecting compass (Compass + 4 Copper + 4 Amethyst Shards). **Sneak + Right-Click any block** to attune to *any* vanilla or modded material (ores auto-pair stone & deepslate variants), **Sneak + Right-Click in air** to cycle 16 built-in presets, and **Right-Click** to scan loaded chunks (64-block radius) with an animated 32-frame needle lock, action-bar distance/heading/elevation, and subtle guide particles. |
 | **Guild Trading Hall Charter** | Craftable blueprint scroll (2 Logs + Paper + 2 Bookshelves + Emerald Block + 3 Stone Bricks). **Sneak + Right-Click** ground to preview the `11×15` footprint with corner beacons; **Right-Click** to construct a mob-proof, lantern-lit **8-Stall Covered Trading Hall** facing your direction—complete with workstations, trapdoor locks, Village Bell, chests, anvil, crafting table, and a central emerald pedestal ready for your **Trading Post**! |
-| **Extreme Gear Hoverboards** | Sonic Riders–inspired 3D hoverboards in 3 tiers (**Blue Star**, **Amethyst Surge**, **Hyper Nova**) with an **Air Gauge**, **Ctrl + W Air Boost Dash**, water-skimming (**lava-skimming + Fire Resistance** on Hyper Nova), dynamic banking/pitching, **Space Air Jump** with **`★ EXTREME TRICK! +AIR ★`** landings to refill Air, and auto-pack-up on **Shift** dismount. |
+| **Extreme Gear Hoverboards** | Sonic Riders–inspired 3D hoverboards in 3 tiers (**Blue Star**, **Amethyst Surge**, **Hyper Nova**) with a **custom standing surfer stance** (sideways Extreme Gear posture, synced carve banking & boost speed-tuck—no sitting pose!), an **Air Gauge**, **Ctrl + W Air Boost Dash**, water-skimming (**lava-skimming + Fire Resistance** on Hyper Nova), **Space Air Jump** with **`★ EXTREME TRICK! +AIR ★`** landings to refill Air, and auto-pack-up on **Shift** dismount. |
 | **Compressed Air Cells** | Craftable copper/wind/amethyst refills (4 per craft) that restore **+65 Air** mid-ride or when held in your offhand. |
 | **Builder's QoL Recipes (61)** | Automatically loaded in every world & server: craft 2 slabs back into full blocks (all vanilla woods including 26.3 **Poplar**, stones, copper, bricks, etc.), renewable/easier **Calcite**, **Tuff**, **Blackstone**, **Clay Balls**, Stonecutter **Cobble → Gravel → Sand**, reversible **Quartz / Amethyst / Wool → String**, bulk **Logs → Chests / Sticks / Hopper**, and **Rotten Flesh → Leather**. |
 

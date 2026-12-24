@@ -19,9 +19,12 @@ import net.neoforged.neoforge.common.NeoForge;
 public class HorizonCoreClient {
     public HorizonCoreClient(IEventBus modEventBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        HoverboardRiderClient hoverboardRiderClient = new HoverboardRiderClient();
         modEventBus.addListener(this::registerRenderers);
+        modEventBus.addListener(hoverboardRiderClient::onRegisterRenderStateModifiers);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryClient());
+        NeoForge.EVENT_BUS.register(hoverboardRiderClient);
     }
 
     private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

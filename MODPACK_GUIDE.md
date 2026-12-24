@@ -1,10 +1,10 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.3.2`), a 79-mod exploration, building, tech, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.4.0`), a 79-mod exploration, building, tech, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.2.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.3.0.jar`)
 
 ### Max-Level Enchantment Visualizer & Tome of Enchantment Mastery
 - **Instant Visual Clarity (Client + Server)**:
@@ -34,16 +34,16 @@ Welcome to **Horizon Builders** (`v1.3.2`), a 79-mod exploration, building, tech
   - Pairs directly with **Easy Villagers** (pick villagers up in your inventory and drop them straight into stalls!) and **Trade Cycling** (1-click trade reroll button in the trade UI).
 
 ### Sonic Riders–Style Extreme Gear Hoverboards (3 Tiers!)
-Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders Air Gauge physics**:
+Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing surfer stance & Air Gauge physics**:
 - **Blue Star** *(Starter)* — Lapis Block + Iron Block + 2 Copper Ingots + 2 Wind Charges. 100 Air, fast terrain glide, **water-skimming**, cyan slipstream trail.
 - **Amethyst Surge** *(Mid-Game)* — Blue Star + Amethyst Block + 2 Diamonds + 2 Compressed Air Cells. 150 Air, higher speed & jump height, bigger trick refills, violet electric trail.
 - **Hyper Nova** *(Endgame)* — Amethyst Surge + Gold Block + 2 Netherite Ingots + 2 Blaze Rods. 220 Air, blazing boost speed, **water & lava skimming + Fire Resistance**, golden solar trail.
 - **Compressed Air Cell** — 3 Copper Ingots + 1 Wind Charge + 1 Amethyst Shard → 4 Cells. Right-click while riding (or with board in offhand) to refill **+65 Air** mid-run!
 - **Controls**:
-  - **Right-Click board** → Deploy & mount instantly.
-  - **WASD** → Accelerate, brake, and carve/drift into turns (3D board banks dynamically!).
+  - **Right-Click board** → Deploy & hop on in a **standing sideways Extreme Gear stance** (boots planted flush on the deck!).
+  - **WASD** → Accelerate, brake, and carve/drift into turns (both you and the 3D board bank smoothly into turns!).
   - **Space** → **Air Jump** off ramps and hills. Land jumps cleanly to trigger **`★ EXTREME TRICK! +AIR ★`** and refill your Air Gauge!
-  - **Ctrl (Sprint) + W** → **Sonic Riders Air Boost Dash** (burst speed + slipstream wind trail).
+  - **Ctrl (Sprint) + W** → **Sonic Riders Air Boost Dash** (forward speed-tuck + burst speed + slipstream wind trail).
   - **Shift** → Dismount & automatically scoop your hoverboard back into your inventory (Air preserved!).
 
 ### Builder's QoL Recipes (61 Recipes — Auto-Loaded in All Worlds)

@@ -144,9 +144,14 @@ public class HoverboardEntity extends Entity {
     }
 
     @Override
+    public boolean shouldRiderSit() {
+        return false;
+    }
+
+    @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        // Rider stands slightly elevated atop the hoverboard deck
-        return new Vec3(0.0D, 0.34D * scale, 0.0D);
+        // Avatar vehicle attachment subtracts 0.60D, so 0.85D places standing boots flush on top of the 0.25D board deck
+        return new Vec3(0.0D, 0.85D * scale, 0.0D);
     }
 
     @Override
