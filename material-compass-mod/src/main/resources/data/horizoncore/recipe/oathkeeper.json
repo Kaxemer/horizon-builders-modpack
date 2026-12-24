@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "QSQ",
+    "DKD",
+    "APA"
+  ],
+  "key": {
+    "Q": "minecraft:quartz_block",
+    "S": "minecraft:sea_lantern",
+    "D": "minecraft:diamond",
+    "K": "horizoncore:kingdom_key",
+    "A": "minecraft:amethyst_block",
+    "P": "horizoncore:paopu_fruit"
+  },
+  "result": {
+    "id": "horizoncore:oathkeeper",
+    "count": 1
+  }
+}

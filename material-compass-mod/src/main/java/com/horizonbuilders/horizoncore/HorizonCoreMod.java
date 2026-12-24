@@ -5,8 +5,11 @@ import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
+import com.horizonbuilders.horizoncore.item.KeybladeItem;
+import com.horizonbuilders.horizoncore.item.KeybladeType;
 import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
+import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
@@ -82,6 +85,48 @@ public class HorizonCoreMod {
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
     );
 
+    // Kingdom Hearts Keyblade & Synthesis Suite
+    public static final DeferredItem<KeybladeItem> KINGDOM_KEY = ITEMS.registerItem(
+            "kingdom_key",
+            props -> new KeybladeItem(KeybladeType.KINGDOM_KEY, props),
+            props -> props.rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<KeybladeItem> OATHKEEPER = ITEMS.registerItem(
+            "oathkeeper",
+            props -> new KeybladeItem(KeybladeType.OATHKEEPER, props),
+            props -> props.rarity(Rarity.RARE)
+    );
+
+    public static final DeferredItem<KeybladeItem> OBLIVION = ITEMS.registerItem(
+            "oblivion",
+            props -> new KeybladeItem(KeybladeType.OBLIVION, props),
+            props -> props.rarity(Rarity.RARE).fireResistant()
+    );
+
+    public static final DeferredItem<KeybladeItem> ULTIMA_WEAPON = ITEMS.registerItem(
+            "ultima_weapon",
+            props -> new KeybladeItem(KeybladeType.ULTIMA_WEAPON, props),
+            props -> props.rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<Item> ORICHALCUM_PLUS = ITEMS.registerItem(
+            "orichalcum_plus",
+            Item::new,
+            props -> props.stacksTo(16)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<PaopuFruitItem> PAOPU_FRUIT = ITEMS.registerItem(
+            "paopu_fruit",
+            PaopuFruitItem::new,
+            props -> props.stacksTo(16).rarity(Rarity.RARE)
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<HoverboardEntity>> HOVERBOARD_ENTITY =
             ENTITIES.registerEntityType(
                     "hoverboard",
@@ -104,6 +149,12 @@ public class HorizonCoreMod {
                         output.accept(MATERIAL_COMPASS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
                         output.accept(MASTERY_TOME.get());
+                        output.accept(KINGDOM_KEY.get());
+                        output.accept(OATHKEEPER.get());
+                        output.accept(OBLIVION.get());
+                        output.accept(ULTIMA_WEAPON.get());
+                        output.accept(ORICHALCUM_PLUS.get());
+                        output.accept(PAOPU_FRUIT.get());
                         output.accept(BLUE_STAR_BOARD.get());
                         output.accept(AMETHYST_SURGE_BOARD.get());
                         output.accept(HYPER_NOVA_BOARD.get());

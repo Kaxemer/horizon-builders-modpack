@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DGD",
+    "ANA",
+    "DGD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_block",
+    "A": "minecraft:amethyst_block",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "horizoncore:orichalcum_plus",
+    "count": 1
+  }
+}

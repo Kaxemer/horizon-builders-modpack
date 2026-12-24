@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ODO",
+    "LSU",
+    "ODO"
+  ],
+  "key": {
+    "O": "horizoncore:orichalcum_plus",
+    "D": "minecraft:diamond_block",
+    "L": "horizoncore:oathkeeper",
+    "S": "minecraft:nether_star",
+    "U": "horizoncore:oblivion"
+  },
+  "result": {
+    "id": "horizoncore:ultima_weapon",
+    "count": 1
+  }
+}

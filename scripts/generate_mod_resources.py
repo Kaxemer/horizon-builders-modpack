@@ -363,6 +363,205 @@ def main() -> None:
         {"model": {"type": "minecraft:model", "model": "horizoncore:item/mastery_tome"}},
     )
 
+    # 3d. Kingdom Hearts Keyblade & Synthesis Suite (4 Keyblades + Orichalcum+ + Paopu Fruit)
+    def write_sprite(name: str, pat: list[str], pal: dict[str, tuple[int, int, int, int]], parent: str = "minecraft:item/generated") -> None:
+        assert len(pat) == 16 and all(len(r) == 16 for r in pat), f"Bad sprite dims for {name}"
+        rows = [[pal[ch] for ch in r] for r in pat]
+        write_png(tex_dst / f"{name}.png", 16, 16, rows)
+        write_json(
+            ASSETS / "models" / "item" / f"{name}.json",
+            {"parent": parent, "textures": {"layer0": f"horizoncore:item/{name}"}},
+        )
+        write_json(
+            ASSETS / "items" / f"{name}.json",
+            {"model": {"type": "minecraft:model", "model": f"horizoncore:item/{name}"}},
+        )
+
+    # Kingdom Key (gold guard, blue hilt, silver blade, crown key teeth, silver Mickey keychain)
+    kk_pal = {
+        ".": T,
+        "O": (36, 36, 48, 255),
+        "S": (222, 232, 244, 255),
+        "s": (152, 166, 184, 255),
+        "G": (255, 210, 56, 255),
+        "g": (198, 146, 26, 255),
+        "B": (46, 118, 224, 255),
+    }
+    write_sprite("kingdom_key", [
+        "...........OOO..",
+        "..........OSSO..",
+        ".........OSsSO..",
+        "........OSsSGO..",
+        ".......OSsS.O...",
+        "......OSsS.O....",
+        ".....OSsSO......",
+        "....OSsSO.......",
+        "..GGOSsO........",
+        ".GgGGSO.........",
+        ".GBBGG..........",
+        ".GgBGG..........",
+        "..GGGg..........",
+        ".O..s...........",
+        "OsO.............",
+        ".O..............",
+    ], kk_pal, "minecraft:item/handheld")
+
+    # Oathkeeper (radiant white/silver & sky-blue angelic wings + golden Paopu hilt)
+    ok_pal = {
+        ".": T,
+        "O": (44, 58, 84, 255),
+        "W": (248, 252, 255, 255),
+        "C": (118, 232, 255, 255),
+        "B": (56, 152, 232, 255),
+        "G": (255, 224, 88, 255),
+    }
+    write_sprite("oathkeeper", [
+        "..........OOOO..",
+        ".........OWCCWO.",
+        "........OWC..CO.",
+        ".......OWCBWWO..",
+        "......OWCWO.....",
+        ".....OWCWO......",
+        "....OWCWO.......",
+        "...OWCWO........",
+        ".CWWCWO.........",
+        "CWGGCWO.........",
+        "CWGWGC..........",
+        ".CWGGC..........",
+        "..CWWC..........",
+        ".G..C...........",
+        "GGG.............",
+        ".G..............",
+    ], ok_pal, "minecraft:item/handheld")
+
+    # Oblivion (obsidian-black & deep violet bat-wing blade + crimson core)
+    ob_pal = {
+        ".": T,
+        "O": (20, 14, 28, 255),
+        "D": (48, 34, 68, 255),
+        "P": (152, 64, 228, 255),
+        "R": (224, 42, 74, 255),
+        "S": (146, 138, 164, 255),
+    }
+    write_sprite("oblivion", [
+        "..........OOOO..",
+        ".........ODPPDO.",
+        "........ODP.RPO.",
+        ".......ODPR.DO..",
+        "......ODPDO.....",
+        ".....ODPDO......",
+        "....ODPDO.......",
+        "...ODPDO........",
+        ".PDDPDO.........",
+        "PDDRPDO.........",
+        "PDRDRP..........",
+        ".PDDPP..........",
+        "..PDDP..........",
+        ".S..P...........",
+        "OSO.............",
+        ".S..............",
+    ], ob_pal, "minecraft:item/handheld")
+
+    # Ultima Weapon (luminous cyan-gold-crimson intricate synthesis Keyblade)
+    uw_pal = {
+        ".": T,
+        "O": (36, 22, 58, 255),
+        "C": (96, 246, 255, 255),
+        "W": (246, 252, 255, 255),
+        "G": (255, 214, 64, 255),
+        "R": (236, 56, 108, 255),
+        "M": (204, 110, 255, 255),
+    }
+    write_sprite("ultima_weapon", [
+        ".........OOOOO..",
+        "........OCWGCWO.",
+        ".......OCWG.GCO.",
+        "......OCWGRGWO..",
+        ".....OCWGCO.....",
+        "....OCWGCO......",
+        "...OCWGCO.......",
+        "..GCWGCO........",
+        ".GRCWGO.........",
+        "GRMGWGO.........",
+        "GRMGRG..........",
+        ".GRGGG..........",
+        "..GGGG..........",
+        ".M..G...........",
+        "MCM.............",
+        ".M..............",
+    ], uw_pal, "minecraft:item/handheld")
+
+    # Orichalcum+ (radiant magenta-gold-cyan synthesis crystal)
+    op_pal = {
+        ".": T,
+        "O": (54, 18, 66, 255),
+        "M": (236, 78, 212, 255),
+        "L": (255, 168, 242, 255),
+        "W": (255, 244, 255, 255),
+        "G": (255, 216, 76, 255),
+        "C": (96, 236, 255, 255),
+    }
+    write_sprite("orichalcum_plus", [
+        ".......OO.......",
+        "......OGGO......",
+        ".....OMLLMO.....",
+        "....OMLWWLMO....",
+        "...OMLWCCWLMO...",
+        "..OGMLWCCWLMGO..",
+        "..OGMLLWWLLMGO..",
+        "...OMMMMMMMMO...",
+        "...OMMGGGGMMO...",
+        "....OMMGGMMO....",
+        "....OMMMMMMO....",
+        ".....OMLLMO.....",
+        "......OMMO......",
+        ".......OO.......",
+        "................",
+        "................",
+    ], op_pal)
+
+    # Paopu Fruit (iconic golden 5-pointed Destiny Islands star fruit)
+    pf_pal = {
+        ".": T,
+        "O": (122, 74, 14, 255),
+        "G": (255, 214, 48, 255),
+        "L": (255, 244, 134, 255),
+        "D": (224, 158, 22, 255),
+        "E": (52, 168, 64, 255),
+    }
+    write_sprite("paopu_fruit", [
+        ".......EE.......",
+        "......OEEO......",
+        "......OGGO......",
+        ".....OGLLGO.....",
+        ".....OGLLGO.....",
+        ".OOOOGGLLGGOOOO.",
+        "OGGLLLLLLLLLLGGO",
+        ".ODGGLLLLLLGGDO.",
+        "..OODGGLLGGDOO..",
+        "....ODGGGGDO....",
+        "...ODGGDDGGDO...",
+        "...OGGDOODGGO...",
+        "..OGGDO..ODGGO..",
+        "..OODO....ODOO..",
+        "................",
+        "................",
+    ], pf_pal)
+
+    # Register all 4 Keyblades in #minecraft:swords for Better Combat & native sword enchantments!
+    write_json(
+        MOD_RES / "data" / "minecraft" / "tags" / "item" / "swords.json",
+        {
+            "replace": False,
+            "values": [
+                "horizoncore:kingdom_key",
+                "horizoncore:oathkeeper",
+                "horizoncore:oblivion",
+                "horizoncore:ultima_weapon",
+            ],
+        },
+    )
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
@@ -371,6 +570,12 @@ def main() -> None:
             "item.horizoncore.material_compass": "Material Compass",
             "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
             "item.horizoncore.mastery_tome": "Tome of Enchantment Mastery",
+            "item.horizoncore.kingdom_key": "Kingdom Key",
+            "item.horizoncore.oathkeeper": "Oathkeeper",
+            "item.horizoncore.oblivion": "Oblivion",
+            "item.horizoncore.ultima_weapon": "Ultima Weapon",
+            "item.horizoncore.orichalcum_plus": "Orichalcum+",
+            "item.horizoncore.paopu_fruit": "Paopu Fruit",
             "item.horizoncore.blue_star_board": "Blue Star Hoverboard",
             "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
             "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
@@ -419,6 +624,83 @@ def main() -> None:
                 "G": "minecraft:gold_ingot",
             },
             "result": {"id": "horizoncore:mastery_tome", "count": 1},
+        },
+        "paopu_fruit": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": ["SGS", "GAG", "SGS"],
+            "key": {
+                "S": "minecraft:sugar",
+                "G": "minecraft:glow_berries",
+                "A": "minecraft:golden_apple",
+            },
+            "result": {"id": "horizoncore:paopu_fruit", "count": 1},
+        },
+        "orichalcum_plus": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": ["DGD", "ANA", "DGD"],
+            "key": {
+                "D": "minecraft:diamond",
+                "G": "minecraft:gold_block",
+                "A": "minecraft:amethyst_block",
+                "N": "minecraft:netherite_ingot",
+            },
+            "result": {"id": "horizoncore:orichalcum_plus", "count": 1},
+        },
+        "kingdom_key": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": [" II", "ASI", "GL "],
+            "key": {
+                "I": "minecraft:iron_ingot",
+                "A": "minecraft:amethyst_shard",
+                "S": "minecraft:iron_sword",
+                "G": "minecraft:gold_block",
+                "L": "minecraft:lapis_lazuli",
+            },
+            "result": {"id": "horizoncore:kingdom_key", "count": 1},
+        },
+        "oathkeeper": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["QSQ", "DKD", "APA"],
+            "key": {
+                "Q": "minecraft:quartz_block",
+                "S": "minecraft:sea_lantern",
+                "D": "minecraft:diamond",
+                "K": "horizoncore:kingdom_key",
+                "A": "minecraft:amethyst_block",
+                "P": "horizoncore:paopu_fruit",
+            },
+            "result": {"id": "horizoncore:oathkeeper", "count": 1},
+        },
+        "oblivion": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["CEC", "NKN", "APA"],
+            "key": {
+                "C": "minecraft:crying_obsidian",
+                "E": "minecraft:echo_shard",
+                "N": "minecraft:netherite_scrap",
+                "K": "horizoncore:kingdom_key",
+                "A": "minecraft:amethyst_block",
+                "P": "minecraft:ender_pearl",
+            },
+            "result": {"id": "horizoncore:oblivion", "count": 1},
+        },
+        "ultima_weapon": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["ODO", "LSU", "ODO"],
+            "key": {
+                "O": "horizoncore:orichalcum_plus",
+                "D": "minecraft:diamond_block",
+                "L": "horizoncore:oathkeeper",
+                "S": "minecraft:nether_star",
+                "U": "horizoncore:oblivion",
+            },
+            "result": {"id": "horizoncore:ultima_weapon", "count": 1},
         },
         "air_cell": {
             "type": "minecraft:crafting_shaped",

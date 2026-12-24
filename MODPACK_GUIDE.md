@@ -1,10 +1,19 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.5.0`), an 82-mod exploration, building, cooking & farming, tech, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.6.0`), a 103-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.3.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.4.0.jar`)
+
+### Kingdom Hearts Keyblades & Synthesis (4 Keyblades + Paopu Fruit + Orichalcum+)
+All 4 Keyblades are tagged as `#minecraft:swords` so **Better Combat** combo animations, **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!
+- **Kingdom Key** *(Starter — Iron Sword + Gold Block + 3 Iron Ingots + Amethyst Shard + Lapis)*: `7.5` dmg, fast `1.7` speed. **Right-Click `Curaga & Aero Guard`** (10s CD) — heals 3 hearts, clears fire, and repels nearby hostile mobs with an Aero wind ring.
+- **Paopu Fruit** *(Golden Apple + 4 Glow Berries + 4 Sugar)*: Destiny Islands star fruit granting **Regeneration II, Absorption II & Luck II** — also used to forge Oathkeeper!
+- **Oathkeeper** *(Light — Kingdom Key + Paopu Fruit + 2 Quartz Blocks + 2 Sea Lanterns + 2 Diamonds + 2 Amethyst Blocks)*: `9.0` dmg, `1.8` speed. **Right-Click `Light Firaga & Flowmotion`** (7s CD) — fires a 16-block piercing beam of radiant light-fire (9 dmg) + grants Speed II & Haste II!
+- **Oblivion** *(Dark — Kingdom Key + 2 Crying Obsidian + Echo Shard + 2 Netherite Scrap + 2 Amethyst Blocks + Ender Pearl)*: `10.5` dmg, `1.55` speed, fire-resistant. **Right-Click `Dark Warp Strike`** (8s CD) — teleports up to 10 blocks forward in a shadow burst with a 10-dmg AOE slash + Weakness II + Absorption!
+- **Orichalcum+** *(Endgame Synthesis Crystal — Netherite Ingot + 4 Diamonds + 2 Gold Blocks + 2 Amethyst Blocks)*: Grindy KH synthesis crystal — forge 4 to craft the Ultima Weapon!
+- **Ultima Weapon** *(Endgame Trophy — Oathkeeper + Oblivion + Nether Star + 4 Orichalcum+ + 2 Diamond Blocks)*: `13.0` dmg, `1.85` speed, `4096` durability, fire-resistant. **Right-Click `★ Trinity Limit ★`** (14s CD) — unleashes a 10-block radiant KH light shockwave (16 AOE dmg + knockback), heals 4 hearts, and grants Resistance II + Strength II + Speed II!
 
 ### Max-Level Enchantment Visualizer & Tome of Enchantment Mastery
 - **Instant Visual Clarity (Client + Server)**:
@@ -59,7 +68,10 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (81 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (102 CurseForge Mods + Horizon Pack Core)
+- **Bosses & Adventure Dimensions**: **The Twilight Forest** + **Twilight Forest Bosses Resurrection** (7+ iconic bosses + multiplayer respawn pedestals), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
+- **Weapons, Gear & Combat**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **Silent Gear** (custom alloy weapons/tools/armor), **Better Combat** (Minecraft Dungeons combo swings & dual-wielding), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas).
+- **Grindy Progression, Tech & Magic**: **Applied Energistics 2 (AE2)** (digital ME storage & autocrafting), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
 - **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
 - **Cooking & Farming**: **Farmer's Delight Neoforged** (Cooking Pot, Stove, Skillet, Cutting Board, Knives, crops, Rich Soil, hearty Nourishment meals & placeable Feasts), **Cooking for Blockheads** (modular Cooking Table, Fridge, Oven, Sink, Spice Rack & Counters), and **Farming for Blockheads** (Market merchant for any seed/sapling right at your base!).
 - **Villager Trading & Trading Hall**: **Guild Trading Hall Charter** (custom instant 8-stall hall), **Easy Villagers** (pick up villagers as items + compact 1-block Trader/Auto-Trader/Breeder/Converter blocks), **Trade Cycling** (1-click trade reroll button), and **Trading Post** (trade with every villager in your hall from one central block).

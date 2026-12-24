@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.5.0"
+PACK_VERSION = "1.6.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 81 verified CurseForge 26.3 NeoForge mods & libraries.
+# 102 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -42,6 +42,33 @@ MODS = [
     {"slug": "xaeros-minimap", "name": "Xaero's Minimap", "category": "Exploration & Worldgen", "projectID": 263420, "fileID": 10133078, "side": "client"},
     {"slug": "xaeros-world-map", "name": "Xaero's World Map", "category": "Exploration & Worldgen", "projectID": 317780, "fileID": 10133115, "side": "client"},
     {"slug": "unified-xaero-worldmap", "name": "Unified Xaero Worldmap", "category": "Multiplayer & Teams", "projectID": 1704237, "fileID": 10271676, "side": "both"},
+
+    # --- Bosses & Adventure ---
+    {"slug": "the-twilight-forest", "name": "The Twilight Forest", "category": "Bosses & Adventure", "projectID": 227639, "fileID": 10175198, "side": "both"},
+    {"slug": "tw-resurrection", "name": "Twilight Forest Bosses Resurrection", "category": "Bosses & Adventure", "projectID": 916943, "fileID": 10385594, "side": "both"},
+    {"slug": "true-ending", "name": "True Ending ~ Ender Dragon Overhaul", "category": "Bosses & Adventure", "projectID": 1094533, "fileID": 9849193, "side": "both"},
+    {"slug": "endremastered", "name": "End Remastered", "category": "Bosses & Adventure", "projectID": 404183, "fileID": 9183392, "side": "both"},
+
+    # --- Weapons, Gear & Combat ---
+    {"slug": "silent-gear", "name": "Silent Gear", "category": "Weapons & Combat", "projectID": 297039, "fileID": 10096510, "side": "both"},
+    {"slug": "silent-lib", "name": "Silent Lib", "category": "Libraries", "projectID": 242998, "fileID": 9827923, "side": "both"},
+    {"slug": "better-combat-by-daedelus", "name": "Better Combat", "category": "Weapons & Combat", "projectID": 639842, "fileID": 8906530, "side": "both"},
+    {"slug": "player-animation-library", "name": "Player Animation Library", "category": "Libraries", "projectID": 1283899, "fileID": 10325390, "side": "both"},
+    {"slug": "advanced-netherite", "name": "Advanced Netherite", "category": "Weapons & Combat", "projectID": 495336, "fileID": 9049373, "side": "both"},
+    {"slug": "mythic-upgrades", "name": "Mythic Upgrades", "category": "Weapons & Combat", "projectID": 663567, "fileID": 8999861, "side": "both"},
+    {"slug": "forbidden-arcanus", "name": "Forbidden and Arcanus", "category": "Weapons & Combat", "projectID": 309858, "fileID": 10216121, "side": "both"},
+    {"slug": "valhelsia-core", "name": "Valhelsia Core", "category": "Libraries", "projectID": 416935, "fileID": 10216104, "side": "both"},
+
+    # --- Grindy Progression, Tech & Magic ---
+    {"slug": "applied-energistics-2", "name": "Applied Energistics 2 (AE2)", "category": "Tech & Progression", "projectID": 223794, "fileID": 10145035, "side": "both"},
+    {"slug": "powah-rearchitected", "name": "Powah! (Rearchitected)", "category": "Tech & Progression", "projectID": 633483, "fileID": 9561184, "side": "both"},
+    {"slug": "guideme", "name": "GuideME", "category": "Libraries", "projectID": 1173950, "fileID": 9397723, "side": "both"},
+    {"slug": "occultism", "name": "Occultism", "category": "Tech & Progression", "projectID": 361026, "fileID": 10302959, "side": "both"},
+    {"slug": "modonomicon", "name": "Modonomicon", "category": "Libraries", "projectID": 538392, "fileID": 10120974, "side": "both"},
+    {"slug": "geckolib", "name": "GeckoLib", "category": "Libraries", "projectID": 388172, "fileID": 8945638, "side": "both"},
+    {"slug": "puffish-skills", "name": "Pufferfish's Skills", "category": "Tech & Progression", "projectID": 835091, "fileID": 9101391, "side": "both"},
+    {"slug": "puffish-attributes", "name": "Pufferfish's Attributes", "category": "Libraries", "projectID": 991341, "fileID": 9780069, "side": "both"},
+    {"slug": "stronger-skill-tree-for-pufferfishs-skills", "name": "Stronger Skill Tree (Pufferfish's Skills)", "category": "Tech & Progression", "projectID": 1262113, "fileID": 9255134, "side": "both"},
 
     # --- Teams, Parties & Chunk Claims ---
     {"slug": "open-parties-and-claims", "name": "Open Parties and Claims", "category": "Multiplayer & Teams", "projectID": 636608, "fileID": 9927861, "side": "both"},

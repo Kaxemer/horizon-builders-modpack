@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "horizoncore:kingdom_key",
+    "horizoncore:oathkeeper",
+    "horizoncore:oblivion",
+    "horizoncore:ultima_weapon"
+  ]
+}

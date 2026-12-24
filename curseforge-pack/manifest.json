@@ -11,7 +11,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Horizon Builders",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "Horizon Builders Team",
   "overrides": "overrides",
   "files": [
@@ -93,6 +93,111 @@
     {
       "projectID": 1704237,
       "fileID": 10271676,
+      "required": true
+    },
+    {
+      "projectID": 227639,
+      "fileID": 10175198,
+      "required": true
+    },
+    {
+      "projectID": 916943,
+      "fileID": 10385594,
+      "required": true
+    },
+    {
+      "projectID": 1094533,
+      "fileID": 9849193,
+      "required": true
+    },
+    {
+      "projectID": 404183,
+      "fileID": 9183392,
+      "required": true
+    },
+    {
+      "projectID": 297039,
+      "fileID": 10096510,
+      "required": true
+    },
+    {
+      "projectID": 242998,
+      "fileID": 9827923,
+      "required": true
+    },
+    {
+      "projectID": 639842,
+      "fileID": 8906530,
+      "required": true
+    },
+    {
+      "projectID": 1283899,
+      "fileID": 10325390,
+      "required": true
+    },
+    {
+      "projectID": 495336,
+      "fileID": 9049373,
+      "required": true
+    },
+    {
+      "projectID": 663567,
+      "fileID": 8999861,
+      "required": true
+    },
+    {
+      "projectID": 309858,
+      "fileID": 10216121,
+      "required": true
+    },
+    {
+      "projectID": 416935,
+      "fileID": 10216104,
+      "required": true
+    },
+    {
+      "projectID": 223794,
+      "fileID": 10145035,
+      "required": true
+    },
+    {
+      "projectID": 633483,
+      "fileID": 9561184,
+      "required": true
+    },
+    {
+      "projectID": 1173950,
+      "fileID": 9397723,
+      "required": true
+    },
+    {
+      "projectID": 361026,
+      "fileID": 10302959,
+      "required": true
+    },
+    {
+      "projectID": 538392,
+      "fileID": 10120974,
+      "required": true
+    },
+    {
+      "projectID": 388172,
+      "fileID": 8945638,
+      "required": true
+    },
+    {
+      "projectID": 835091,
+      "fileID": 9101391,
+      "required": true
+    },
+    {
+      "projectID": 991341,
+      "fileID": 9780069,
+      "required": true
+    },
+    {
+      "projectID": 1262113,
+      "fileID": 9255134,
       "required": true
     },
     {
