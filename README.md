@@ -2,7 +2,10 @@
 
 A 67-mod **Exploration, Building, Mekanism Tech, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
-## Quick Download & Install (Testing)
+---
+
+## Quick Download & Install
+
 Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
 1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.0.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizon-builders-1.0.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
@@ -12,34 +15,131 @@ Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Custom Mod Highlights (`horizoncore`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.0.0.jar`)
 
-### Material Compass *(Anti-X-Ray Ore & Building Block Finder)*
-- **Craft**: 1 Compass + 4 Copper Ingots + 4 Amethyst Shards.
-- **Sneak + Right-Click any block** in the world to attune to that exact vanilla or modded material (stone/deepslate ore variants pair automatically).
-- **Sneak + Right-Click in air** to cycle **16 built-in presets** (all vanilla ores, Ancient Debris, Nether Quartz, Calcite, Tuff, Clay, Terracotta, Amethyst, Budding Amethyst).
-- **Right-Click** to scan loaded chunks (64-block horizontal radius, configurable): animated 32-frame needle locks onto the nearest vein + action-bar distance/heading/elevation + directional guide particles.
-
-### Sonic Riders–Style Extreme Gear Hoverboards (3 Tiers)
-- **Blue Star** *(Starter)* — 100 Air, fast glide, **water-skimming**, cyan slipstream trail.
-- **Amethyst Surge** *(Mid-Game)* — 150 Air, faster cruise, bigger jumps & trick bonuses, violet electric trail.
-- **Hyper Nova** *(Endgame)* — 220 Air, blazing speed, **water & lava skimming + rider Fire Resistance**, solar flame trail.
-- **Compressed Air Cell** — Refills **+65 Air** mid-ride (or with board in offhand).
-- **Controls**: Right-click board to deploy & mount • **WASD** to ride & carve (dynamic 3D banking!) • **Ctrl + W** for **Air Boost Dash** • **Space** to **Air Jump** (land jumps cleanly to trigger **`★ EXTREME TRICK! +AIR ★`**!) • **Shift** to dismount and auto-pack the board back into your inventory.
-
-### 61 Builder's QoL Recipes
-- 2 vertical slabs → 1 full block for all vanilla wood (including 26.3 **Poplar**), stone, deepslate, tuff, brick, sandstone, prismarine, copper, quartz, purpur, and blackstone slabs.
-- Renewable/easier **Calcite**, **Tuff**, **Blackstone**, **Clay Balls**, Stonecutter **Cobble → Gravel → Sand**, reversible **Quartz / Amethyst / Wool → String**, bulk **Logs → Chests / Sticks / Hopper**, and **Rotten Flesh → Leather**.
+| Feature | What It Does |
+| :--- | :--- |
+| **Material Compass** | Anti-X-Ray prospecting compass (Compass + 4 Copper + 4 Amethyst Shards). **Sneak + Right-Click any block** to attune to *any* vanilla or modded material (ores auto-pair stone & deepslate variants), **Sneak + Right-Click in air** to cycle 16 built-in presets, and **Right-Click** to scan loaded chunks (64-block radius) with an animated 32-frame needle lock, action-bar distance/heading/elevation, and subtle guide particles. |
+| **Extreme Gear Hoverboards** | Sonic Riders–inspired 3D hoverboards in 3 tiers (**Blue Star**, **Amethyst Surge**, **Hyper Nova**) with an **Air Gauge**, **Ctrl + W Air Boost Dash**, water-skimming (**lava-skimming + Fire Resistance** on Hyper Nova), dynamic banking/pitching, **Space Air Jump** with **`★ EXTREME TRICK! +AIR ★`** landings to refill Air, and auto-pack-up on **Shift** dismount. |
+| **Compressed Air Cells** | Craftable copper/wind/amethyst refills (4 per craft) that restore **+65 Air** mid-ride or when held in your offhand. |
+| **Builder's QoL Recipes (61)** | Automatically loaded in every world & server: craft 2 slabs back into full blocks (all vanilla woods including 26.3 **Poplar**, stones, copper, bricks, etc.), renewable/easier **Calcite**, **Tuff**, **Blackstone**, **Clay Balls**, Stonecutter **Cobble → Gravel → Sand**, reversible **Quartz / Amethyst / Wool → String**, bulk **Logs → Chests / Sticks / Hopper**, and **Rotten Flesh → Leather**. |
 
 ---
 
-## Building From Source
-Requires **Java 25** (for Minecraft 26.3 / NeoForge `26.3.0.119`):
-```bash
-cd material-compass-mod
-./gradlew build
-cd ..
-python3 scripts/build_pack.py
-```
+## Complete Mod List (67 Mods)
 
-See [`MODPACK_GUIDE.md`](./MODPACK_GUIDE.md) for the full 67-mod breakdown and [`SERVER_SETUP.md`](./SERVER_SETUP.md) for dedicated server instructions.
+### Exploration, Worldgen & Maps
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Terralith](https://www.curseforge.com/minecraft/mc-mods/terralith) | Both | Adds 90+ breathtaking Overworld biomes and caves using vanilla blocks (updated with 26.3 Poplar blocks and camps). |
+| [Tectonic](https://www.curseforge.com/minecraft/mc-mods/tectonic) | Both | Overhauls terrain shaping with dramatic mountain ranges, wider rivers, deep oceans, and underground rivers *(pinned to `3.0.31` for full Terralith compatibility)*. |
+| [Biomes O' Plenty](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty) | Both | Adds dozens of atmospheric biomes plus new wood types, flowers, stone palettes, and decorative blocks for builders. |
+| [Dungeons and Taverns](https://www.curseforge.com/minecraft/mc-mods/dungeon-and-taverns) | Both | Populates the world with cozy roadside taverns, explorer maps, and sprawling vanilla-style adventure dungeons. |
+| [Towns and Towers](https://www.curseforge.com/minecraft/mc-mods/towns-and-towers) | Both | Adds richly detailed biome-specific villages, pillager outposts, and ships across Overworld biomes. |
+| [Structory](https://www.curseforge.com/minecraft/mc-mods/structory) | Both | Adds atmospheric ruins, cottages, watchtowers, and small discoveries that make exploration feel alive. |
+| [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones) | Both | Discoverable and craftable teleportation stones, Warp Scrolls, and Warp Stones for balanced fast travel between bases and biomes. |
+| [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) | Client | Clean corner minimap with waypoints, death markers, cave mode, and entity radar. |
+| [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | Client | Full-screen zoomable world map that integrates with waypoints, Waystones, and Open Parties & Claims. |
+
+### Multiplayer, Teams & Voice
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Open Parties and Claims](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims) | Both | Create and join player teams/parties, invite friends, ally with other teams, and claim/protect chunks directly on Xaero's World Map. |
+| [Unified Xaero Worldmap](https://www.curseforge.com/minecraft/mc-mods/unified-xaero-worldmap) | Both | Automatically syncs explored Xaero's World Map regions (surface, caves, and dimensions) across everyone on the server. |
+| [Simple Voice Chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat) | Both | In-game proximity voice chat with group channels, push-to-talk, and whisper/volume controls *(uses UDP port `24454`)*. |
+
+### Tech — Mekanism Suite (26.3 Community Ports)
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism-26-2-fork) | Both | High-tech machinery, 2x–5x ore processing, Digital Miner, QIO storage, cables/pipes, Jetpacks, Free Runners, Atomic Disassembler, and MekaSuit. |
+| [Mekanism: Generators](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-generators-fork) | Both | Power generation for Mekanism: Wind Turbines, Solar Arrays, Gas-Burning Generators, Industrial Turbines, and Fission/Fusion Reactors. |
+| [Mekanism: Tools](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-tools-fork) | Both | Craftable Osmium, Bronze, Steel, Lapis, Refined Glowstone, and Refined Obsidian armor, tools, and all-in-one Paxels. |
+| [Mekanism: Additions](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-additions-fork) | Both | Vibrant colored plastic building blocks, glow panels, balloons, Obsidian TNT, and walkie-talkies. |
+
+### Building Blocks & Survival Helpers
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Macaw's Roofs](https://www.curseforge.com/minecraft/mc-mods/macaws-roofs) | Both | True sloped roofs, attics, gutters, and steep/lower roof variants in wood, stone, terracotta, and 26.3 Poplar. |
+| [Macaw's Furniture](https://www.curseforge.com/minecraft/mc-mods/macaws-furniture) | Both | Functional cabinets, desks, wardrobes, tables, chairs, kitchen counters, and bookshelves across all wood types. |
+| [Macaw's Doors](https://www.curseforge.com/minecraft/mc-mods/macaws-doors) | Both | Modern, medieval, Japanese shoji, barn, glass, and sliding doors for every building style. |
+| [Macaw's Windows](https://www.curseforge.com/minecraft/mc-mods/macaws-windows) | Both | Openable windows, shutters, blinds, gothic windows, and parapet trims. |
+| [Macaw's Bridges](https://www.curseforge.com/minecraft/mc-mods/macaws-bridges) | Both | Rope, log, rail, stone, iron, and suspension bridges with clean stairs and railings. |
+| [Macaw's Fences and Walls](https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls) | Both | Picket fences, hedges, horse fences, iron bars, stone pillars, and matching gates. |
+| [Rechiseled](https://www.curseforge.com/minecraft/mc-mods/rechiseled) | Both | Adds a Chisel tool that transforms vanilla blocks into hundreds of decorative brick, tile, pillar, and connected-texture patterns. |
+| [Chisels & Bits](https://www.curseforge.com/minecraft/mc-mods/chisels-bits) | Both | Carve and assemble micro-blocks down to 1/16th scale for ultra-detailed custom architecture and furniture. |
+| [Building Wands](https://www.curseforge.com/minecraft/mc-mods/building-wands) | Both | Survival building wands for fast walls/floors/extrusions plus craftable **Blueprints** to save, replace blocks, and paste structures. |
+| [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) | Both | Survival-friendly real-time mirrors, arrays, circles, diagonal lines, undo/redo, and Randomizer Bags for textured walls. |
+
+### Transportation & Armor Trims
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| **Horizon Pack Core** *(Bundled)* | Both | Adds 3 tiers of **Sonic Riders Extreme Gear Hoverboards**, **Compressed Air Cells**, the **Material Compass**, and 61 Builder's QoL recipes. |
+| [Paragliders](https://www.curseforge.com/minecraft/mc-mods/paragliders) | Both | Breath of the Wild–style Paraglider and Deku Leaf for soaring off mountains and riding campfire updrafts. |
+| [Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/elytra-trims) | Client | Apply armor trims, banners, dye colors, and glow ink directly onto your Elytra. |
+| [Stackable Trims](https://www.curseforge.com/minecraft/mc-mods/stackable-trims) | Both | Layer multiple armor trim patterns and colors onto a single piece of armor for unique custom styles. |
+| [Stackable Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/stackable-elytra-trims) | Both | Lets you stack multiple trims on Elytras as well, bridging Stackable Trims and Elytra Trims. |
+| [Distracting Trims](https://www.curseforge.com/minecraft/mc-mods/distracting-trims) | Both | Makes gold-trimmed armor pacify Piglins in the Nether so you can keep wearing your best gear. |
+| [Armor Trim Template](https://www.curseforge.com/minecraft/mc-mods/armor-trim-template) | Both | Design and save your own custom armor trim patterns directly in-game. |
+
+### Material Gathering & Harvesting
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Nature's Compass](https://www.curseforge.com/minecraft/mc-mods/natures-compass) | Both | Craftable compass that searches for and points to any vanilla, Terralith, or Biomes O' Plenty biome. |
+| [Explorer's Compass](https://www.curseforge.com/minecraft/mc-mods/explorers-compass) | Both | Craftable compass that locates any vanilla or modded structure (villages, temples, dungeons, taverns, etc.). |
+| [Ore Vein Miner](https://www.curseforge.com/minecraft/mc-mods/ore-vein-miner) | Both | Mine entire connected ore veins at once while sneaking with a pickaxe (consumes durability fairly). |
+| [FallingTree](https://www.curseforge.com/minecraft/mc-mods/falling-tree) | Both | Chop an entire tree by breaking a single log block, with fast leaf decay and support for modded trees. |
+
+### Tombstones, Storage & Quality of Life
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Gravestone Mod](https://www.curseforge.com/minecraft/mc-mods/gravestone-mod) | Both | Places a safe engraved gravestone storing all your items on death and gives you an Obituary paper with exact death coordinates and item list. |
+| [Sophisticated Backpacks](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks) | Both | Upgradeable backpacks (wearable in a Curios back slot) with magnet pickup, auto-feeding, compacting, crafting, smelting, and stack upgrades. |
+| [Sophisticated Storage](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage) | Both | Upgradeable chests, barrels, and shulker boxes with massive capacity, stack upgrades, and wireless storage controllers. |
+| [Storage Drawers](https://www.curseforge.com/minecraft/mc-mods/storage-drawers) | Both | Clean visual bulk-storage wall drawers ideal for organizing huge stacks of cobblestone, wood, terracotta, and building palettes. |
+| [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) | Both | Essential in-game item search, crafting/smelting/Mekanism recipe viewer, and bookmark sidebar. |
+| [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) | Both | Clean top-center HUD tooltip showing what block, crop, machine, inventory, or mob you are looking at. |
+| [Mouse Tweaks](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) | Client | Smooth mouse-drag crafting and scroll-wheel item transfers between inventories and chests. |
+| [Crafting Tweaks](https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks) | Both | One-click buttons to rotate, balance, clear, and compress items inside crafting tables. |
+| [Inventory Essentials](https://www.curseforge.com/minecraft/mc-mods/inventory-essentials) | Both | Quick inventory sorting, shift-transfer matching items, and smart mouse shortcuts. |
+| [AppleSkin](https://www.curseforge.com/minecraft/mc-mods/appleskin) | Both | Displays food saturation, exhaustion, and hunger restoration previews on the HUD and item tooltips. |
+| [Carry On](https://www.curseforge.com/minecraft/mc-mods/carry-on) | Both | Sneak + right-click with empty hands to pick up and relocate chests, furnaces, barrels, and small mobs without breaking them. |
+
+### Performance & Shaders
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Sodium](https://www.curseforge.com/minecraft/mc-mods/sodium) | Client | Modern rendering engine that dramatically increases FPS and eliminates chunk-loading stutter. |
+| [Iris Shaders](https://www.curseforge.com/minecraft/mc-mods/irisshaders) | Client | High-performance shaderpack support built for Sodium (drop shaderpacks into `shaderpacks/`). |
+| [Lithium](https://www.curseforge.com/minecraft/mc-mods/lithium) | Both | General-purpose game physics, mob AI, and block-ticking optimizer that speeds up both singleplayer and multiplayer servers. |
+| [FerriteCore](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Both | Significantly reduces RAM usage across modded block states and models on both client and server. |
+| [Entity Culling](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Client | Skips rendering hidden entities and block entities behind walls for major FPS gains in busy bases. |
+
+### Required Libraries & APIs (14)
+| Library | Side | Required By |
+| :--- | :---: | :--- |
+| [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials |
+| [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims |
+| [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree and in-game config menus |
+| [Cristel Lib](https://www.curseforge.com/minecraft/mc-mods/cristel-lib) | Both | Towns and Towers |
+| [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | Both | Wearable backpack slot (Sophisticated Backpacks) & Building Wands |
+| [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | Client | Rechiseled connected block textures |
+| [GlitchCore](https://www.curseforge.com/minecraft/mc-mods/glitchcore) | Both | Biomes O' Plenty |
+| [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic |
+| [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims |
+| [Shogi](https://www.curseforge.com/minecraft/mc-mods/shogi) | Both | Waystones (26.3 warp rules engine) |
+| [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | Both | Sophisticated Backpacks & Sophisticated Storage |
+| [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | Both | Rechiseled |
+| [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | Both | Rechiseled |
+| [TerraBlender (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge) | Both | Biomes O' Plenty + Terralith biome blending |
+
+---
+
+## Multiplayer Server Setup & Building From Source
+- **Dedicated Server Instructions**: See [`SERVER_SETUP.md`](./SERVER_SETUP.md) for Java 25, NeoForge `26.3.0.119`, client-only mod exclusions (the 8 mods marked `Client` above), `allow-flight=true`, and Simple Voice Chat port `24454`.
+- **Player Guide & Recipes**: See [`MODPACK_GUIDE.md`](./MODPACK_GUIDE.md).
+- **Build From Source** (requires **Java 25**):
+  ```bash
+  cd material-compass-mod
+  ./gradlew build
+  cd ..
+  python3 scripts/build_pack.py
+  ```
