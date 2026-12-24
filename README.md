@@ -1,32 +1,33 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 75-mod **Exploration, Building, Mekanism Tech, Enchanting, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 78-mod **Exploration, Building, Mekanism Tech, Enchanting, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.1.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.2.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.1.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizon-builders-1.1.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.0.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizoncore-1.0.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.1.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizon-builders-1.1.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.1.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/builders-qol-datapack-1.1.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.0.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.2.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.2.0/horizon-builders-1.2.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.1.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.2.0/horizoncore-1.1.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.2.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.2.0/horizon-builders-1.2.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.2.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.2.0/builders-qol-datapack-1.2.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.1.0.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.0.0.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.1.0.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
 | **Material Compass** | Anti-X-Ray prospecting compass (Compass + 4 Copper + 4 Amethyst Shards). **Sneak + Right-Click any block** to attune to *any* vanilla or modded material (ores auto-pair stone & deepslate variants), **Sneak + Right-Click in air** to cycle 16 built-in presets, and **Right-Click** to scan loaded chunks (64-block radius) with an animated 32-frame needle lock, action-bar distance/heading/elevation, and subtle guide particles. |
+| **Guild Trading Hall Charter** | Craftable blueprint scroll (2 Logs + Paper + 2 Bookshelves + Emerald Block + 3 Stone Bricks). **Sneak + Right-Click** ground to preview the `11×15` footprint with corner beacons; **Right-Click** to construct a mob-proof, lantern-lit **8-Stall Covered Trading Hall** facing your direction—complete with workstations, trapdoor locks, Village Bell, chests, anvil, crafting table, and a central emerald pedestal ready for your **Trading Post**! |
 | **Extreme Gear Hoverboards** | Sonic Riders–inspired 3D hoverboards in 3 tiers (**Blue Star**, **Amethyst Surge**, **Hyper Nova**) with an **Air Gauge**, **Ctrl + W Air Boost Dash**, water-skimming (**lava-skimming + Fire Resistance** on Hyper Nova), dynamic banking/pitching, **Space Air Jump** with **`★ EXTREME TRICK! +AIR ★`** landings to refill Air, and auto-pack-up on **Shift** dismount. |
 | **Compressed Air Cells** | Craftable copper/wind/amethyst refills (4 per craft) that restore **+65 Air** mid-ride or when held in your offhand. |
 | **Builder's QoL Recipes (61)** | Automatically loaded in every world & server: craft 2 slabs back into full blocks (all vanilla woods including 26.3 **Poplar**, stones, copper, bricks, etc.), renewable/easier **Calcite**, **Tuff**, **Blackstone**, **Clay Balls**, Stonecutter **Cobble → Gravel → Sand**, reversible **Quartz / Amethyst / Wool → String**, bulk **Logs → Chests / Sticks / Hopper**, and **Rotten Flesh → Leather**. |
 
 ---
 
-## Complete Mod List (75 Mods)
+## Complete Mod List (78 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -40,6 +41,14 @@ Direct one-click downloads for **`v1.1.0`** (Minecraft **26.3** • NeoForge **`
 | [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones) | Both | Discoverable and craftable teleportation stones, Warp Scrolls, and Warp Stones for balanced fast travel between bases and biomes. |
 | [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) | Client | Clean corner minimap with waypoints, death markers, cave mode, and entity radar. |
 | [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | Client | Full-screen zoomable world map that integrates with waypoints, Waystones, and Open Parties & Claims. |
+
+### Villager Trading & Trading Hall
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| **Horizon Pack Core** *(Bundled)* | Both | Adds the craftable **Guild Trading Hall Charter** (instant mob-proof 8-stall Trading Hall), **Material Compass**, **Extreme Gear Hoverboards**, and 61 Builder's QoL recipes. |
+| [Easy Villagers](https://www.curseforge.com/minecraft/mc-mods/easy-villagers) | Both | Pick up villagers as items in your inventory and place them in stalls or compact 1-block Trader, Auto Trader, Breeder, Iron Farm, and Zombie Converter blocks. |
+| [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycling) | Both | Adds a 1-click button right inside the villager trade UI to reroll offers without breaking and replacing workstations. |
+| [Trading Post](https://www.curseforge.com/minecraft/mc-mods/trading-post) | Both | Place one Trading Post block in the center of your Trading Hall to browse, search, and trade with **every nearby villager at once**. |
 
 ### Multiplayer, Teams & Voice
 | Mod | Side | What It Does |
@@ -81,9 +90,10 @@ Direct one-click downloads for **`v1.1.0`** (Minecraft **26.3** • NeoForge **`
 | [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) | Both | Survival-friendly real-time mirrors, arrays, circles, diagonal lines, undo/redo, and Randomizer Bags for textured walls. |
 
 ### Transportation & Armor Trims
+*(Also includes **Extreme Gear Hoverboards** & **Compressed Air Cells** from **Horizon Pack Core** above.)*
+
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
-| **Horizon Pack Core** *(Bundled)* | Both | Adds 3 tiers of **Sonic Riders Extreme Gear Hoverboards**, **Compressed Air Cells**, the **Material Compass**, and 61 Builder's QoL recipes. |
 | [Paragliders](https://www.curseforge.com/minecraft/mc-mods/paragliders) | Both | Breath of the Wild–style Paraglider and Deku Leaf for soaring off mountains and riding campfire updrafts. |
 | [Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/elytra-trims) | Client | Apply armor trims, banners, dye colors, and glow ink directly onto your Elytra. |
 | [Stackable Trims](https://www.curseforge.com/minecraft/mc-mods/stackable-trims) | Both | Layer multiple armor trim patterns and colors onto a single piece of armor for unique custom styles. |
@@ -136,7 +146,7 @@ Direct one-click downloads for **`v1.1.0`** (Minecraft **26.3** • NeoForge **`
 | [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic |
 | [MonoLib](https://www.curseforge.com/minecraft/mc-mods/monolib) | Both | Dis-Enchanting Table |
 | [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims, Enchantment Descriptions |
-| [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Enchanting Infuser, Easy Magic |
+| [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Enchanting Infuser, Easy Magic, Trading Post |
 | [Shogi](https://www.curseforge.com/minecraft/mc-mods/shogi) | Both | Waystones (26.3 warp rules engine) |
 | [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | Both | Sophisticated Backpacks & Sophisticated Storage |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | Both | Rechiseled |

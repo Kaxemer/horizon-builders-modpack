@@ -286,12 +286,52 @@ def main() -> None:
         {"model": {"type": "minecraft:model", "model": "horizoncore:item/air_cell"}},
     )
 
+    # 3b. Guild Trading Hall Charter (blueprint scroll with emerald wax seal)
+    T = (0, 0, 0, 0)
+    O = (52, 36, 22, 255)
+    P1 = (232, 212, 168, 255)
+    P2 = (206, 182, 134, 255)
+    B1 = (54, 118, 178, 255)
+    E1 = (36, 214, 108, 255)
+    E2 = (18, 146, 72, 255)
+    G = (242, 202, 78, 255)
+    charter_pat = [
+        "................",
+        "....OOOOOOOO....",
+        "...OP111111PO...",
+        "...OP222222PO...",
+        "....O1BBBB1O....",
+        "....O1B11B1O....",
+        "....O1BBBB1O....",
+        "....O11EE11O....",
+        "....O1E22E1O....",
+        "....O11EE11O....",
+        "....O1G11G1O....",
+        "....O111111O....",
+        "...OP222222PO...",
+        "...OP111111PO...",
+        "....OOOOOOOO....",
+        "................",
+    ]
+    cm = {".": T, "O": O, "P": P2, "1": P1, "2": P2, "B": B1, "E": E1, "G": G}
+    charter_rows = [[(E2 if (ch == "2" and 7 <= r <= 9) else cm[ch]) for ch in line] for r, line in enumerate(charter_pat)]
+    write_png(tex_dst / "trading_hall_charter.png", 16, 16, charter_rows)
+    write_json(
+        ASSETS / "models" / "item" / "trading_hall_charter.json",
+        {"parent": "minecraft:item/generated", "textures": {"layer0": "horizoncore:item/trading_hall_charter"}},
+    )
+    write_json(
+        ASSETS / "items" / "trading_hall_charter.json",
+        {"model": {"type": "minecraft:model", "model": "horizoncore:item/trading_hall_charter"}},
+    )
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
         {
             "itemGroup.horizoncore": "Horizon Builders",
             "item.horizoncore.material_compass": "Material Compass",
+            "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
             "item.horizoncore.blue_star_board": "Blue Star Hoverboard",
             "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
             "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
@@ -315,6 +355,19 @@ def main() -> None:
                 "#": "minecraft:compass",
             },
             "result": {"id": "horizoncore:material_compass", "count": 1},
+        },
+        "trading_hall_charter": {
+            "type": "minecraft:crafting_shaped",
+            "category": "building",
+            "pattern": ["LPL", "BEB", "SSS"],
+            "key": {
+                "L": "#minecraft:logs",
+                "P": "minecraft:paper",
+                "B": "minecraft:bookshelf",
+                "E": "minecraft:emerald_block",
+                "S": "minecraft:stone_bricks",
+            },
+            "result": {"id": "horizoncore:trading_hall_charter", "count": 1},
         },
         "air_cell": {
             "type": "minecraft:crafting_shaped",

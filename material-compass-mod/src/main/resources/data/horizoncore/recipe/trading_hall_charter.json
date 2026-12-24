@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LPL",
+    "BEB",
+    "SSS"
+  ],
+  "key": {
+    "L": "#minecraft:logs",
+    "P": "minecraft:paper",
+    "B": "minecraft:bookshelf",
+    "E": "minecraft:emerald_block",
+    "S": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "horizoncore:trading_hall_charter",
+    "count": 1
+  }
+}

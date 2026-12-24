@@ -5,6 +5,7 @@ import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
+import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -63,6 +64,12 @@ public class HorizonCoreMod {
             props -> props.stacksTo(16).rarity(Rarity.COMMON)
     );
 
+    public static final DeferredItem<TradingHallCharterItem> TRADING_HALL_CHARTER = ITEMS.registerItem(
+            "trading_hall_charter",
+            TradingHallCharterItem::new,
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<HoverboardEntity>> HOVERBOARD_ENTITY =
             ENTITIES.registerEntityType(
                     "hoverboard",
@@ -83,6 +90,7 @@ public class HorizonCoreMod {
                     .icon(() -> MATERIAL_COMPASS.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(MATERIAL_COMPASS.get());
+                        output.accept(TRADING_HALL_CHARTER.get());
                         output.accept(BLUE_STAR_BOARD.get());
                         output.accept(AMETHYST_SURGE_BOARD.get());
                         output.accept(HYPER_NOVA_BOARD.get());

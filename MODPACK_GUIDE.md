@@ -1,16 +1,25 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.1.0`), a 75-mod exploration, building, tech, teams, enchanting, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.2.0`), a 78-mod exploration, building, tech, teams, enchanting, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.0.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.1.0.jar`)
 
 ### Material Compass (Anti-X-Ray Ore & Block Finder)
 - **Recipe**: 1 Compass (center) + 4 Copper Ingots (sides) + 4 Amethyst Shards (corners).
 - **Sneak + Right-Click any block** in the world to attune the compass to that exact material (vanilla OR modded — including Mekanism Osmium, Biomes O' Plenty logs, Calcite, Clay, Tuff, Terracotta, Ancient Debris, etc. Stone/Deepslate ore variants automatically pair together!).
 - **Sneak + Right-Click in the air** to cycle **16 built-in presets**: *Diamond, Iron, Gold, Copper, Redstone, Lapis, Emerald, Coal, Ancient Debris, Nether Quartz, Calcite, Tuff, Clay, Terracotta, Amethyst Block, Budding Amethyst*.
 - **Right-Click** to scan loaded chunks (64-block horizontal radius by default). The animated copper-and-amethyst needle locks onto the nearest vein/deposit, displays distance + heading + elevation in your action bar, and pulses subtle directional guide particles.
+
+### Guild Trading Hall Charter (Instant 8-Stall Trading Hall)
+- **Recipe**: Top row: Log + Paper + Log · Middle row: Bookshelf + Emerald Block + Bookshelf · Bottom row: 3 Stone Bricks.
+- **Sneak + Right-Click ground** → Previews the `11×15` footprint with glowing corner particle beacons so you can line it up cleanly.
+- **Right-Click ground** → Instantly builds a mob-proof, lantern-lit **8-Stall Covered Guild Trading Hall** facing your direction, complete with:
+  - 8 enclosed stalls with starter workstations (**2 Lecterns, Fletching Table, Cartography Table, Smithing Table, Blast Furnace, Stonecutter, Brewing Stand**) and top trapdoor locks to keep villagers safe.
+  - A central **Emerald Pedestal** ready for a **Trading Post** block so you can trade with every stall from one spot.
+  - Back-wall utility station with a **Village Bell**, **2 Storage Chests**, **Crafting Table**, and **Anvil**.
+  - Pairs directly with **Easy Villagers** (pick villagers up in your inventory and drop them straight into stalls!) and **Trade Cycling** (1-click trade reroll button in the trade UI).
 
 ### Sonic Riders–Style Extreme Gear Hoverboards (3 Tiers!)
 Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders Air Gauge physics**:
@@ -38,8 +47,9 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders Air Gauge p
 
 ---
 
-## 2. Full Mod Highlights (74 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (77 CurseForge Mods + Horizon Pack Core)
 - **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
+- **Villager Trading & Trading Hall**: **Guild Trading Hall Charter** (custom instant 8-stall hall), **Easy Villagers** (pick up villagers as items + compact 1-block Trader/Auto-Trader/Breeder/Converter blocks), **Trade Cycling** (1-click trade reroll button), and **Trading Post** (trade with every villager in your hall from one central block).
 - **Teams, Parties & Claims**: Open Parties and Claims (create/join teams, ally friends, claim chunks right from Xaero's World Map!).
 - **Tech**: Full Mekanism 26.3 Suite (Mekanism Core, Generators, Tools, Additions — factories, 5x ore processing, Digital Miner, Jetpacks, MekaSuit, plastic building blocks, reactors).
 - **Enchanting & Additional Enchantments**: Enchanting Infuser (pick exact enchants for XP with zero RNG!), Easy Magic (reroll & keep items in table), Dis-Enchanting Table (strip enchants onto books), Enchantment Descriptions, Expanded Enchantments (Lifesteal, Auto-Smelt, Tank, Elytra upgrades, XP boosts, boss books), and Extra Enchantments (11 new survival enchants).

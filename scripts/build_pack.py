@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.2.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 74 verified CurseForge 26.3 NeoForge mods & libraries.
+# 77 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -45,6 +45,11 @@ MODS = [
 
     # --- Teams, Parties & Chunk Claims ---
     {"slug": "open-parties-and-claims", "name": "Open Parties and Claims", "category": "Multiplayer & Teams", "projectID": 636608, "fileID": 9927861, "side": "both"},
+
+    # --- Villager Trading ---
+    {"slug": "easy-villagers", "name": "Easy Villagers", "category": "Villager Trading", "projectID": 400514, "fileID": 9289518, "side": "both"},
+    {"slug": "trade-cycling", "name": "Trade Cycling", "category": "Villager Trading", "projectID": 570431, "fileID": 9155645, "side": "both"},
+    {"slug": "trading-post", "name": "Trading Post", "category": "Villager Trading", "projectID": 539057, "fileID": 8963776, "side": "both"},
 
     # --- Tech (Mekanism 26.3 Suite) ---
     {"slug": "mekanism-26-2-fork", "name": "Mekanism (26.3 Community Fork)", "category": "Tech (Mekanism)", "projectID": 1811674, "fileID": 9675094, "side": "both"},
@@ -155,8 +160,8 @@ def build_modlist_html() -> str:
         url = f"https://www.curseforge.com/minecraft/mc-mods/{m['slug']}"
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
-        "<li><strong>Horizon Pack Core (horizoncore-1.0.0.jar)</strong> — Custom bundled mod: "
-        "Material Compass + 3-Tier Sonic Riders Extreme Gear Hoverboards + Builder's QoL Recipes</li>"
+        "<li><strong>Horizon Pack Core (horizoncore-1.1.0.jar)</strong> — Custom bundled mod: "
+        "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + Builder's QoL Recipes</li>"
     )
     return "<ul>\n" + "\n".join(items) + "\n</ul>\n"
 
