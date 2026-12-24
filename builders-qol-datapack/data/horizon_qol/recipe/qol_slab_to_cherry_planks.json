@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "slab_uncraft",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": "minecraft:cherry_slab"
+  },
+  "result": {
+    "id": "minecraft:cherry_planks",
+    "count": 1
+  }
+}

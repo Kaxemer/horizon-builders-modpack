@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "DBD",
+    "E E"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_block",
+    "D": "minecraft:diamond",
+    "B": "horizoncore:blue_star_board",
+    "E": "horizoncore:air_cell"
+  },
+  "result": {
+    "id": "horizoncore:amethyst_surge_board",
+    "count": 1
+  }
+}

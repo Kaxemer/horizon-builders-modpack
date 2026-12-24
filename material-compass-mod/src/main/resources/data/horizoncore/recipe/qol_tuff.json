@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AC",
+    "CA"
+  ],
+  "key": {
+    "A": "minecraft:andesite",
+    "C": "minecraft:cobbled_deepslate"
+  },
+  "result": {
+    "id": "minecraft:tuff",
+    "count": 4
+  }
+}

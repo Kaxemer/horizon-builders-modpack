@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DB",
+    "BD"
+  ],
+  "key": {
+    "D": "minecraft:diorite",
+    "B": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "minecraft:calcite",
+    "count": 4
+  }
+}

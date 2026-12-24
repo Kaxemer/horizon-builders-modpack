@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "slab_uncraft",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": "minecraft:crimson_slab"
+  },
+  "result": {
+    "id": "minecraft:crimson_planks",
+    "count": 1
+  }
+}

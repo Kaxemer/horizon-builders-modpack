@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Horizon Builders Team"
+description='''
+Custom core mod for the Horizon Builders modpack (Minecraft 26.3 / NeoForge):
+- Material Compass: Anti-X-Ray prospecting compass for ores and building materials.
+- Extreme Gear Hoverboards: Sonic Riders-inspired 3-tier hoverboards with Air Gauge, boost dashes, water/lava skimming, and trick refills.
+- Builder's QoL Recipes: Slab-to-block uncrafting and renewable bulk building material recipes.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

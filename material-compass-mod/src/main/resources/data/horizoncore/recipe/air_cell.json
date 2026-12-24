@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CWC",
+    " A "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "W": "minecraft:wind_charge",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "horizoncore:air_cell",
+    "count": 4
+  }
+}

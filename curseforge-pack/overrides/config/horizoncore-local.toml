@@ -1,0 +1,26 @@
+# Horizon Pack Core — Default Modpack Configuration (Minecraft 26.3 / NeoForge)
+
+[material_compass]
+	# Horizontal scan radius in blocks for the Material Compass (only scans loaded chunks).
+	# Default: 64 | Range: 16 ~ 160
+	scanRadius = 64
+	# Vertical scan range (+/- blocks from player Y) for the Material Compass.
+	# Default: 48 | Range: 16 ~ 128
+	verticalRange = 48
+	# Cooldown between Material Compass scans in ticks (20 ticks = 1 second).
+	# Default: 40 | Range: 5 ~ 600
+	cooldownTicks = 40
+	# If true, attuning to a stone ore (e.g. diamond_ore) also detects its deepslate variant and vice-versa.
+	matchOreFamilies = true
+
+[hoverboards]
+	# Global multiplier applied to Extreme Gear Hoverboard cruising and boost speeds.
+	# Default: 1.0 | Range: 0.5 ~ 2.5
+	speedMultiplier = 1.0
+	# Multiplier for Air Gauge consumption while hovering/boosting (0.0 = infinite Air).
+	# Default: 1.0 | Range: 0.0 ~ 3.0
+	airDrainMultiplier = 1.0
+	# Allow the Hyper Nova (Tier 3) hoverboard to skim across lava with rider fire resistance.
+	allowLavaSkim = true
+	# Automatically return the hoverboard to your inventory when dismounting (preserves Air charge).
+	autoReturnOnDismount = true

@@ -1,0 +1,49 @@
+# Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
+
+Welcome to **Horizon Builders** (`v1.0.0`), a 67-mod exploration, building, tech, teams, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+
+---
+
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.0.0.jar`)
+
+### Material Compass (Anti-X-Ray Ore & Block Finder)
+- **Recipe**: 1 Compass (center) + 4 Copper Ingots (sides) + 4 Amethyst Shards (corners).
+- **Sneak + Right-Click any block** in the world to attune the compass to that exact material (vanilla OR modded — including Mekanism Osmium, Biomes O' Plenty logs, Calcite, Clay, Tuff, Terracotta, Ancient Debris, etc. Stone/Deepslate ore variants automatically pair together!).
+- **Sneak + Right-Click in the air** to cycle **16 built-in presets**: *Diamond, Iron, Gold, Copper, Redstone, Lapis, Emerald, Coal, Ancient Debris, Nether Quartz, Calcite, Tuff, Clay, Terracotta, Amethyst Block, Budding Amethyst*.
+- **Right-Click** to scan loaded chunks (64-block horizontal radius by default). The animated copper-and-amethyst needle locks onto the nearest vein/deposit, displays distance + heading + elevation in your action bar, and pulses subtle directional guide particles.
+
+### Sonic Riders–Style Extreme Gear Hoverboards (3 Tiers!)
+Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders Air Gauge physics**:
+- **Blue Star** *(Starter)* — Lapis Block + Iron Block + 2 Copper Ingots + 2 Wind Charges. 100 Air, fast terrain glide, **water-skimming**, cyan slipstream trail.
+- **Amethyst Surge** *(Mid-Game)* — Blue Star + Amethyst Block + 2 Diamonds + 2 Compressed Air Cells. 150 Air, higher speed & jump height, bigger trick refills, violet electric trail.
+- **Hyper Nova** *(Endgame)* — Amethyst Surge + Gold Block + 2 Netherite Ingots + 2 Blaze Rods. 220 Air, blazing boost speed, **water & lava skimming + Fire Resistance**, golden solar trail.
+- **Compressed Air Cell** — 3 Copper Ingots + 1 Wind Charge + 1 Amethyst Shard → 4 Cells. Right-click while riding (or with board in offhand) to refill **+65 Air** mid-run!
+- **Controls**:
+  - **Right-Click board** → Deploy & mount instantly.
+  - **WASD** → Accelerate, brake, and carve/drift into turns (3D board banks dynamically!).
+  - **Space** → **Air Jump** off ramps and hills. Land jumps cleanly to trigger **`★ EXTREME TRICK! +AIR ★`** and refill your Air Gauge!
+  - **Ctrl (Sprint) + W** → **Sonic Riders Air Boost Dash** (burst speed + slipstream wind trail).
+  - **Shift** → Dismount & automatically scoop your hoverboard back into your inventory (Air preserved!).
+
+### Builder's QoL Recipes (61 Recipes — Auto-Loaded in All Worlds)
+- **Slabs → Full Blocks**: 2 vertical slabs craft back into 1 full block for all vanilla wood (including 26.3 **Poplar**), stone, deepslate, tuff, brick, sandstone, prismarine, copper, quartz, purpur, and blackstone slabs.
+- **Bulk Material Shortcuts**:
+  - 2 Diorite + 2 Bone Meal → **4 Calcite**
+  - 2 Andesite + 2 Cobbled Deepslate → **4 Tuff**
+  - 2 Basalt + 2 Cobblestone → **4 Blackstone**
+  - 2 Mud + 2 Sand → **4 Clay Balls**
+  - Stonecutter: Cobblestone → **Gravel**, Gravel → **Sand**
+  - Reversible: Quartz Block → **4 Quartz**; Amethyst Block → **4 Amethyst Shards**; Any Wool → **4 String**
+  - Wood & Misc: 8 Logs → **4 Chests**; 2 Logs → **16 Sticks**; 5 Iron + 2 Logs → **1 Hopper**; Smelt Rotten Flesh → **Leather**
+
+---
+
+## 2. Full Mod Highlights (66 CurseForge Mods + Horizon Pack Core)
+- **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
+- **Teams, Parties & Claims**: Open Parties and Claims (create/join teams, ally friends, claim chunks right from Xaero's World Map!).
+- **Tech**: Full Mekanism 26.3 Suite (Mekanism Core, Generators, Tools, Additions — factories, 5x ore processing, Digital Miner, Jetpacks, MekaSuit, plastic building blocks, reactors).
+- **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
+- **Transportation**: Extreme Gear Hoverboards (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
+- **Building**: Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
+- **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
+- **Performance**: Sodium, Iris Shaders, Lithium, FerriteCore, Entity Culling.

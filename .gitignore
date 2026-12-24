@@ -1,0 +1,16 @@
+# Gradle & build caches
+material-compass-mod/.gradle/
+material-compass-mod/build/
+material-compass-mod/run/
+material-compass-mod/.idea/
+*.iml
+
+# Temporary lookup / scratch / generated staging
+cf_lookup*.json
+assets-gen/
+server-pack/
+curseforge-pack/overrides/mods/*.jar
+dist/
+__pycache__/
+*.pyc
+.DS_Store

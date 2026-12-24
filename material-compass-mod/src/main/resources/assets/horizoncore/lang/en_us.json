@@ -1,0 +1,12 @@
+{
+  "itemGroup.horizoncore": "Horizon Builders",
+  "item.horizoncore.material_compass": "Material Compass",
+  "item.horizoncore.blue_star_board": "Blue Star Hoverboard",
+  "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
+  "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
+  "item.horizoncore.air_cell": "Compressed Air Cell",
+  "entity.horizoncore.hoverboard": "Extreme Gear Hoverboard",
+  "horizoncore.configuration.title": "Horizon Pack Core Config",
+  "horizoncore.configuration.material_compass": "Material Compass",
+  "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards"
+}
