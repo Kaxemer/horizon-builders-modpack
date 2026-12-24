@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 67-mod **Exploration, Building, Mekanism Tech, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 75-mod **Exploration, Building, Mekanism Tech, Enchanting, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.1.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.0.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizon-builders-1.0.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.0.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizoncore-1.0.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.0.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizon-builders-1.0.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.0.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/builders-qol-datapack-1.0.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.0.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.1.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizon-builders-1.1.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.0.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizoncore-1.0.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.1.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/horizon-builders-1.1.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.1.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.1.0/builders-qol-datapack-1.1.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.0.0.jar`)*.
 
 ---
 
@@ -26,7 +26,7 @@ Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (67 Mods)
+## Complete Mod List (75 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -55,6 +55,16 @@ Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`
 | [Mekanism: Generators](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-generators-fork) | Both | Power generation for Mekanism: Wind Turbines, Solar Arrays, Gas-Burning Generators, Industrial Turbines, and Fission/Fusion Reactors. |
 | [Mekanism: Tools](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-tools-fork) | Both | Craftable Osmium, Bronze, Steel, Lapis, Refined Glowstone, and Refined Obsidian armor, tools, and all-in-one Paxels. |
 | [Mekanism: Additions](https://www.curseforge.com/minecraft/mc-mods/horizon-mekanism-additions-fork) | Both | Vibrant colored plastic building blocks, glow panels, balloons, Obsidian TNT, and walkie-talkies. |
+
+### Enchanting & Additional Enchantments
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Enchanting Infuser](https://www.curseforge.com/minecraft/mc-mods/enchanting-infuser) | Both | Craft an Enchanting Infuser (and Advanced tier) to pick the **exact** enchantments you want directly for fair XP costs—no RNG roulette—plus repair and edit enchanted gear. |
+| [Easy Magic](https://www.curseforge.com/minecraft/mc-mods/easy-magic) | Both | Upgrades the vanilla Enchanting Table so items and lapis stay inside the table and lets you reroll enchantment choices for a small lapis/XP cost. |
+| [Dis-Enchanting Table](https://www.curseforge.com/minecraft/mc-mods/dis-enchanting-table) | Both | Strip enchantments off looted weapons, tools, and armor onto regular books so great enchantments never go to waste. |
+| [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | Client | Adds clear in-game tooltip descriptions for every vanilla and modded enchantment. |
+| [Expanded Enchantments - Get More](https://www.curseforge.com/minecraft/mc-mods/expanded-enchantments-get-more) | Both | Adds Lifesteal, Tank Armor, Auto-Smelting, Elytra upgrades, XP boosts, Glowing Helmets, Shock effects, curses, and guaranteed boss enchantment books. |
+| [Extra Enchantments](https://www.curseforge.com/minecraft/mc-mods/extra-enchantments-by-nmb) | Both | Adds 11 vanilla+ survival enchantments integrated into Enchanting Tables, Librarians, Loot Chests, Trial Vaults, and modded tools/ores/crops. |
 
 ### Building Blocks & Survival Helpers
 | Mod | Side | What It Does |
@@ -113,18 +123,20 @@ Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`
 | [FerriteCore](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Both | Significantly reduces RAM usage across modded block states and models on both client and server. |
 | [Entity Culling](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Client | Skips rendering hidden entities and block entities behind walls for major FPS gains in busy bases. |
 
-### Required Libraries & APIs (14)
+### Required Libraries & APIs (16)
 | Library | Side | Required By |
 | :--- | :---: | :--- |
 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials |
-| [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims |
+| [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims, Enchantment Descriptions |
 | [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree and in-game config menus |
 | [Cristel Lib](https://www.curseforge.com/minecraft/mc-mods/cristel-lib) | Both | Towns and Towers |
 | [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | Both | Wearable backpack slot (Sophisticated Backpacks) & Building Wands |
 | [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | Client | Rechiseled connected block textures |
 | [GlitchCore](https://www.curseforge.com/minecraft/mc-mods/glitchcore) | Both | Biomes O' Plenty |
 | [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic |
-| [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims |
+| [MonoLib](https://www.curseforge.com/minecraft/mc-mods/monolib) | Both | Dis-Enchanting Table |
+| [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims, Enchantment Descriptions |
+| [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Enchanting Infuser, Easy Magic |
 | [Shogi](https://www.curseforge.com/minecraft/mc-mods/shogi) | Both | Waystones (26.3 warp rules engine) |
 | [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | Both | Sophisticated Backpacks & Sophisticated Storage |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | Both | Rechiseled |
@@ -134,7 +146,7 @@ Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`
 ---
 
 ## Multiplayer Server Setup & Building From Source
-- **Dedicated Server Instructions**: See [`SERVER_SETUP.md`](./SERVER_SETUP.md) for Java 25, NeoForge `26.3.0.119`, client-only mod exclusions (the 8 mods marked `Client` above), `allow-flight=true`, and Simple Voice Chat port `24454`.
+- **Dedicated Server Instructions**: See [`SERVER_SETUP.md`](./SERVER_SETUP.md) for Java 25, NeoForge `26.3.0.119`, client-only mod exclusions (the 9 mods marked `Client` above), `allow-flight=true`, and Simple Voice Chat port `24454`.
 - **Player Guide & Recipes**: See [`MODPACK_GUIDE.md`](./MODPACK_GUIDE.md).
 - **Build From Source** (requires **Java 25**):
   ```bash

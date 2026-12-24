@@ -1,6 +1,6 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.0.0`), a 67-mod exploration, building, tech, teams, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.1.0`), a 75-mod exploration, building, tech, teams, enchanting, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
@@ -38,10 +38,11 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders Air Gauge p
 
 ---
 
-## 2. Full Mod Highlights (66 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (74 CurseForge Mods + Horizon Pack Core)
 - **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
 - **Teams, Parties & Claims**: Open Parties and Claims (create/join teams, ally friends, claim chunks right from Xaero's World Map!).
 - **Tech**: Full Mekanism 26.3 Suite (Mekanism Core, Generators, Tools, Additions — factories, 5x ore processing, Digital Miner, Jetpacks, MekaSuit, plastic building blocks, reactors).
+- **Enchanting & Additional Enchantments**: Enchanting Infuser (pick exact enchants for XP with zero RNG!), Easy Magic (reroll & keep items in table), Dis-Enchanting Table (strip enchants onto books), Enchantment Descriptions, Expanded Enchantments (Lifesteal, Auto-Smelt, Tank, Elytra upgrades, XP boosts, boss books), and Extra Enchantments (11 new survival enchants).
 - **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
 - **Transportation**: Extreme Gear Hoverboards (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
 - **Building**: Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
