@@ -1,6 +1,6 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.4.0`), a 79-mod exploration, building, tech, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.5.0`), an 82-mod exploration, building, cooking & farming, tech, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
@@ -59,8 +59,9 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (78 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (81 CurseForge Mods + Horizon Pack Core)
 - **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
+- **Cooking & Farming**: **Farmer's Delight Neoforged** (Cooking Pot, Stove, Skillet, Cutting Board, Knives, crops, Rich Soil, hearty Nourishment meals & placeable Feasts), **Cooking for Blockheads** (modular Cooking Table, Fridge, Oven, Sink, Spice Rack & Counters), and **Farming for Blockheads** (Market merchant for any seed/sapling right at your base!).
 - **Villager Trading & Trading Hall**: **Guild Trading Hall Charter** (custom instant 8-stall hall), **Easy Villagers** (pick up villagers as items + compact 1-block Trader/Auto-Trader/Breeder/Converter blocks), **Trade Cycling** (1-click trade reroll button), and **Trading Post** (trade with every villager in your hall from one central block).
 - **Teams, Parties & Claims**: Open Parties and Claims (create/join teams, ally friends, claim chunks right from Xaero's World Map!).
 - **Tech**: Full Mekanism 26.3 Suite (Mekanism Core, Generators, Tools, Additions — factories, 5x ore processing, Digital Miner, Jetpacks, MekaSuit, plastic building blocks, reactors).

@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 79-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+An 82-mod **Exploration, Building, Cooking & Farming, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.4.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.5.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.4.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizon-builders-1.4.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.3.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizoncore-1.3.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.4.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/horizon-builders-1.4.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.4.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.4.0/builders-qol-datapack-1.4.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.3.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.5.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.5.0/horizon-builders-1.5.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.3.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.5.0/horizoncore-1.3.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.5.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.5.0/horizon-builders-1.5.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.5.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.5.0/builders-qol-datapack-1.5.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.3.0.jar`)*.
 
 ---
 
@@ -29,7 +29,7 @@ Direct one-click downloads for **`v1.4.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (79 Mods)
+## Complete Mod List (82 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -43,6 +43,13 @@ Direct one-click downloads for **`v1.4.0`** (Minecraft **26.3** • NeoForge **`
 | [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones) | Both | Discoverable and craftable teleportation stones, Warp Scrolls, and Warp Stones for balanced fast travel between bases and biomes. |
 | [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) | Client | Clean corner minimap with waypoints, death markers, cave mode, and entity radar. |
 | [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | Client | Full-screen zoomable world map that integrates with waypoints, Waystones, and Open Parties & Claims. |
+
+### Cooking & Farming
+| Mod | Side | What It Does |
+| :--- | :---: | :--- |
+| [Farmer's Delight Neoforged](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-neoforged) | Both | Full cozy cooking & farming overhaul: Cooking Pot, Stove, Skillet, Cutting Board, Knives, tomatoes/onions/cabbages/rice, Rich Soil, Nourishment/Comfort buffs, stackable stews, and placeable multi-serving Feasts (full JEI + AppleSkin support). |
+| [Cooking for Blockheads](https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads) | Both | Modular multiblock kitchens (Cooking Table, Fridge, Oven, Sink, Spice Rack, Counters, Milk Jar) that pull ingredients across your whole kitchen for 1-click meal crafting. |
+| [Farming for Blockheads](https://www.curseforge.com/minecraft/mc-mods/farming-for-blockheads) | Both | Adds a Market merchant block where you can buy any vanilla or modded seeds & saplings (including Farmer's Delight and Biomes O' Plenty), plus Fertilized Farmland, Chicken Nests, and Feeding Troughs. |
 
 ### Villager Trading & Trading Hall
 | Mod | Side | What It Does |
@@ -140,7 +147,7 @@ Direct one-click downloads for **`v1.4.0`** (Minecraft **26.3** • NeoForge **`
 ### Required Libraries & APIs (17)
 | Library | Side | Required By |
 | :--- | :---: | :--- |
-| [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials |
+| [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials, Cooking for Blockheads, Farming for Blockheads |
 | [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims, Enchantment Descriptions |
 | [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree, Building Wands, Cristel Lib & in-game config menus |
 | [Cristel Lib](https://www.curseforge.com/minecraft/mc-mods/cristel-lib) | Both | Towns and Towers |

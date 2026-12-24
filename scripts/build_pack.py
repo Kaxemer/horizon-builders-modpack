@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.4.0"
+PACK_VERSION = "1.5.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 78 verified CurseForge 26.3 NeoForge mods & libraries.
+# 81 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -50,6 +50,11 @@ MODS = [
     {"slug": "easy-villagers", "name": "Easy Villagers", "category": "Villager Trading", "projectID": 400514, "fileID": 9289518, "side": "both"},
     {"slug": "trade-cycling", "name": "Trade Cycling", "category": "Villager Trading", "projectID": 570431, "fileID": 9155645, "side": "both"},
     {"slug": "trading-post", "name": "Trading Post", "category": "Villager Trading", "projectID": 539057, "fileID": 8963776, "side": "both"},
+
+    # --- Cooking & Farming ---
+    {"slug": "farmers-delight-neoforged", "name": "Farmer's Delight Neoforged", "category": "Cooking & Farming", "projectID": 1782500, "fileID": 10530197, "side": "both"},
+    {"slug": "cooking-for-blockheads", "name": "Cooking for Blockheads", "category": "Cooking & Farming", "projectID": 231484, "fileID": 10031258, "side": "both"},
+    {"slug": "farming-for-blockheads", "name": "Farming for Blockheads", "category": "Cooking & Farming", "projectID": 261924, "fileID": 9406287, "side": "both"},
 
     # --- Tech (Mekanism 26.3 Suite) ---
     {"slug": "mekanism-26-2-fork", "name": "Mekanism (26.3 Community Fork)", "category": "Tech (Mekanism)", "projectID": 1811674, "fileID": 9675094, "side": "both"},
