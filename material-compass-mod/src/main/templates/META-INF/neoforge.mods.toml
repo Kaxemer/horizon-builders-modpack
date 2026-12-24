@@ -34,3 +34,10 @@ Custom core mod for the Horizon Builders modpack (Minecraft 26.3 / NeoForge):
     versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mr_stronger_skilltreeforpufferfishsskills"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

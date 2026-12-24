@@ -1,10 +1,10 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.7.1`), a 107-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.7.2`), a 107-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.4.1.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.4.2.jar`)
 
 ### Kingdom Hearts Keyblades & Synthesis (4 Keyblades + Paopu Fruit + Orichalcum+)
 All 4 Keyblades are tagged as `#minecraft:swords` so **Better Combat** combo animations, **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!

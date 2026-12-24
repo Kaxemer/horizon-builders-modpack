@@ -3,8 +3,8 @@
 ## 1. Installing on Client (CurseForge App)
 1. Open the **CurseForge App** → **Minecraft**.
 2. Click **Create Custom Profile** → **Import**.
-3. Select `horizon-builders-1.7.1-mc26.3-curseforge.zip`.
-4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **106 verified CurseForge mods & libraries** (including Incendium, Nullscape, Bosses, Weapons, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.4.1.jar`** (Kingdom Hearts Keyblades & Synthesis + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
+3. Select `horizon-builders-1.7.2-mc26.3-curseforge.zip`.
+4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **106 verified CurseForge mods & libraries** (including Incendium, Nullscape, Bosses, Weapons, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.4.2.jar`** (Kingdom Hearts Keyblades & Synthesis + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
 5. Recommended RAM allocation in CurseForge profile settings: **8 GB** (up to 10 GB if running shaders with Iris + Chisels & Bits + Mekanism + Twilight Forest + AE2).
 
 ---
@@ -30,7 +30,7 @@
    - `xaeroworldmap-*.jar`
    - `EnchantmentDescriptions-*.jar`
    *(Keep ALL other mods — including `Incendium_*.jar`, `Nullscape_*.jar`, `ae2objects-*.jar`, `aeinfinitybooster-*.jar`, `mezz_config-*.jar`, `fusion-*.jar`, `elytratrims-*.jar`, `PlayerAnimationLibMerged-*.jar`, `guideme-*.jar`, `modonomicon-*.jar`, `geckolib-*.jar`, `valhelsia_core-*.jar`, and `silent-lib-*.jar` — on BOTH client and server!)*
-4. Confirm `horizoncore-1.4.1.jar` is present in the server's `mods/` folder (also included in the server kit zip). Because all **61 Builder's QoL Recipes** and built-in compatibility fixes are embedded inside `horizoncore-1.4.1.jar`, every server world loads them automatically.
+4. Confirm `horizoncore-1.4.2.jar` is present in the server's `mods/` folder (also included in the server kit zip). Because all **61 Builder's QoL Recipes** and built-in compatibility fixes are embedded inside `horizoncore-1.4.2.jar`, every server world loads them automatically.
 5. Merge settings from `server.properties.recommended` (especially `allow-flight=true` so players riding **Extreme Gear Hoverboards**, **Paragliders**, or **Mekanism Jetpacks** are never kicked for flying).
 6. Accept the EULA in `eula.txt` (`eula=true`) and start the server using `run.sh` (Linux/macOS) or `run.bat` (Windows).
 7. **Simple Voice Chat**: Open UDP port **`24454`** on your server firewall/router (or edit `config/voicechat/voicechat-server.properties` to match your host's assigned UDP port).

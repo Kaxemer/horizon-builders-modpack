@@ -6,16 +6,16 @@ A 107-mod **Exploration, Bosses & Dimensions, Kingdom Hearts Keyblades, Custom W
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.7.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.7.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.1/horizon-builders-1.7.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.4.1.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.1/horizoncore-1.4.1.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.7.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.1/horizon-builders-1.7.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.7.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.1/builders-qol-datapack-1.7.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.4.1.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.7.2-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizon-builders-1.7.2-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.4.2.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizoncore-1.4.2.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.7.2-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizon-builders-1.7.2-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.7.2-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/builders-qol-datapack-1.7.2-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.4.2.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.4.1.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.4.2.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
