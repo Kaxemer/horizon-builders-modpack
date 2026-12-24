@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.3.1"
+PACK_VERSION = "1.3.2"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 79 verified CurseForge 26.3 NeoForge mods & libraries.
+# 78 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -69,7 +69,6 @@ MODS = [
     {"slug": "monolib", "name": "MonoLib", "category": "Libraries", "projectID": 968432, "fileID": 9329751, "side": "both"},
     {"slug": "enchantment-descriptions", "name": "Enchantment Descriptions", "category": "Enchanting", "projectID": 250419, "fileID": 8993539, "side": "client"},
     {"slug": "expanded-enchantments-get-more", "name": "Expanded Enchantments - Get More", "category": "Enchanting", "projectID": 1528553, "fileID": 10134937, "side": "both"},
-    {"slug": "extra-enchantments-by-nmb", "name": "Extra Enchantments", "category": "Enchanting", "projectID": 1773024, "fileID": 9375740, "side": "both"},
 
     # --- Armor & Elytra Trims ---
     {"slug": "elytra-trims", "name": "Elytra Trims", "category": "Armor & Trims", "projectID": 876199, "fileID": 10422016, "side": "both"},

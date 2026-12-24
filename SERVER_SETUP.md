@@ -3,8 +3,8 @@
 ## 1. Installing on Client (CurseForge App)
 1. Open the **CurseForge App** → **Minecraft**.
 2. Click **Create Custom Profile** → **Import**.
-3. Select `horizon-builders-1.3.1-mc26.3-curseforge.zip`.
-4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **79 verified CurseForge mods & libraries** (including `MezzConfig` for JEI), and unpacks our custom **`horizoncore-1.2.0.jar`** (Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards + 61 Builder's QoL Recipes) plus pre-tuned configs.
+3. Select `horizon-builders-1.3.2-mc26.3-curseforge.zip`.
+4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **78 verified CurseForge mods & libraries** (including `MezzConfig` for JEI), and unpacks our custom **`horizoncore-1.2.0.jar`** (Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards + 61 Builder's QoL Recipes) plus pre-tuned configs.
 5. Recommended RAM allocation in CurseForge profile settings: **6 GB – 8 GB** (up to 10 GB if running shaders with Iris + Chisels & Bits + Mekanism).
 
 ---

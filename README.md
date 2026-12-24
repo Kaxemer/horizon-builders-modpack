@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-An 80-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 79-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.3.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.3.2`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.3.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizon-builders-1.3.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.2.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizoncore-1.2.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.3.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizon-builders-1.3.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.3.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/builders-qol-datapack-1.3.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.2.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.3.2-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizon-builders-1.3.2-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.2.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizoncore-1.2.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.3.2-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/horizon-builders-1.3.2-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.3.2-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.2/builders-qol-datapack-1.3.2-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.2.0.jar`)*.
 
 ---
 
@@ -29,7 +29,7 @@ Direct one-click downloads for **`v1.3.1`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (80 Mods)
+## Complete Mod List (79 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -78,7 +78,6 @@ Direct one-click downloads for **`v1.3.1`** (Minecraft **26.3** • NeoForge **`
 | [Dis-Enchanting Table](https://www.curseforge.com/minecraft/mc-mods/dis-enchanting-table) | Both | Strip enchantments off looted weapons, tools, and armor onto regular books so great enchantments never go to waste. |
 | [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | Client | Adds clear in-game tooltip descriptions for every vanilla and modded enchantment. |
 | [Expanded Enchantments - Get More](https://www.curseforge.com/minecraft/mc-mods/expanded-enchantments-get-more) | Both | Adds Lifesteal, Tank Armor, Auto-Smelting, Elytra upgrades, XP boosts, Glowing Helmets, Shock effects, curses, and guaranteed boss enchantment books. |
-| [Extra Enchantments](https://www.curseforge.com/minecraft/mc-mods/extra-enchantments-by-nmb) | Both | Adds 11 vanilla+ survival enchantments integrated into Enchanting Tables, Librarians, Loot Chests, Trial Vaults, and modded tools/ores/crops. |
 
 ### Building Blocks & Survival Helpers
 | Mod | Side | What It Does |
