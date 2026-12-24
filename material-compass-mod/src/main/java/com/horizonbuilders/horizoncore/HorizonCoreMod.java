@@ -15,6 +15,10 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
@@ -26,6 +30,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -168,9 +173,21 @@ public class HorizonCoreMod {
         ENTITIES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
 
+        modEventBus.addListener(this::onAddPackFinders);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Extreme Gear Hoverboards + Builder QoL Recipes");
+        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades + Extreme Gear Hoverboards + Compat Fixes");
+    }
+
+    private void onAddPackFinders(AddPackFindersEvent event) {
+        event.addPackFinders(
+                Identifier.fromNamespaceAndPath(MODID, "datapacks/compat_fixes"),
+                PackType.SERVER_DATA,
+                Component.literal("Horizon Builders Compatibility Fixes"),
+                PackSource.BUILT_IN,
+                true,
+                Pack.Position.TOP
+        );
     }
 
     public static Item getBoardItemForTier(HoverboardTier tier) {

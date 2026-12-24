@@ -27,3 +27,10 @@ Custom core mod for the Horizon Builders modpack (Minecraft 26.3 / NeoForge):
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="farmersdelight"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
