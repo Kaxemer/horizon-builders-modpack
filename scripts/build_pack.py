@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.3.0"
+PACK_VERSION = "1.3.1"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 78 verified CurseForge 26.3 NeoForge mods & libraries.
+# 79 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -72,7 +72,7 @@ MODS = [
     {"slug": "extra-enchantments-by-nmb", "name": "Extra Enchantments", "category": "Enchanting", "projectID": 1773024, "fileID": 9375740, "side": "both"},
 
     # --- Armor & Elytra Trims ---
-    {"slug": "elytra-trims", "name": "Elytra Trims", "category": "Armor & Trims", "projectID": 876199, "fileID": 10422016, "side": "client"},
+    {"slug": "elytra-trims", "name": "Elytra Trims", "category": "Armor & Trims", "projectID": 876199, "fileID": 10422016, "side": "both"},
     {"slug": "stackable-trims", "name": "Stackable Trims", "category": "Armor & Trims", "projectID": 876181, "fileID": 9445181, "side": "both"},
     {"slug": "stackable-elytra-trims", "name": "Stackable Elytra Trims", "category": "Armor & Trims", "projectID": 1579065, "fileID": 9451845, "side": "both"},
     {"slug": "distracting-trims", "name": "Distracting Trims", "category": "Armor & Trims", "projectID": 862201, "fileID": 8993934, "side": "both"},
@@ -90,7 +90,7 @@ MODS = [
     {"slug": "rechiseled", "name": "Rechiseled", "category": "Building", "projectID": 558998, "fileID": 10296184, "side": "both"},
     {"slug": "supermartijn642s-core-lib", "name": "SuperMartijn642's Core Lib", "category": "Libraries", "projectID": 454372, "fileID": 10414265, "side": "both"},
     {"slug": "supermartijn642s-config-lib", "name": "SuperMartijn642's Config Lib", "category": "Libraries", "projectID": 438332, "fileID": 8888046, "side": "both"},
-    {"slug": "fusion-connected-textures", "name": "Fusion (Connected Textures)", "category": "Libraries", "projectID": 854949, "fileID": 10397272, "side": "client"},
+    {"slug": "fusion-connected-textures", "name": "Fusion (Connected Textures)", "category": "Libraries", "projectID": 854949, "fileID": 10397272, "side": "both"},
     {"slug": "chisels-bits", "name": "Chisels & Bits", "category": "Building", "projectID": 231095, "fileID": 10354108, "side": "both"},
     {"slug": "building-wands", "name": "Building Wands", "category": "Building", "projectID": 363392, "fileID": 10077990, "side": "both"},
     {"slug": "effortless-building", "name": "Effortless Building", "category": "Building", "projectID": 302113, "fileID": 9116962, "side": "both"},
@@ -109,6 +109,7 @@ MODS = [
     {"slug": "curios", "name": "Curios API", "category": "Libraries", "projectID": 309927, "fileID": 9822276, "side": "both"},
     {"slug": "storage-drawers", "name": "Storage Drawers", "category": "Storage & QoL", "projectID": 223852, "fileID": 9124546, "side": "both"},
     {"slug": "jei", "name": "Just Enough Items (JEI)", "category": "Storage & QoL", "projectID": 238222, "fileID": 10060882, "side": "both"},
+    {"slug": "mezzconfig", "name": "MezzConfig", "category": "Libraries", "projectID": 1689768, "fileID": 10459388, "side": "both"},
     {"slug": "jade", "name": "Jade", "category": "Storage & QoL", "projectID": 324717, "fileID": 9042207, "side": "both"},
     {"slug": "mouse-tweaks", "name": "Mouse Tweaks", "category": "Storage & QoL", "projectID": 60089, "fileID": 8890228, "side": "client"},
     {"slug": "crafting-tweaks", "name": "Crafting Tweaks", "category": "Storage & QoL", "projectID": 233071, "fileID": 9423838, "side": "both"},

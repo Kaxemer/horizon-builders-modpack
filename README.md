@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 79-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+An 80-mod **Exploration, Building, Mekanism Tech, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.3.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.3.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.3.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.0/horizon-builders-1.3.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.2.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.0/horizoncore-1.2.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.3.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.0/horizon-builders-1.3.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.3.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.0/builders-qol-datapack-1.3.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.2.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.3.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizon-builders-1.3.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.2.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizoncore-1.2.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.3.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/horizon-builders-1.3.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.3.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.3.1/builders-qol-datapack-1.3.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.2.0.jar`)*.
 
 ---
 
@@ -29,7 +29,7 @@ Direct one-click downloads for **`v1.3.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (79 Mods)
+## Complete Mod List (80 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -100,7 +100,7 @@ Direct one-click downloads for **`v1.3.0`** (Minecraft **26.3** • NeoForge **`
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
 | [Paragliders](https://www.curseforge.com/minecraft/mc-mods/paragliders) | Both | Breath of the Wild–style Paraglider and Deku Leaf for soaring off mountains and riding campfire updrafts. |
-| [Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/elytra-trims) | Client | Apply armor trims, banners, dye colors, and glow ink directly onto your Elytra. |
+| [Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/elytra-trims) | Both | Apply armor trims, banners, dye colors, and glow ink directly onto your Elytra. |
 | [Stackable Trims](https://www.curseforge.com/minecraft/mc-mods/stackable-trims) | Both | Layer multiple armor trim patterns and colors onto a single piece of armor for unique custom styles. |
 | [Stackable Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/stackable-elytra-trims) | Both | Lets you stack multiple trims on Elytras as well, bridging Stackable Trims and Elytra Trims. |
 | [Distracting Trims](https://www.curseforge.com/minecraft/mc-mods/distracting-trims) | Both | Makes gold-trimmed armor pacify Piglins in the Nether so you can keep wearing your best gear. |
@@ -138,17 +138,18 @@ Direct one-click downloads for **`v1.3.0`** (Minecraft **26.3** • NeoForge **`
 | [FerriteCore](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Both | Significantly reduces RAM usage across modded block states and models on both client and server. |
 | [Entity Culling](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Client | Skips rendering hidden entities and block entities behind walls for major FPS gains in busy bases. |
 
-### Required Libraries & APIs (16)
+### Required Libraries & APIs (17)
 | Library | Side | Required By |
 | :--- | :---: | :--- |
 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials |
 | [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims, Enchantment Descriptions |
-| [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree and in-game config menus |
+| [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree, Building Wands, Cristel Lib & in-game config menus |
 | [Cristel Lib](https://www.curseforge.com/minecraft/mc-mods/cristel-lib) | Both | Towns and Towers |
 | [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | Both | Wearable backpack slot (Sophisticated Backpacks) & Building Wands |
-| [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | Client | Rechiseled connected block textures |
+| [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | Both | Rechiseled connected block textures |
 | [GlitchCore](https://www.curseforge.com/minecraft/mc-mods/glitchcore) | Both | Biomes O' Plenty |
-| [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic |
+| [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic, Terralith |
+| [MezzConfig](https://www.curseforge.com/minecraft/mc-mods/mezzconfig) | Both | Just Enough Items (JEI) |
 | [MonoLib](https://www.curseforge.com/minecraft/mc-mods/monolib) | Both | Dis-Enchanting Table |
 | [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims, Enchantment Descriptions |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Enchanting Infuser, Easy Magic, Easy Anvils, Trading Post |
@@ -161,7 +162,7 @@ Direct one-click downloads for **`v1.3.0`** (Minecraft **26.3** • NeoForge **`
 ---
 
 ## Multiplayer Server Setup & Building From Source
-- **Dedicated Server Instructions**: See [`SERVER_SETUP.md`](./SERVER_SETUP.md) for Java 25, NeoForge `26.3.0.119`, client-only mod exclusions (the 9 mods marked `Client` above), `allow-flight=true`, and Simple Voice Chat port `24454`.
+- **Dedicated Server Instructions**: See [`SERVER_SETUP.md`](./SERVER_SETUP.md) for Java 25, NeoForge `26.3.0.119`, client-only mod exclusions (the 7 mods marked `Client` above), `allow-flight=true`, and Simple Voice Chat port `24454`.
 - **Player Guide & Recipes**: See [`MODPACK_GUIDE.md`](./MODPACK_GUIDE.md).
 - **Build From Source** (requires **Java 25**):
   ```bash
