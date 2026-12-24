@@ -3,12 +3,12 @@
 A 67-mod **Exploration, Building, Mekanism Tech, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ## Quick Download & Install (Testing)
-Grab the latest release files from **[GitHub Releases](https://github.com/Kaxemer/horizon-builders-modpack/releases/latest)**:
+Direct one-click downloads for **`v1.0.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download `horizon-builders-1.0.0-mc26.3-curseforge.zip` → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download `horizoncore-1.0.0.jar` and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server**: Download `horizon-builders-1.0.0-mc26.3-server-kit.zip` and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Datapack**: Download `builders-qol-datapack-1.0.0-mc26.3.zip` *(already embedded automatically inside `horizoncore-1.0.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.0.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizon-builders-1.0.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.0.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizoncore-1.0.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.0.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/horizon-builders-1.0.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.0.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.0.0/builders-qol-datapack-1.0.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.0.0.jar`)*.
 
 ---
 
