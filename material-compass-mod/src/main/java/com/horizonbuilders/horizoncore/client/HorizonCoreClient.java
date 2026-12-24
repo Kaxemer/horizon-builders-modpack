@@ -21,6 +21,7 @@ public class HorizonCoreClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(this::registerRenderers);
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(new EnchantmentMasteryClient());
     }
 
     private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

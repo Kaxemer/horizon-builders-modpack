@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.2.0"
+PACK_VERSION = "1.3.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 77 verified CurseForge 26.3 NeoForge mods & libraries.
+# 78 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -63,6 +63,7 @@ MODS = [
     # --- Enchanting & Additional Enchantments ---
     {"slug": "enchanting-infuser", "name": "Enchanting Infuser", "category": "Enchanting", "projectID": 551151, "fileID": 9582308, "side": "both"},
     {"slug": "easy-magic", "name": "Easy Magic", "category": "Enchanting", "projectID": 456239, "fileID": 9582305, "side": "both"},
+    {"slug": "easy-anvils", "name": "Easy Anvils", "category": "Enchanting", "projectID": 682567, "fileID": 9099337, "side": "both"},
     {"slug": "puzzles-lib", "name": "Puzzles Lib", "category": "Libraries", "projectID": 495476, "fileID": 9807480, "side": "both"},
     {"slug": "dis-enchanting-table", "name": "Dis-Enchanting Table", "category": "Enchanting", "projectID": 933354, "fileID": 9330960, "side": "both"},
     {"slug": "monolib", "name": "MonoLib", "category": "Libraries", "projectID": 968432, "fileID": 9329751, "side": "both"},

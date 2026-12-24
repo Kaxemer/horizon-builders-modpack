@@ -1,12 +1,15 @@
 package com.horizonbuilders.horizoncore;
 
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
+import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
+import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.mojang.logging.LogUtils;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -19,6 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -70,6 +74,14 @@ public class HorizonCoreMod {
             props -> props.stacksTo(1).rarity(Rarity.RARE)
     );
 
+    public static final DeferredItem<MasteryTomeItem> MASTERY_TOME = ITEMS.registerItem(
+            "mastery_tome",
+            MasteryTomeItem::new,
+            props -> props.stacksTo(16)
+                    .rarity(Rarity.RARE)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<HoverboardEntity>> HOVERBOARD_ENTITY =
             ENTITIES.registerEntityType(
                     "hoverboard",
@@ -91,6 +103,7 @@ public class HorizonCoreMod {
                     .displayItems((parameters, output) -> {
                         output.accept(MATERIAL_COMPASS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
+                        output.accept(MASTERY_TOME.get());
                         output.accept(BLUE_STAR_BOARD.get());
                         output.accept(AMETHYST_SURGE_BOARD.get());
                         output.accept(HYPER_NOVA_BOARD.get());
@@ -104,8 +117,9 @@ public class HorizonCoreMod {
         ENTITIES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
 
+        NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Material Compass + Extreme Gear Hoverboards + Builder QoL Recipes");
+        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Extreme Gear Hoverboards + Builder QoL Recipes");
     }
 
     public static Item getBoardItemForTier(HoverboardTier tier) {

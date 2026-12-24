@@ -325,6 +325,44 @@ def main() -> None:
         {"model": {"type": "minecraft:model", "model": "horizoncore:item/trading_hall_charter"}},
     )
 
+    # 3c. Tome of Enchantment Mastery (golden & royal purple arcane book with star emblem)
+    M_O = (42, 22, 62, 255)
+    M_P1 = (118, 46, 178, 255)
+    M_P2 = (82, 28, 132, 255)
+    M_G1 = (255, 214, 72, 255)
+    M_G2 = (212, 154, 34, 255)
+    M_PG = (242, 234, 206, 255)
+    M_S = (255, 248, 172, 255)
+    tome_pat = [
+        "................",
+        "....OOOOOOOO....",
+        "...OGGGGGGGGO...",
+        "..OG11111111GO..",
+        "..O2111SS1111O..",
+        "..O211SGGS111O..",
+        "..O21SGGGGS11O..",
+        "..O211SGGS111O..",
+        "..O2111SS1111O..",
+        "..O2111111111O..",
+        "..OG22222222GO..",
+        "..O2PPPPPPPPO...",
+        "..O2PPPPPPPPO...",
+        "...OGGGGGGGGO...",
+        "....OOOOOOOO....",
+        "................",
+    ]
+    tm = {".": T, "O": M_O, "G": M_G1, "1": M_P1, "2": M_P2, "S": M_S, "P": M_PG}
+    tome_rows = [[(M_G2 if (ch == "G" and r in (2, 13)) else tm[ch]) for ch in line] for r, line in enumerate(tome_pat)]
+    write_png(tex_dst / "mastery_tome.png", 16, 16, tome_rows)
+    write_json(
+        ASSETS / "models" / "item" / "mastery_tome.json",
+        {"parent": "minecraft:item/generated", "textures": {"layer0": "horizoncore:item/mastery_tome"}},
+    )
+    write_json(
+        ASSETS / "items" / "mastery_tome.json",
+        {"model": {"type": "minecraft:model", "model": "horizoncore:item/mastery_tome"}},
+    )
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
@@ -332,6 +370,7 @@ def main() -> None:
             "itemGroup.horizoncore": "Horizon Builders",
             "item.horizoncore.material_compass": "Material Compass",
             "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
+            "item.horizoncore.mastery_tome": "Tome of Enchantment Mastery",
             "item.horizoncore.blue_star_board": "Blue Star Hoverboard",
             "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
             "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
@@ -368,6 +407,18 @@ def main() -> None:
                 "S": "minecraft:stone_bricks",
             },
             "result": {"id": "horizoncore:trading_hall_charter", "count": 1},
+        },
+        "mastery_tome": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": ["ALA", "LBL", "GLG"],
+            "key": {
+                "A": "minecraft:amethyst_shard",
+                "L": "minecraft:lapis_lazuli",
+                "B": "minecraft:book",
+                "G": "minecraft:gold_ingot",
+            },
+            "result": {"id": "horizoncore:mastery_tome", "count": 1},
         },
         "air_cell": {
             "type": "minecraft:crafting_shaped",

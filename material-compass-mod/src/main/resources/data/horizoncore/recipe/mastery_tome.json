@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ALA",
+    "LBL",
+    "GLG"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "L": "minecraft:lapis_lazuli",
+    "B": "minecraft:book",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "horizoncore:mastery_tome",
+    "count": 1
+  }
+}
