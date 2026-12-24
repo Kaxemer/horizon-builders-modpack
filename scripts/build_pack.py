@@ -17,16 +17,18 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.6.0"
+PACK_VERSION = "1.7.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 102 verified CurseForge 26.3 NeoForge mods & libraries.
+# 106 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
     {"slug": "terralith", "name": "Terralith", "category": "Exploration & Worldgen", "projectID": 513688, "fileID": 8994277, "side": "both"},
+    {"slug": "incendium", "name": "Incendium", "category": "Exploration & Worldgen", "projectID": 591388, "fileID": 9147441, "side": "both"},
+    {"slug": "nullscape", "name": "Nullscape", "category": "Exploration & Worldgen", "projectID": 570354, "fileID": 9001762, "side": "both"},
     {"slug": "tectonic", "name": "Tectonic", "category": "Exploration & Worldgen", "projectID": 686836, "fileID": 8995545, "side": "both", "note": "Pinned to 3.0.31 for Terralith compatibility"},
     {"slug": "lithostitched", "name": "Lithostitched", "category": "Libraries", "projectID": 936015, "fileID": 10063449, "side": "both"},
     {"slug": "biomes-o-plenty", "name": "Biomes O' Plenty", "category": "Exploration & Worldgen", "projectID": 220318, "fileID": 10265528, "side": "both"},
@@ -61,6 +63,8 @@ MODS = [
 
     # --- Grindy Progression, Tech & Magic ---
     {"slug": "applied-energistics-2", "name": "Applied Energistics 2 (AE2)", "category": "Tech & Progression", "projectID": 223794, "fileID": 10145035, "side": "both"},
+    {"slug": "ae2-objects", "name": "AE2 Objects", "category": "Tech & Progression", "projectID": 1673362, "fileID": 9586166, "side": "both"},
+    {"slug": "aeinfinitybooster", "name": "AEInfinityBooster", "category": "Tech & Progression", "projectID": 559313, "fileID": 9483398, "side": "both"},
     {"slug": "powah-rearchitected", "name": "Powah! (Rearchitected)", "category": "Tech & Progression", "projectID": 633483, "fileID": 9561184, "side": "both"},
     {"slug": "guideme", "name": "GuideME", "category": "Libraries", "projectID": 1173950, "fileID": 9397723, "side": "both"},
     {"slug": "occultism", "name": "Occultism", "category": "Tech & Progression", "projectID": 361026, "fileID": 10302959, "side": "both"},
@@ -187,13 +191,14 @@ def build_manifest() -> dict:
     }
 
 
-def build_modlist_html() -> str:
+def build_modlist_html(mod_jar_name: str) -> str:
     items = []
     for m in MODS:
         url = f"https://www.curseforge.com/minecraft/mc-mods/{m['slug']}"
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
-        "<li><strong>Horizon Pack Core (horizoncore-1.1.0.jar)</strong> — Custom bundled mod: "
+        f"<li><strong>Horizon Pack Core ({mod_jar_name})</strong> — Custom bundled mod: "
+        "Kingdom Hearts Keyblades &amp; Synthesis + Max-Level Enchantment Visualizer &amp; Mastery Tome + "
         "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + Builder's QoL Recipes</li>"
     )
     return "<ul>\n" + "\n".join(items) + "\n</ul>\n"
@@ -225,7 +230,7 @@ def main() -> None:
     # Write manifest.json and modlist.html
     manifest = build_manifest()
     (PACK_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (PACK_DIR / "modlist.html").write_text(build_modlist_html(), encoding="utf-8")
+    (PACK_DIR / "modlist.html").write_text(build_modlist_html(mod_jar.name), encoding="utf-8")
 
     # Package CurseForge Client Modpack ZIP
     cf_zip = DIST_DIR / f"{PACK_SLUG}-{PACK_VERSION}-mc{MC_VERSION}-curseforge.zip"

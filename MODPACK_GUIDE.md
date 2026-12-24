@@ -1,6 +1,6 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.6.0`), a 103-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.7.0`), a 107-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
@@ -68,11 +68,11 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (102 CurseForge Mods + Horizon Pack Core)
-- **Bosses & Adventure Dimensions**: **The Twilight Forest** + **Twilight Forest Bosses Resurrection** (7+ iconic bosses + multiplayer respawn pedestals), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
+## 2. Full Mod Highlights (106 CurseForge Mods + Horizon Pack Core)
+- **Bosses & Adventure Dimensions**: **The Twilight Forest** + **Twilight Forest Bosses Resurrection** (7+ iconic bosses + multiplayer respawn pedestals), **Incendium** (Nether overhaul with 8 biomes, 9 structures & mini-bosses), **Nullscape** (End dimension terrain overhaul), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
 - **Weapons, Gear & Combat**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **Silent Gear** (custom alloy weapons/tools/armor), **Better Combat** (Minecraft Dungeons combo swings & dual-wielding), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas).
-- **Grindy Progression, Tech & Magic**: **Applied Energistics 2 (AE2)** (digital ME storage & autocrafting), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
-- **Exploration & Worldgen**: Terralith, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
+- **Grindy Progression, Tech & Magic**: **Applied Energistics 2 (AE2)** + **AE2 Objects** (typeless Deep Storage DISK cells) + **AEInfinityBooster** (unlimited/cross-dimension wireless range), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
+- **Exploration & Worldgen**: Terralith, Incendium, Nullscape, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
 - **Cooking & Farming**: **Farmer's Delight Neoforged** (Cooking Pot, Stove, Skillet, Cutting Board, Knives, crops, Rich Soil, hearty Nourishment meals & placeable Feasts), **Cooking for Blockheads** (modular Cooking Table, Fridge, Oven, Sink, Spice Rack & Counters), and **Farming for Blockheads** (Market merchant for any seed/sapling right at your base!).
 - **Villager Trading & Trading Hall**: **Guild Trading Hall Charter** (custom instant 8-stall hall), **Easy Villagers** (pick up villagers as items + compact 1-block Trader/Auto-Trader/Breeder/Converter blocks), **Trade Cycling** (1-click trade reroll button), and **Trading Post** (trade with every villager in your hall from one central block).
 - **Teams, Parties & Claims**: Open Parties and Claims (create/join teams, ally friends, claim chunks right from Xaero's World Map!).

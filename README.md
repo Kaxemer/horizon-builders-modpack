@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 103-mod **Exploration, Bosses & Dimensions, Kingdom Hearts Keyblades, Custom Weapons, Grindy Tech & Magic, Building, Cooking & Farming, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 107-mod **Exploration, Bosses & Dimensions, Kingdom Hearts Keyblades, Custom Weapons, Grindy Tech & Magic, Building, Cooking & Farming, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.6.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.7.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.6.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.6.0/horizon-builders-1.6.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.4.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.6.0/horizoncore-1.4.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.6.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.6.0/horizon-builders-1.6.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.6.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.6.0/builders-qol-datapack-1.6.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.4.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.7.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.0/horizon-builders-1.7.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.4.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.0/horizoncore-1.4.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.7.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.0/horizon-builders-1.7.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.7.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.0/builders-qol-datapack-1.7.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.4.0.jar`)*.
 
 ---
 
@@ -30,12 +30,14 @@ Direct one-click downloads for **`v1.6.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (103 Mods)
+## Complete Mod List (107 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
 | [Terralith](https://www.curseforge.com/minecraft/mc-mods/terralith) | Both | Adds 90+ breathtaking Overworld biomes and caves using vanilla blocks (updated with 26.3 Poplar blocks and camps). |
+| [Incendium](https://www.curseforge.com/minecraft/mc-mods/incendium) | Both | Stardust Labs' massive **Nether overhaul**: raises height to 192, adds 8 biomes, 9 structures (Forbidden Castle, Sanctum, Nether Reactor, etc.), custom mini-bosses, and special loot. |
+| [Nullscape](https://www.curseforge.com/minecraft/mc-mods/nullscape) | Both | Stardust Labs' **End dimension overhaul**: transforms the outer End into surreal floating islands, crystal peaks, and shattered expanses (pairs cleanly with True Ending & End Remastered). |
 | [Tectonic](https://www.curseforge.com/minecraft/mc-mods/tectonic) | Both | Overhauls terrain shaping with dramatic mountain ranges, wider rivers, deep oceans, and underground rivers *(pinned to `3.0.31` for full Terralith compatibility)*. |
 | [Biomes O' Plenty](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty) | Both | Adds dozens of atmospheric biomes plus new wood types, flowers, stone palettes, and decorative blocks for builders. |
 | [Dungeons and Taverns](https://www.curseforge.com/minecraft/mc-mods/dungeon-and-taverns) | Both | Populates the world with cozy roadside taverns, explorer maps, and sprawling vanilla-style adventure dungeons. |
@@ -68,6 +70,8 @@ Direct one-click downloads for **`v1.6.0`** (Minecraft **26.3** • NeoForge **`
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
 | [Applied Energistics 2 (AE2)](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2) | Both | Endgame digital ME storage networks, crafting CPUs, full molecular autocrafting factories, and spatial storage (pairs cleanly with Mekanism). |
+| [AE2 Objects](https://www.curseforge.com/minecraft/mc-mods/ae2-objects) | Both | Adds high-density Deep Storage DISK cells with **no 63-item-type limit** (continuation of *AE2 Things*). |
+| [AEInfinityBooster](https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster) | Both | Adds the craftable **Infinity Range Card** and **Dimension Card** so AE2 Wireless Terminals reach across unlimited distance and dimensions. |
 | [Powah! (Rearchitected)](https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected) | Both | Multi-tier energy progression (Starter → Nitro) with Energizing Orb crafting, wireless Ender Gates/Cells, Player Transmitters, and massive Reactors. |
 | [Occultism](https://www.curseforge.com/minecraft/mc-mods/occultism) | Both | Deep ritual magic grind: summon Foliot, Djinni, Afrit, and Marid spirits for up to 6x ore crushing, dimensional quarry miners, spirit storage, and familiars. |
 | [Pufferfish's Skills](https://www.curseforge.com/minecraft/mc-mods/puffish-skills) | Both | Long-term RPG skill tree engine that lets players grind XP across activities to unlock permanent passive bonuses. |
