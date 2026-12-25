@@ -286,7 +286,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.10.0 • MC 26.3 • 118 Mods"),
+                Component.literal("v1.10.1 • MC 26.3 • 118 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -399,9 +399,10 @@ public class HorizonCodexScreen extends Screen {
                                 "Whenever a brand-new world is created, Horizon Pack Core searches outward from (0, 0) for a lush, temperate, snow-free Overworld biome (Plains, Meadow, Cherry Grove, Forest, or Savanna) and moves world spawn right into Twilight Town's central plaza."),
                         new Entry("Landmarks of Twilight Town", COLOR_GOLD, "Fully Lit, Mob-Proof & Starter-Friendly",
                                 "• Station Heights Clock Tower (North): Iconic brick & sandstone tower with 4 glowing clock faces, spiral stairs to the sunset balcony, and a welcome chest on the perch.\n"
-                                + "• Moogle Synthesis & Smithy (East): Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, and a starter supply barrel.\n"
-                                + "• The Usual Spot Inn (West): Warm hangout with Beds to set your spawn, Smoker, Bookshelves, and cozy lanterns.\n"
-                                + "• Central Sandlot Plaza & Fountain: Paved gathering plaza with 4 cardinal gateways leading out into the world."),
+                                + "• Moogle Synthesis & Smithy (North-East): Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, and a starter supply barrel.\n"
+                                + "• The Usual Spot Inn (North-West): Warm hangout with Beds to set your spawn, Smoker, Bookshelves, and cozy lanterns.\n"
+                                + "• Twilight Market Trading Hall (South-East): Themed 8-stall covered market arcade with striped wool canopies, workstations, 2 starter villagers + 6 open stalls for Easy Villagers, a Central Emerald Pedestal ready for a Trading Post, Village Bell, and starter Emeralds barrel!\n"
+                                + "• The Sandlot Courtyard (South-West): Raised Struggle sparring ring, benches & cherry blossom trees."),
                         new Entry("Commands & Config", COLOR_CYAN, "Configurable in horizoncore-local.toml",
                                 "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town.\n"
                                 + "• /twilighttown build (OP) — Builds Twilight Town at a temperate spot near you in an existing world.\n"

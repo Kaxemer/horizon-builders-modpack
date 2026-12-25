@@ -1,17 +1,18 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.10.0`), a 118-mod Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.10.1`), a 118-mod Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.7.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.7.1.jar`)
 
-### Twilight Town Starting Hub (Temperate Non-Arctic Spawn!)
+### Twilight Town Starting Hub & Themed Trading Hall (Temperate Non-Arctic Spawn!)
 Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds a warm Kingdom Hearts–inspired **Twilight Town**:
 - **Station Heights Clock Tower (North)**: Soaring sandstone & brick tower with 4 glowing clock faces, climbable interior spiral stairs, and a sunset overlook balcony with a **Welcome Chest** (including a **Paopu Fruit**, **Golden Bananas**, and a spare Codex).
-- **Moogle Synthesis & Smithy Shop (East)**: Full Day-1 workstations (Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, Grindstone) plus a **Starter Supply Barrel** (stone tools, food, torches, Compass & Spyglass).
-- **"The Usual Spot" Bakery & Inn (West)**: Cozy hangout with **Beds** ready to set your spawn, Smoker, Campfire hearth, Bookshelves, and food barrel.
-- **Central Sandlot Plaza & Fountain**: Fully lit, mob-proof terraced stone courtyard with 4 cardinal gateways leading out into the wild.
+- **Moogle Synthesis & Smithy Shop (North-East)**: Full Day-1 workstations (Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, Grindstone) plus a **Starter Supply Barrel** (stone tools, food, torches, Compass & Spyglass).
+- **"The Usual Spot" Bakery & Inn (North-West)**: Cozy hangout with **Beds** ready to set your spawn, Smoker, Campfire hearth, Bookshelves, and food barrel.
+- **Twilight Market Trading Hall (South-East)**: Warm sandstone-and-brick **8-stall covered Kingdom Hearts Market Arcade** with striped wool stall canopies, stained-glass sunset skylights, Village Bell, 8 workstation-equipped mob-proof stalls (**2 Lecterns, Fletching Table, Cartography Table, Blast Furnace, Smithing Table, Stonecutter, Brewing Stand**), **2 persistent starter villagers** already ready to trade (+ 6 open stalls for **Easy Villagers**), a **Central Emerald Pedestal** ready for a **Trading Post**, and a trade barrel with starter Emeralds, Paper, Books & a Name Tag!
+- **The Sandlot Struggle Courtyard (South-West)**: Iconic raised oak-and-brick sparring ring with spectator benches & cherry blossom trees.
 - **Commands**: `/twilighttown locate` shows coordinates anytime; operators can run `/twilighttown build` in existing worlds.
 
 ### Horizon Builders Codex (Searchable In-Game Modpack Guide!)

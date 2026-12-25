@@ -10,6 +10,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -36,12 +39,15 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Generates a warm, temperate Kingdom Hearts–inspired "Twilight Town" starting hub
  * at a guaranteed non-arctic, snow-free Overworld spawn location:
  * - Station Heights Clock Tower (North) with 4 glowing clock faces, spiral stairs & sunset perch chest
- * - Moogle Synthesis & Smithy Shop (East) with Day-1 workstations & starter barrel
- * - "The Usual Spot" Bakery & Inn (West) with beds, hearth & cozy interior
- * - Central Sandlot Plaza with stone fountain, welcome sign, cherry planters & 4 cardinal gateways
+ * - Moogle Synthesis & Smithy Shop (North-East) with Day-1 workstations & starter barrel
+ * - "The Usual Spot" Bakery & Inn (North-West) with beds, hearth & cozy interior
+ * - Twilight Market Trading Hall (South-East): 8-stall themed villager arcade with striped wool canopies,
+ *   workstations, 2 starter villagers, Village Bell, trade supply barrel & Central Emerald Pedestal
+ * - The Sandlot Struggle Courtyard (South-West): iconic wooden sparring ring & cherry blossom park
+ * - Central Plaza Fountain, welcome sign, streetlamps & 3 arched cardinal gateways
  */
 public final class TwilightTownGenerator {
-    private static final int RADIUS = 17;
+    private static final int RADIUS = 20;
 
     private static final List<String> BLOCKED_BIOME_KEYWORDS = List.of(
             "snow", "ice", "frozen", "cold", "glacier", "tundra", "arctic", "frost", "winter",
@@ -228,28 +234,34 @@ public final class TwilightTownGenerator {
         // 2. Perimeter stone-brick courtyard wall + 3 cardinal arched gateways (South, East, West)
         buildPerimeterWallsAndGateways(level, ox, oy, oz);
 
-        // 3. Central Sandlot Fountain & Welcome Signpost
+        // 3. Central Plaza Fountain & Welcome Signpost
         buildCentralFountain(level, ox, oy, oz);
         placeSign(
                 level,
                 new BlockPos(ox + 2, oy + 1, oz + 5),
                 0,
                 "✦ TWILIGHT TOWN ✦",
-                "Horizon Builders",
-                "Open your Codex!",
-                "Clock Tower -> N"
+                "Clock Tower -> N",
+                "Trading Hall -> SE",
+                "Open your Codex!"
         );
 
-        // 4. Iconic Station Heights Clock Tower (North side: dx [-4..4], dz [-15..-7])
-        buildClockTower(level, ox, oy, oz - 11);
+        // 4. Iconic Station Heights Clock Tower (North: dx [-4..4], dz [-18..-10])
+        buildClockTower(level, ox, oy, oz - 14);
 
-        // 5. Moogle Synthesis & Smithy Shop (East side: dx [7..15], dz [-5..5])
-        buildMoogleSmithy(level, ox + 11, oy, oz);
+        // 5. Moogle Synthesis & Smithy Shop (North-East: dx [11..17], dz [-14..-6])
+        buildMoogleSmithy(level, ox + 14, oy, oz - 10);
 
-        // 6. "The Usual Spot" Twilight Bakery & Inn (West side: dx [-15..-7], dz [-5..5])
-        buildUsualSpotInn(level, ox - 11, oy, oz);
+        // 6. "The Usual Spot" Twilight Bakery & Inn (North-West: dx [-17..-11], dz [-14..-6])
+        buildUsualSpotInn(level, ox - 14, oy, oz - 10);
 
-        // 7. Streetlamps, Cherry Blossom Planters & Outer Stair Ramps
+        // 7. Twilight Market Trading Hall (South-East: dx [4..18], dz [5..17] — 8-stall themed arcade!)
+        buildTwilightMarketTradingHall(level, ox + 11, oy, oz + 11);
+
+        // 8. The Sandlot Struggle Courtyard & Blossom Park (South-West: dx [-17..-5], dz [5..17])
+        buildSandlotCourtyard(level, ox - 11, oy, oz + 11);
+
+        // 9. Streetlamps, Cherry Blossom Planters & Outer Stair Ramps
         buildStreetlampsAndGreenery(level, ox, oy, oz);
         buildOuterAccessStairs(level, ox, oy, oz);
 
@@ -343,7 +355,7 @@ public final class TwilightTownGenerator {
     }
 
     private static void buildCentralFountain(ServerLevel level, int ox, int oy, int oz) {
-        int fz = oz + 1;
+        int fz = oz;
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 boolean border = Math.abs(dx) == 2 || Math.abs(dz) == 2;
@@ -716,9 +728,284 @@ public final class TwilightTownGenerator {
         setBlock(level, awningX, baseY + 3, cz + 2, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
     }
 
+    /**
+     * Twilight Market Trading Hall (South-East quadrant, 15x13 covered Kingdom Hearts–themed market arcade):
+     * - Warm brick & smooth sandstone facade, stripped oak columns, pitched brick/terracotta roof with stained-glass skylight
+     * - West double-arch entrance with striped orange/gold/white wool market awning & Village Bell
+     * - 8 mob-proof enclosed villager stalls (4 North + 4 South) with workstations, top trapdoors & striped canopies
+     * - 2 persistent starter villagers already ready to trade + 6 open stalls for Easy Villagers
+     * - Central Emerald Pedestal marked for a Trading Post + East-end trade treasury barrel & chests
+     */
+    private static void buildTwilightMarketTradingHall(ServerLevel level, int cx, int baseY, int cz) {
+        int halfX = 7;
+        int halfZ = 6;
+
+        // 1. Warm tiled arcade floor (smooth sandstone promenade + brick stall trim + oak plank cubicles)
+        for (int dx = -halfX; dx <= halfX; dx++) {
+            for (int dz = -halfZ; dz <= halfZ; dz++) {
+                BlockState floor;
+                if (Math.abs(dz) >= 4) {
+                    floor = Blocks.OAK_PLANKS.defaultBlockState();
+                } else if (Math.abs(dz) <= 1 && Math.abs(dx) <= 5) {
+                    floor = ((dx + dz) & 1) == 0
+                            ? Blocks.SMOOTH_SANDSTONE.defaultBlockState()
+                            : Blocks.SANDSTONE.defaultBlockState();
+                } else {
+                    floor = Blocks.STONE_BRICKS.defaultBlockState();
+                }
+                setBlock(level, cx + dx, baseY, cz + dz, floor);
+            }
+        }
+
+        // 2. Exterior walls (y = 1..5) with wide arched West entrance facing the main South Avenue
+        for (int y = 1; y <= 5; y++) {
+            for (int dx = -halfX; dx <= halfX; dx++) {
+                for (int dz = -halfZ; dz <= halfZ; dz++) {
+                    boolean wall = Math.abs(dx) == halfX || Math.abs(dz) == halfZ;
+                    boolean corner = Math.abs(dx) == halfX && Math.abs(dz) == halfZ;
+                    if (!wall) {
+                        continue;
+                    }
+                    // Wide arched West entrance (dx == -halfX, dz in [-1..1], y in [1..3])
+                    if (dx == -halfX && Math.abs(dz) <= 1 && y <= 3) {
+                        continue;
+                    }
+                    // Stained-glass sunset rose window on the East apse wall (dx == +halfX, dz in [-1..1], y in [2..4])
+                    if (dx == halfX && Math.abs(dz) <= 1 && y >= 2 && y <= 4) {
+                        setBlock(level, cx + dx, baseY + y, cz + dz,
+                                Blocks.STAINED_GLASS_PANE.pick(y == 3 ? DyeColor.YELLOW : DyeColor.ORANGE).defaultBlockState());
+                        continue;
+                    }
+                    // Upper clerestory windows along North & South exterior walls (y == 4)
+                    if (Math.abs(dz) == halfZ && y == 4 && Math.abs(dx) <= 5 && (dx % 2 == 0)) {
+                        setBlock(level, cx + dx, baseY + y, cz + dz,
+                                Blocks.STAINED_GLASS_PANE.pick(DyeColor.ORANGE).defaultBlockState());
+                        continue;
+                    }
+                    BlockState mat;
+                    if (corner || (Math.abs(dz) == halfZ && (dx == -3 || dx == 1 || dx == 4))) {
+                        mat = Blocks.STRIPPED_OAK_LOG.defaultBlockState();
+                    } else if (y == 1) {
+                        mat = Blocks.BRICKS.defaultBlockState();
+                    } else if (y == 5) {
+                        mat = Blocks.TERRACOTTA.defaultBlockState();
+                    } else {
+                        mat = Blocks.SMOOTH_SANDSTONE.defaultBlockState();
+                    }
+                    setBlock(level, cx + dx, baseY + y, cz + dz, mat);
+                }
+            }
+        }
+
+        // 3. Pitched brick-stair & orange-terracotta arcade roof with glowing skylight ridge (y = 6..10)
+        for (int step = 0; step <= 4; step++) {
+            int rz = halfZ + 1 - step;
+            int y = baseY + 6 + step;
+            for (int dx = -halfX - 1; dx <= halfX + 1; dx++) {
+                if (rz > 2) {
+                    setBlock(level, cx + dx, y, cz - rz,
+                            Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH).setValue(StairBlock.HALF, Half.BOTTOM));
+                    setBlock(level, cx + dx, y, cz + rz,
+                            Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH).setValue(StairBlock.HALF, Half.BOTTOM));
+                } else if (rz == 2) {
+                    setBlock(level, cx + dx, y, cz - 2, Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE).defaultBlockState());
+                    setBlock(level, cx + dx, y, cz + 2, Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE).defaultBlockState());
+                    // Flat skylight cap spanning dz in [-1..1] at top ridge
+                    for (int dz = -1; dz <= 1; dz++) {
+                        boolean isRib = (dx == -halfX || dx == halfX || dx == -2 || dx == 2);
+                        BlockState top = isRib
+                                ? Blocks.STRIPPED_OAK_LOG.defaultBlockState()
+                                : (dz == 0
+                                        ? Blocks.STAINED_GLASS.pick(DyeColor.ORANGE).defaultBlockState()
+                                        : Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE).defaultBlockState());
+                        setBlock(level, cx + dx, y, cz + dz, top);
+                    }
+                }
+                // Fill West & East gable ends cleanly
+                if (Math.abs(dx) == halfX && rz > 2) {
+                    for (int fz = -(rz - 1); fz <= rz - 1; fz++) {
+                        setBlock(level, cx + dx, y, cz + fz, Blocks.SMOOTH_SANDSTONE.defaultBlockState());
+                    }
+                }
+            }
+        }
+
+        // 4. West Entrance Striped Market Awning, Lanterns & Village Bell
+        int awningX = cx - halfX - 1;
+        for (int dz = -2; dz <= 2; dz++) {
+            DyeColor col = (dz & 1) == 0 ? DyeColor.ORANGE : DyeColor.WHITE;
+            setBlock(level, awningX, baseY + 4, cz + dz, Blocks.WOOL.pick(col).defaultBlockState());
+        }
+        setBlock(level, awningX, baseY + 3, cz - 2, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        setBlock(level, awningX, baseY + 3, cz + 2, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        setBlock(level, cx - halfX + 1, baseY + 4, cz, Blocks.BELL.defaultBlockState());
+
+        // 5. Eight Mob-Proof Enclosed Villager Stalls (4 North + 4 South)
+        int[] stallOffsetsX = {-4, -2, 0, 2};
+        BlockState[] northStations = {
+                Blocks.LECTERN.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH),
+                Blocks.LECTERN.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH),
+                Blocks.FLETCHING_TABLE.defaultBlockState(),
+                Blocks.CARTOGRAPHY_TABLE.defaultBlockState()
+        };
+        BlockState[] southStations = {
+                Blocks.BLAST_FURNACE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH),
+                Blocks.SMITHING_TABLE.defaultBlockState(),
+                Blocks.STONECUTTER.defaultBlockState(),
+                Blocks.BREWING_STAND.defaultBlockState()
+        };
+
+        // Dividers between stalls (x = -5, -3, -1, +1, +3) on both North (dz = -5..-4) and South (dz = +4..+5)
+        for (int divX : new int[]{-5, -3, -1, 1, 3}) {
+            for (int y = 1; y <= 3; y++) {
+                BlockState divBlock = (y == 1) ? Blocks.BRICKS.defaultBlockState()
+                        : (divX == -5 || divX == 3 ? Blocks.STRIPPED_OAK_LOG.defaultBlockState() : Blocks.SMOOTH_SANDSTONE.defaultBlockState());
+                setBlock(level, cx + divX, baseY + y, cz - 5, divBlock);
+                setBlock(level, cx + divX, baseY + y, cz - 4, divBlock);
+                setBlock(level, cx + divX, baseY + y, cz + 4, divBlock);
+                setBlock(level, cx + divX, baseY + y, cz + 5, divBlock);
+            }
+            // Overhead oak beam across stalls for warm market arcade framing
+            setBlock(level, cx + divX, baseY + 4, cz - 5, Blocks.OAK_PLANKS.defaultBlockState());
+            setBlock(level, cx + divX, baseY + 4, cz - 4, Blocks.OAK_PLANKS.defaultBlockState());
+            setBlock(level, cx + divX, baseY + 4, cz + 4, Blocks.OAK_PLANKS.defaultBlockState());
+            setBlock(level, cx + divX, baseY + 4, cz + 5, Blocks.OAK_PLANKS.defaultBlockState());
+        }
+
+        // Populate each of the 8 stalls with workstation, top trapdoor lock, striped wool canopy & solid ceiling
+        for (int i = 0; i < 4; i++) {
+            int sx = cx + stallOffsetsX[i];
+            DyeColor nCanopy = (i % 2 == 0) ? DyeColor.ORANGE : DyeColor.WHITE;
+            DyeColor sCanopy = (i % 2 == 0) ? DyeColor.YELLOW : DyeColor.WHITE;
+
+            // North stall cubicle at (sx, baseY+1..2, cz-5), workstation at cz-4
+            setBlock(level, sx, baseY + 1, cz - 5, Blocks.AIR.defaultBlockState());
+            setBlock(level, sx, baseY + 2, cz - 5, Blocks.AIR.defaultBlockState());
+            setBlock(level, sx, baseY + 3, cz - 5, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+            setBlock(level, sx, baseY + 4, cz - 5, Blocks.OAK_PLANKS.defaultBlockState());
+            setBlock(level, sx, baseY + 1, cz - 4, northStations[i]);
+            setBlock(level, sx, baseY + 2, cz - 4, Blocks.OAK_TRAPDOOR.defaultBlockState()
+                    .setValue(TrapDoorBlock.FACING, Direction.SOUTH)
+                    .setValue(TrapDoorBlock.HALF, Half.TOP)
+                    .setValue(TrapDoorBlock.OPEN, false));
+            setBlock(level, sx, baseY + 3, cz - 4, Blocks.WOOL.pick(nCanopy).defaultBlockState());
+            setBlock(level, sx, baseY + 4, cz - 4, Blocks.OAK_PLANKS.defaultBlockState());
+
+            // South stall cubicle at (sx, baseY+1..2, cz+5), workstation at cz+4
+            setBlock(level, sx, baseY + 1, cz + 5, Blocks.AIR.defaultBlockState());
+            setBlock(level, sx, baseY + 2, cz + 5, Blocks.AIR.defaultBlockState());
+            setBlock(level, sx, baseY + 3, cz + 5, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+            setBlock(level, sx, baseY + 4, cz + 5, Blocks.OAK_PLANKS.defaultBlockState());
+            setBlock(level, sx, baseY + 1, cz + 4, southStations[i]);
+            setBlock(level, sx, baseY + 2, cz + 4, Blocks.OAK_TRAPDOOR.defaultBlockState()
+                    .setValue(TrapDoorBlock.FACING, Direction.NORTH)
+                    .setValue(TrapDoorBlock.HALF, Half.TOP)
+                    .setValue(TrapDoorBlock.OPEN, false));
+            setBlock(level, sx, baseY + 3, cz + 4, Blocks.WOOL.pick(sCanopy).defaultBlockState());
+            setBlock(level, sx, baseY + 4, cz + 4, Blocks.OAK_PLANKS.defaultBlockState());
+        }
+
+        // Spawn 2 persistent starter villagers in the first North & South stalls (6 stalls open for Easy Villagers!)
+        spawnStallVillager(level, cx + stallOffsetsX[0] + 0.5D, baseY + 1.0D, cz - 5 + 0.5D, 0.0F);
+        spawnStallVillager(level, cx + stallOffsetsX[0] + 0.5D, baseY + 1.0D, cz + 5 + 0.5D, 180.0F);
+
+        // 6. Central Emerald Pedestal (ready for a Trading Post block!) + Hanging Lanterns
+        setBlock(level, cx - 1, baseY, cz, Blocks.GOLD_BLOCK.defaultBlockState());
+        setBlock(level, cx - 1, baseY + 1, cz, Blocks.EMERALD_BLOCK.defaultBlockState());
+        placeSign(
+                level,
+                new BlockPos(cx - 2, baseY + 1, cz),
+                4,
+                "★ TRADING POST ★",
+                "Place Trading Post",
+                "on Emerald Block",
+                "to trade all 8!"
+        );
+        setBlock(level, cx - 3, baseY + 5, cz, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        setBlock(level, cx + 1, baseY + 5, cz, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        setBlock(level, cx + 4, baseY + 5, cz, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+
+        // 7. East-End Trade Treasury (2 Chests + Emerald Starter Supply Barrel)
+        setBlock(level, cx + 6, baseY + 1, cz - 2, Blocks.CHEST.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST));
+        setBlock(level, cx + 6, baseY + 1, cz + 2, Blocks.CHEST.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST));
+        BlockPos tradeBarrelPos = new BlockPos(cx + 6, baseY + 1, cz);
+        setBlock(level, tradeBarrelPos.getX(), tradeBarrelPos.getY(), tradeBarrelPos.getZ(),
+                Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST));
+        if (level.getBlockEntity(tradeBarrelPos) instanceof BarrelBlockEntity barrel) {
+            barrel.setItem(0, new ItemStack(Items.EMERALD, 8));
+            barrel.setItem(1, new ItemStack(Items.PAPER, 16));
+            barrel.setItem(2, new ItemStack(Items.BOOK, 3));
+            barrel.setItem(3, new ItemStack(Items.NAME_TAG, 1));
+            barrel.setItem(4, new ItemStack(Items.GOLD_INGOT, 4));
+            barrel.setChanged();
+        }
+
+        // Entrance Sign facing the South Avenue
+        placeSign(
+                level,
+                new BlockPos(cx - halfX - 1, baseY + 1, cz - 3),
+                4,
+                "★ TWILIGHT MARKET ★",
+                "8-Stall Trading Hall",
+                "2 Traders + 6 Open",
+                "Emerald Pedestal!"
+        );
+    }
+
+    private static void spawnStallVillager(ServerLevel level, double x, double y, double z, float yaw) {
+        var villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.STRUCTURE);
+        if (villager != null) {
+            villager.snapTo(x, y, z, yaw, 0.0F);
+            villager.setPersistenceRequired();
+            level.addFreshEntity(villager);
+        }
+    }
+
+    /**
+     * Iconic Kingdom Hearts "The Sandlot" Struggle Courtyard & Blossom Park (South-West quadrant).
+     */
+    private static void buildSandlotCourtyard(ServerLevel level, int cx, int baseY, int cz) {
+        // Raised 7x7 warm oak-and-brick Struggle Sparring Ring
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                boolean rim = Math.abs(dx) == 3 || Math.abs(dz) == 3;
+                boolean corner = Math.abs(dx) == 3 && Math.abs(dz) == 3;
+                BlockState floor = rim
+                        ? Blocks.BRICKS.defaultBlockState()
+                        : (((dx + dz) & 1) == 0 ? Blocks.OAK_PLANKS.defaultBlockState() : Blocks.SMOOTH_SANDSTONE.defaultBlockState());
+                setBlock(level, cx + dx, baseY + 1, cz + dz, floor);
+                if (corner) {
+                    setBlock(level, cx + dx, baseY + 2, cz + dz, Blocks.STRIPPED_OAK_LOG.defaultBlockState());
+                    setBlock(level, cx + dx, baseY + 3, cz + dz, Blocks.OAK_FENCE.defaultBlockState());
+                    setBlock(level, cx + dx, baseY + 4, cz + dz, Blocks.LANTERN.defaultBlockState());
+                }
+            }
+        }
+        // Center gold emblem in the ring + entry steps on North & East sides
+        setBlock(level, cx, baseY + 1, cz, Blocks.GOLD_BLOCK.defaultBlockState());
+        setBlock(level, cx, baseY + 1, cz - 4, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+        setBlock(level, cx + 4, baseY + 1, cz, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST));
+
+        // Wooden spectator benches along South & West edges
+        for (int i = -2; i <= 2; i++) {
+            setBlock(level, cx + i, baseY + 1, cz + 5, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+            setBlock(level, cx - 5, baseY + 1, cz + i, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST));
+        }
+
+        placeSign(
+                level,
+                new BlockPos(cx + 4, baseY + 1, cz - 3),
+                12,
+                "★ THE SANDLOT ★",
+                "Struggle Arena",
+                "Twilight Town",
+                "Practice & Duel!"
+        );
+    }
+
     private static void buildStreetlampsAndGreenery(ServerLevel level, int ox, int oy, int oz) {
-        // 4 warm streetlamps framing the central Sandlot Plaza
-        int[][] lampCoords = {{-5, -4}, {5, -4}, {-5, 8}, {5, 8}};
+        // Warm streetlamps framing the central avenues (zero building overlap!)
+        int[][] lampCoords = {{-6, -4}, {6, -4}, {-6, 4}, {-4, 17}};
         for (int[] lc : lampCoords) {
             int lx = ox + lc[0];
             int lz = oz + lc[1];
@@ -728,8 +1015,8 @@ public final class TwilightTownGenerator {
             setBlock(level, lx, oy + 4, lz, Blocks.LANTERN.defaultBlockState());
         }
 
-        // 4 warm sunset blossom accent trees in the plaza corners
-        int[][] treeCoords = {{-13, 12}, {13, 12}, {-13, -12}, {13, -12}};
+        // 4 warm sunset cherry-blossom accent trees framing the Clock Tower & Sandlot Park
+        int[][] treeCoords = {{-8, -17}, {8, -17}, {-17, 6}, {-17, 16}};
         for (int[] tc : treeCoords) {
             int tx = ox + tc[0];
             int tz = oz + tc[1];
