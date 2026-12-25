@@ -5,6 +5,10 @@
   "item.horizoncore.prospector_lens": "Prospector's Ore Lens",
   "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
   "item.horizoncore.mastery_tome": "Tome of Enchantment Mastery",
+  "item.horizoncore.orbital_strike_cannon": "Orbital Strike Designator",
+  "item.horizoncore.wither_cannon": "Wither Railgun Cannon",
+  "item.horizoncore.pearl_cannon": "Hyper-Velocity Pearl & Mob Cannon",
+  "item.horizoncore.aether_cannon": "Aether Nova Cannon",
   "item.horizoncore.kingdom_key": "Kingdom Key",
   "item.horizoncore.oathkeeper": "Oathkeeper",
   "item.horizoncore.oblivion": "Oblivion",
@@ -27,5 +31,6 @@
   "horizoncore.configuration.ore_lens": "Prospector's Ore Lens",
   "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
   "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
-  "horizoncore.configuration.twilight_town": "Twilight Town Spawn & Codex"
+  "horizoncore.configuration.twilight_town": "Twilight Town Spawn & Codex",
+  "horizoncore.configuration.super_weapons": "Endgame Super Weapons"
 }

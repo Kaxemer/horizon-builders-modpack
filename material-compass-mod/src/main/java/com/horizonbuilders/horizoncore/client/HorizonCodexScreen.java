@@ -286,7 +286,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.10.1 • MC 26.3 • 118 Mods"),
+                Component.literal("v1.11.0 • MC 26.3 • 118 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -440,7 +440,37 @@ public class HorizonCodexScreen extends Screen {
                 )
         ));
 
-        // 4. Ore Lens & Compass
+        // 4. Endgame Super Weapons
+        list.add(new Chapter(
+                "Super Weapons",
+                "Endgame Reusable Super Weapons",
+                "Orbital Strike, Wither Railgun, Pearl & Mob Cannon & Aether Nova — Zero Redstone Needed!",
+                List.of(
+                        new Entry("Orbital Strike Designator", COLOR_SUNSET, "Recipe: Nether Star + 4 End Crystals + 2 Netherite Ingots + 2 Gold Blocks",
+                                "Reusable handheld Orbital Strike Cannon! Aim up to 160 blocks away & Right-Click to lock an intensifying 2-second sky-to-ground orbital laser.\n"
+                                + "• Nuke Strike: Massive orbital crater + ring blast shockwaves + 80 AOE dmg + thunder.\n"
+                                + "• Stab Bore (Classic OSC): Drills a 5x5 shaft 48 blocks straight down + 120 direct boss dmg.\n"
+                                + "• Tactical Strike (No Grief): Full orbital beam & 90 AOE boss-melting shockwave with ZERO blocks broken!\n"
+                                + "Sneak + Right-Click to cycle modes."),
+                        new Entry("Wither Railgun Cannon", COLOR_LILAC, "Recipe: 3 Wither Skulls + 2 Netherite + Soul Lantern + 2 Crying Obsidian + Blaze Rod",
+                                "Unlimited handheld Wither artillery! Sneak + Right-Click switches modes:\n"
+                                + "• Blue Wither Railgun: Supersonic Dangerous Blue Wither Skull (breaks obsidian & stone).\n"
+                                + "• Wither Salvo: 5-skull rapid barrage spread (center Blue Skull!).\n"
+                                + "• Tactical Wither Beam (No Grief): 48-block piercing Wither III beam (42 dmg, zero block grief)."),
+                        new Entry("Hyper-Velocity Pearl & Mob Cannon", COLOR_CYAN, "Recipe: Eye of Ender + 4 Ender Pearls + 2 Amethyst Blocks + 2 Obsidian",
+                                "Replaces massive TNT Pearl & Mob Cannons with one reusable blaster!\n"
+                                + "• Quantum Warp Shot: Zero-gravity 250-block instant warp pearl with zero fall damage & zero pearls consumed!\n"
+                                + "• Mob Cannon: Right-Click any mob to load it into the Stasis Chamber, then Right-Click to BLAST it at supersonic speed for a 45-dmg firework explosion! (Or Right-Click empty to shockwave-yeet nearby mobs!)\n"
+                                + "• Gravity Vortex Shot: Fires a singularity pearl that pulls mobs inward then launches them sky-high."),
+                        new Entry("Aether Nova Cannon", COLOR_GOLD, "Recipe: Nether Star + 4 Wind Charges + 2 Diamond Blocks + 2 Glowstone",
+                                "Radiant plasma railgun & mountain-tunneling wave cannon (Sneak+Right-Click cycles modes):\n"
+                                + "• Hyper Plasma Beam: 80-block piercing golden-cyan railgun + lightning + nova blast.\n"
+                                + "• Bunker Buster Wave: Blasts a 5-wide, 28-deep tunnel straight through mountains!\n"
+                                + "• Tactical Nova (No Grief): 80m piercing beam + 65 AOE dmg & lightning with zero block grief.")
+                )
+        ));
+
+        // 5. Ore Lens & Compass
         list.add(new Chapter(
                 "Ore Lens & Mining",
                 "Prospector's Ore Lens, Material Compass & Mining",

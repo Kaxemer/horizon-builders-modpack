@@ -4,6 +4,8 @@ import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.event.KeybladeEvents;
+import com.horizonbuilders.horizoncore.event.SuperWeaponEvents;
+import com.horizonbuilders.horizoncore.item.AetherCannonItem;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.GoldenBananaItem;
 import com.horizonbuilders.horizoncore.item.HorizonCodexItem;
@@ -15,9 +17,12 @@ import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
 import com.horizonbuilders.horizoncore.item.MonkeyBallItem;
 import com.horizonbuilders.horizoncore.item.MonkeyBallVariant;
+import com.horizonbuilders.horizoncore.item.OrbitalStrikeCannonItem;
 import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
+import com.horizonbuilders.horizoncore.item.PearlCannonItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
+import com.horizonbuilders.horizoncore.item.WitherCannonItem;
 import com.horizonbuilders.horizoncore.world.TwilightTownEvents;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
@@ -183,6 +188,43 @@ public class HorizonCoreMod {
             props -> props.stacksTo(16).rarity(Rarity.RARE)
     );
 
+    // Endgame Reusable Super Weapons (Orbital Strike, Wither Railgun, Pearl & Mob Cannon, Aether Nova)
+    public static final DeferredItem<OrbitalStrikeCannonItem> ORBITAL_STRIKE_CANNON = ITEMS.registerItem(
+            "orbital_strike_cannon",
+            OrbitalStrikeCannonItem::new,
+            props -> props.stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<WitherCannonItem> WITHER_CANNON = ITEMS.registerItem(
+            "wither_cannon",
+            WitherCannonItem::new,
+            props -> props.stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<PearlCannonItem> PEARL_CANNON = ITEMS.registerItem(
+            "pearl_cannon",
+            PearlCannonItem::new,
+            props -> props.stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<AetherCannonItem> AETHER_CANNON = ITEMS.registerItem(
+            "aether_cannon",
+            AetherCannonItem::new,
+            props -> props.stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<HoverboardEntity>> HOVERBOARD_ENTITY =
             ENTITIES.registerEntityType(
                     "hoverboard",
@@ -219,6 +261,10 @@ public class HorizonCoreMod {
                         output.accept(PROSPECTOR_LENS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
                         output.accept(MASTERY_TOME.get());
+                        output.accept(ORBITAL_STRIKE_CANNON.get());
+                        output.accept(WITHER_CANNON.get());
+                        output.accept(PEARL_CANNON.get());
+                        output.accept(AETHER_CANNON.get());
                         output.accept(KINGDOM_KEY.get());
                         output.accept(OATHKEEPER.get());
                         output.accept(OBLIVION.get());
@@ -247,8 +293,9 @@ public class HorizonCoreMod {
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         NeoForge.EVENT_BUS.register(new KeybladeEvents());
         NeoForge.EVENT_BUS.register(new TwilightTownEvents());
+        NeoForge.EVENT_BUS.register(new SuperWeaponEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Super Weapons + Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {

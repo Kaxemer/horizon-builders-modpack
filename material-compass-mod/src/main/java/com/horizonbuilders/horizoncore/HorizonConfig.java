@@ -33,10 +33,15 @@ public final class HorizonConfig {
     public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_ENABLED;
     public static final ModConfigSpec.BooleanValue GIVE_CODEX_ON_JOIN;
 
+    // --- Endgame Super Weapons ---
+    public static final ModConfigSpec.BooleanValue SUPER_WEAPONS_ALLOW_BLOCK_DESTRUCTION;
+    public static final ModConfigSpec.DoubleValue SUPER_WEAPONS_COOLDOWN_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue SUPER_WEAPONS_DAMAGE_MULTIPLIER;
+
     public static final ModConfigSpec SPEC;
 
     static {
-        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Prospector's Ore Lens, Extreme Gear Hoverboards, Super Monkey Balls & Twilight Town)")
+        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Prospector's Ore Lens, Super Weapons, Extreme Gear Hoverboards, Super Monkey Balls & Twilight Town)")
                 .push("material_compass");
 
         COMPASS_SCAN_RADIUS = BUILDER
@@ -118,6 +123,20 @@ public final class HorizonConfig {
         GIVE_CODEX_ON_JOIN = BUILDER
                 .comment("Give every player a Horizon Builders Codex modpack guide book on their first login.")
                 .define("giveCodexOnJoin", true);
+
+        BUILDER.pop().push("super_weapons");
+
+        SUPER_WEAPONS_ALLOW_BLOCK_DESTRUCTION = BUILDER
+                .comment("Allow destructive modes of Super Weapons (Orbital Nuke/Stab, Bunker Buster, Mob Impact) to break blocks. Set false for global No-Grief mode.")
+                .define("allowBlockDestruction", true);
+
+        SUPER_WEAPONS_COOLDOWN_MULTIPLIER = BUILDER
+                .comment("Global cooldown multiplier for all Super Weapons (0.5 = half cooldown, 2.0 = double).")
+                .defineInRange("cooldownMultiplier", 1.0, 0.1, 5.0);
+
+        SUPER_WEAPONS_DAMAGE_MULTIPLIER = BUILDER
+                .comment("Global damage multiplier for all Super Weapons.")
+                .defineInRange("damageMultiplier", 1.0, 0.25, 3.0);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

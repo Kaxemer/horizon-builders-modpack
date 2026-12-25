@@ -56,3 +56,13 @@
 	enabled = true
 	# Give every player a Horizon Builders Codex modpack guide book on their first login.
 	giveCodexOnJoin = true
+
+[super_weapons]
+	# Allow destructive modes of Super Weapons (Orbital Nuke/Stab, Bunker Buster, Mob Impact) to break blocks. Set false for global No-Grief mode.
+	allowBlockDestruction = true
+	# Global cooldown multiplier for all Super Weapons (0.5 = half cooldown, 2.0 = double).
+	# Default: 1.0 | Range: 0.1 ~ 5.0
+	cooldownMultiplier = 1.0
+	# Global damage multiplier for all Super Weapons.
+	# Default: 1.0 | Range: 0.25 ~ 3.0
+	damageMultiplier = 1.0

@@ -732,6 +732,124 @@ def main() -> None:
         "................",
     ], codex_pal)
 
+    # Super Weapon 1: Orbital Strike Designator (netherite & gold satellite laser dish with glowing crimson/cyan core)
+    osc_pal = {
+        ".": T,
+        "O": (26, 22, 32, 255),
+        "N": (64, 58, 72, 255),
+        "S": (122, 118, 136, 255),
+        "G": (244, 198, 56, 255),
+        "R": (255, 62, 62, 255),
+        "C": (86, 236, 255, 255),
+        "W": (245, 252, 255, 255),
+    }
+    write_sprite("orbital_strike_cannon", [
+        "................",
+        "...........OO...",
+        ".........OORRO..",
+        "........ORRWRO..",
+        "......OOGCCGRO..",
+        ".....OGSSCCGO...",
+        "....OGNNNNGO....",
+        "...OGNNGGNNO....",
+        "..OGNNNNSNO.....",
+        "..ONNNGGNO......",
+        "...ONNNO........",
+        "..OOGNO.........",
+        ".OGGNO..........",
+        ".OGNO...........",
+        "..OO............",
+        "................",
+    ], osc_pal)
+
+    # Super Weapon 2: Wither Railgun Cannon (obsidian heavy railgun with glowing soul-cyan core)
+    wc_pal = {
+        ".": T,
+        "O": (18, 14, 24, 255),
+        "D": (50, 42, 62, 255),
+        "M": (94, 86, 108, 255),
+        "C": (56, 224, 242, 255),
+        "H": (176, 248, 255, 255),
+        "P": (166, 76, 224, 255),
+    }
+    write_sprite("wither_cannon", [
+        "................",
+        "..........OOOO..",
+        "........OOMMCCO.",
+        ".......OMDDCHCO.",
+        ".....OOMDDCCHCO.",
+        "....OMDDCCDDMO..",
+        "...OMDDCCDDMO...",
+        "..OMPPCCDDMO....",
+        "..ODPPPDDMO.....",
+        ".OODDDDDMO......",
+        ".ODDDDMOO.......",
+        ".ODDMOO.........",
+        ".ODDO...........",
+        "..OO............",
+        "................",
+        "................",
+    ], wc_pal)
+
+    # Super Weapon 3: Hyper-Velocity Pearl & Mob Cannon (amethyst & obsidian chamber holding glowing Ender Pearl)
+    pc_pal = {
+        ".": T,
+        "O": (24, 16, 36, 255),
+        "D": (58, 42, 82, 255),
+        "A": (172, 92, 236, 255),
+        "E": (24, 152, 134, 255),
+        "L": (82, 238, 210, 255),
+        "H": (212, 255, 246, 255),
+        "G": (242, 200, 74, 255),
+    }
+    write_sprite("pearl_cannon", [
+        "................",
+        "..........OOOO..",
+        "........OOAALGO.",
+        ".......OADLELHO.",
+        "......OADLEELAO.",
+        "....OOADDEELAO..",
+        "...OADDAADDAO...",
+        "..OADDGGADDO....",
+        "..OADDDDDDO.....",
+        ".OODDDAAOO......",
+        ".ODDDDOO........",
+        ".ODDO...........",
+        "..OO............",
+        "................",
+        "................",
+        "................",
+    ], pc_pal)
+
+    # Super Weapon 4: Aether Nova Cannon (radiant gold, quartz & electric cyan plasma railgun)
+    ac_pal = {
+        ".": T,
+        "O": (42, 34, 58, 255),
+        "Q": (236, 230, 222, 255),
+        "G": (246, 204, 68, 255),
+        "C": (62, 226, 255, 255),
+        "H": (222, 252, 255, 255),
+        "B": (34, 146, 214, 255),
+    }
+    write_sprite("aether_cannon", [
+        "................",
+        "...........OOO..",
+        ".........OOCHCO.",
+        ".......OOGCCHCO.",
+        "......OGQCCCBGO.",
+        "....OOGQCCCBGO..",
+        "...OGQCCCBQGO...",
+        "..OGQCCCBQGO....",
+        "..OQQQBBQGO.....",
+        ".OOQQQQGGO......",
+        ".OGQQGGO........",
+        ".OGGGO..........",
+        "..OOO...........",
+        "................",
+        "................",
+        "................",
+    ], ac_pal)
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
@@ -742,6 +860,10 @@ def main() -> None:
             "item.horizoncore.prospector_lens": "Prospector's Ore Lens",
             "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
             "item.horizoncore.mastery_tome": "Tome of Enchantment Mastery",
+            "item.horizoncore.orbital_strike_cannon": "Orbital Strike Designator",
+            "item.horizoncore.wither_cannon": "Wither Railgun Cannon",
+            "item.horizoncore.pearl_cannon": "Hyper-Velocity Pearl & Mob Cannon",
+            "item.horizoncore.aether_cannon": "Aether Nova Cannon",
             "item.horizoncore.kingdom_key": "Kingdom Key",
             "item.horizoncore.oathkeeper": "Oathkeeper",
             "item.horizoncore.oblivion": "Oblivion",
@@ -765,6 +887,7 @@ def main() -> None:
             "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
             "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
             "horizoncore.configuration.twilight_town": "Twilight Town Spawn & Codex",
+            "horizoncore.configuration.super_weapons": "Endgame Super Weapons",
         },
     )
 
@@ -778,6 +901,55 @@ def main() -> None:
                 "minecraft:amethyst_shard",
             ],
             "result": {"id": "horizoncore:horizon_codex", "count": 1},
+        },
+        "orbital_strike_cannon": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["NEN", "ESE", "GEG"],
+            "key": {
+                "N": "minecraft:netherite_ingot",
+                "E": "minecraft:end_crystal",
+                "S": "minecraft:nether_star",
+                "G": "minecraft:gold_block",
+            },
+            "result": {"id": "horizoncore:orbital_strike_cannon", "count": 1},
+        },
+        "wither_cannon": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["WWW", "NLN", "CBC"],
+            "key": {
+                "W": "minecraft:wither_skeleton_skull",
+                "N": "minecraft:netherite_ingot",
+                "L": "minecraft:soul_lantern",
+                "C": "minecraft:crying_obsidian",
+                "B": "minecraft:blaze_rod",
+            },
+            "result": {"id": "horizoncore:wither_cannon", "count": 1},
+        },
+        "pearl_cannon": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["APA", "PEP", "OPO"],
+            "key": {
+                "A": "minecraft:amethyst_block",
+                "P": "minecraft:ender_pearl",
+                "E": "minecraft:ender_eye",
+                "O": "minecraft:obsidian",
+            },
+            "result": {"id": "horizoncore:pearl_cannon", "count": 1},
+        },
+        "aether_cannon": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["DWD", "WSW", "GWG"],
+            "key": {
+                "D": "minecraft:diamond_block",
+                "W": "minecraft:wind_charge",
+                "S": "minecraft:nether_star",
+                "G": "minecraft:glowstone",
+            },
+            "result": {"id": "horizoncore:aether_cannon", "count": 1},
         },
         "material_compass": {
             "type": "minecraft:crafting_shaped",
