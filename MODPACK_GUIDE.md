@@ -1,10 +1,10 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.12.3`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.13.0`), a 119-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.3.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.4.jar`)
 
 ### Unique Super Weapons & 4 Dimension-Spread World Trials (Strictly 1 Per World!)
 Super Weapons **cannot be crafted** — only **ONE of each** exists per world! Run **`/trials`** anytime to see every Trial's dimension, coordinates, and claim status. Travel to the Trial Sanctum, Right-Click the glowing central **Lodestone Altar** to awaken the Guardian Boss, and defeat it to claim the world's ONLY copy (unbreakable, fire-resistant, **Sneak + Right-Click** switches fire modes including **No-Grief Tactical** modes):
@@ -136,7 +136,7 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (117 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (118 CurseForge Mods + Horizon Pack Core)
 - **Bosses & Adventure Dimensions**: **Antarchy** (3 huge ant-portal dimensions — Elythia, inverted-gravity Thoraxis, and Cavaryn — 50+ mobs, 8 bosses including King, Queen & Kraken, plus Big Bertha & AntOS guidebook), **World Bosses** (summonable world bosses across every dimension with shrines, raid rewards, trophies & a final Primordial Boss), **Bosses of Mass Destruction Reforged** (Night Lich, Obsidilith, Nether Gauntlet & Void Blossom), **Mutant Monsters** (Mutant Creeper, Zombie, Skeleton, Enderman & more), **The Twilight Forest** + **Twilight Forest Bosses Resurrection**, **Incendium** (Nether overhaul with 8 biomes, 9 structures & mini-bosses), **Nullscape** (End dimension terrain overhaul), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
 - **Weapons, Armor & Gear**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **More Gears** (Bronze, Steel, Ruby, Echoite, Titanium & Enderite ores, armor, weapons, crossbows, Enderite Trident & Unbreakable Enderite Elytra), **Immersive Armors** (craftable perk armor sets — Steampunk, Warrior, Robe, Heavy, Slime, Divine, Prismarine, Wither, Bone), **Armor of the Ages** (3D animated Samurai, Medieval & Mayan armor sets), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas). *(Vanilla crisp combat — Better Combat & Silent Gear removed!)*
 - **Equivalent Exchange, Grindy Tech & Magic**: **Covalence (ProjectE + ProjectEX for 26.3)** (Philosopher's Stone, Transmutation Table/Tablet, Energy Collectors/Relays/Condensers, Dark/Red Matter & Gem Armor, Power Flowers, Team EMC Vaults & full JEI/Jade/Curios integration), **Applied Energistics 2 (AE2)** + **AE2 Objects** (typeless Deep Storage DISK cells) + **AEInfinityBooster** (unlimited/cross-dimension wireless range), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
@@ -149,5 +149,5 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 - **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
 - **Transportation**: **Super Monkey Balls & Golden Banana** (custom), **Extreme Gear Hoverboards** (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
 - **Schematics & Building**: **Simple Schematics** (load `.litematic` / `.schem` / `.nbt` / `.schematic` blueprints, holographic preview with `V`/`G`, Creative paste + undo, and a **Survival Schematic Printer** building block-by-block from your chests!), Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
-- **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
+- **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, **Inventory Sorter** (Middle-Click any inventory, chest, or modded container to sort), Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
 - **Performance**: Sodium, Iris Shaders, Lithium, FerriteCore, Entity Culling.

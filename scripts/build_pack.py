@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.12.3"
+PACK_VERSION = "1.13.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 117 verified CurseForge 26.3 NeoForge mods & libraries.
+# 118 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -158,6 +158,7 @@ MODS = [
     {"slug": "mezzconfig", "name": "MezzConfig", "category": "Libraries", "projectID": 1689768, "fileID": 10459388, "side": "both"},
     {"slug": "jade", "name": "Jade", "category": "Storage & QoL", "projectID": 324717, "fileID": 9042207, "side": "both"},
     {"slug": "mouse-tweaks", "name": "Mouse Tweaks", "category": "Storage & QoL", "projectID": 60089, "fileID": 8890228, "side": "client"},
+    {"slug": "inventory-sorter", "name": "Inventory Sorter", "category": "Storage & QoL", "projectID": 240633, "fileID": 9121217, "side": "both"},
     {"slug": "crafting-tweaks", "name": "Crafting Tweaks", "category": "Storage & QoL", "projectID": 233071, "fileID": 9423838, "side": "both"},
     {"slug": "inventory-essentials", "name": "Inventory Essentials", "category": "Storage & QoL", "projectID": 368825, "fileID": 10034203, "side": "both"},
     {"slug": "appleskin", "name": "AppleSkin", "category": "Storage & QoL", "projectID": 248787, "fileID": 8907904, "side": "both"},

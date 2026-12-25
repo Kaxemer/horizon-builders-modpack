@@ -127,14 +127,14 @@ public class TwilightTownEvents {
                             .append(Component.literal("Sanctuary Ward").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD))
                             .append(Component.literal(" (mob-proof safe zone). Right-click your ").withStyle(ChatFormatting.GRAY))
                             .append(Component.literal("Horizon Builders Codex").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
-                            .append(Component.literal(" for guides to all 118 mods — and check the Clock Tower, Moogle Shop, Trading Hall & Arcane Study!").withStyle(ChatFormatting.GRAY))
+                            .append(Component.literal(" for guides to all 119 mods — and check the Clock Tower, Moogle Shop, Trading Hall & Arcane Study!").withStyle(ChatFormatting.GRAY))
             );
         } else if (HorizonConfig.GIVE_CODEX_ON_JOIN.get()) {
             player.sendSystemMessage(
                     Component.literal("✦ Received the ")
                             .withStyle(ChatFormatting.GOLD)
                             .append(Component.literal("Horizon Builders Codex").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
-                            .append(Component.literal(" — Right-click to browse & search all 118 mods!").withStyle(ChatFormatting.GRAY))
+                            .append(Component.literal(" — Right-click to browse & search all 119 mods!").withStyle(ChatFormatting.GRAY))
             );
         }
     }

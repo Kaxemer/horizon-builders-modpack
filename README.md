@@ -1,27 +1,27 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 118-mod **Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 119-mod **Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.12.3`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.13.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.12.3-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.12.3/horizon-builders-1.12.3-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.9.3.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.12.3/horizoncore-1.9.3.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.12.3-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.12.3/horizon-builders-1.12.3-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.12.3-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.12.3/builders-qol-datapack-1.12.3-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.9.3.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.13.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizon-builders-1.13.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.9.4.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizoncore-1.9.4.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.13.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizon-builders-1.13.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.13.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/builders-qol-datapack-1.13.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.9.4.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.9.3.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.9.4.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
 | **Unique Super Weapons & 4 World Trials (1 Per World!)** | **Strictly ONE of each Super Weapon exists per world** (uncraftable — earned by conquering its Trial Boss across **Overworld, Nether & The End**! Run `/trials` to track coordinates & claim status): **Sky Spire of the Aether** *(Overworld → **Aether Nova Cannon**)*, **Obsidian Citadel of Ruin** *(The Nether → **Wither Railgun Cannon**)*, **Void Singularity Sanctum** *(The End → **Hyper-Velocity Pearl & Mob Cannon**)*, and **Orbital Command Spire** *(The End → **Orbital Strike Designator** with Nuke, classic OSC 5×5 Vertical Stab Bore & No-Grief Tactical modes)*! |
 | **Twilight Town Safe-Zone Spawn, Trading Hall & Max Enchanting** | Automatically searches for a **guaranteed sunny, temperate, snow-free Overworld biome** on every new world (no more arctic/frozen spawns!) and constructs a warm, **100% mob-proof** Kingdom Hearts–inspired **Twilight Town** protected by an automatic **Sanctuary Ward** (blocks all hostile spawns including roofs & Phantoms, defuses Creepers, and repels any hostile mob crossing the perimeter!): features the soaring **Station Heights Clock Tower** (4 glowing clock faces, spiral stairs & sunset balcony chest with a Paopu Fruit), **Moogle Synthesis & Smithy Shop** (Day-1 workstations + starter supply barrel), **"The Usual Spot" Bakery & Inn** (beds to set spawn + hearth), the themed **Twilight Market Trading Hall** (8 mob-proof stalls with striped wool canopies, workstations, 2 persistent starter villagers, central Emerald Pedestal for Trading Post, Village Bell & trade barrel), **Yen Sid's Arcane Enchanting Pavilion** (full **Max Level 30 Enchanting Table** surrounded by 28 Bookshelves, Lapis/Books/XP-bottle supply barrel, Anvil, Grindstone & Lectern), **The Sandlot Struggle Arena**, and a lantern-lit **Central Plaza & Fountain**! Also includes `/twilighttown locate`, `/twilighttown ward`, and `/twilighttown build` (OP). |
-| **Horizon Builders Codex (16 Chapters + Deep Mod Guides!)** | Illustrated, **searchable in-game guide book** (`horizoncore:horizon_codex`) automatically granted to every new player on first join (and craftable anytime with **1 Book + 1 Amethyst Shard**, or `/horizoncodex`). Features **16 scrollable chapters + live keyword search**, including full **step-by-step walkthroughs** for **Applied Energistics 2 (AE2)**, **Mekanism (2×–5× ore processing, Digital Miner, Fission, MekaSuit & Fusion)**, **Powah! & Covalence (ProjectE/EX)**, and **Occultism & Forbidden & Arcanus (Hephaestus Forge / Eternal Stellas)**, plus Twilight Town, Super Weapon Trials, Simple Schematics, Keyblades & all **118 mods**! |
+| **Horizon Builders Codex (16 Chapters + Deep Mod Guides!)** | Illustrated, **searchable in-game guide book** (`horizoncore:horizon_codex`) automatically granted to every new player on first join (and craftable anytime with **1 Book + 1 Amethyst Shard**, or `/horizoncodex`). Features **16 scrollable chapters + live keyword search**, including full **step-by-step walkthroughs** for **Applied Energistics 2 (AE2)**, **Mekanism (2×–5× ore processing, Digital Miner, Fission, MekaSuit & Fusion)**, **Powah! & Covalence (ProjectE/EX)**, and **Occultism & Forbidden & Arcanus (Hephaestus Forge / Eternal Stellas)**, plus Twilight Town, Super Weapon Trials, Simple Schematics, Keyblades & all **119 mods**! |
 | **Prospector's Ore Lens** | Companion to the Material Compass (Spyglass + 4 Gold Ingots + 2 Amethyst Shards + 2 Glowstone Dust). **Right-Click** to pulse a resonant 24-block scan that **highlights nearby vanilla & modded ores directly through walls** with color-coded 3D glowing outlines (12s duration, auto-clears blocks the moment you mine them). Defaults to **All Ores** (`#c:ores` + modded ore IDs); **Sneak + Right-Click any block** to lock onto that exact block/ore family, or **Sneak + Right-Click air** to cycle 11 presets! |
 | **Kingdom Hearts Keyblades, Glide & Dual-Wield** | 4 craftable, enchantable Keyblades with Right-Click KH Magic skills, **KH Glide / Superglide** (hold **Space** mid-air to glide smoothly with zero fall damage & light trails — **Oathkeeper** has *KH Glide*, **Ultima Weapon** has *Superglide*, and dual-wielding upgrades to *Twilight Superglide*), plus **Oathkeeper + Oblivion Dual-Wield ("Two Become One")**: passive **Synch Blade Aura** (Speed/Haste/Jump Boost I), melee **Synch Blade Twin-Slash** (+4 bonus magic dmg + ignite + Weakness), Right-Click **`★ Twilight Finale ★`** (12-block warp dash + dual cross-slashes + 3 fanning Light-Dark Firaga bolts), and **Sneak + Right-Click `★ Final Form: Keyblade Storm ★`** (5-second 4-arm orbiting Light & Dark Keyblade vortex)! |
 | **Super Monkey Balls & Golden Banana** | 4 craftable translucent 3D rolling spheres straight out of **Super Monkey Ball** (**AiAi's Red**, **MeeMee's Pink**, **Baby's Sky-Blue**, and **GonGon's Green**) with running-inside-the-ball rider animation, inertia & downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, **Ctrl+W Spin Dash**, high-speed **Monkey Bowling** mob knockback, and craftable **Golden Bananas** for instant **`★ BANANA TURBO ★`** speed surges! |
@@ -35,7 +35,7 @@ Direct one-click downloads for **`v1.12.3`** (Minecraft **26.3** • NeoForge **
 
 ---
 
-## Complete Mod List (118 Mods)
+## Complete Mod List (119 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -176,6 +176,7 @@ Direct one-click downloads for **`v1.12.3`** (Minecraft **26.3** • NeoForge **
 | [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) | Both | Essential in-game item search, crafting/smelting/Mekanism recipe viewer, and bookmark sidebar. |
 | [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) | Both | Clean top-center HUD tooltip showing what block, crop, machine, inventory, or mob you are looking at. |
 | [Mouse Tweaks](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) | Client | Smooth mouse-drag crafting and scroll-wheel item transfers between inventories and chests. |
+| [Inventory Sorter](https://www.curseforge.com/minecraft/mc-mods/inventory-sorter) | Both | **Middle-click** any inventory, chest, or modded container to sort it cleanly, plus mouse-wheel single-item transfer tweaks. |
 | [Crafting Tweaks](https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks) | Both | One-click buttons to rotate, balance, clear, and compress items inside crafting tables. |
 | [Inventory Essentials](https://www.curseforge.com/minecraft/mc-mods/inventory-essentials) | Both | Quick inventory sorting, shift-transfer matching items, and smart mouse shortcuts. |
 | [AppleSkin](https://www.curseforge.com/minecraft/mc-mods/appleskin) | Both | Displays food saturation, exhaustion, and hunger restoration previews on the HUD and item tooltips. |

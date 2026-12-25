@@ -54,7 +54,7 @@ public class HorizonCodexItem extends Item {
             Consumer<Component> tooltipAdder,
             TooltipFlag flag
     ) {
-        tooltipAdder.accept(Component.literal("✦ Complete Modpack Field Guide (118 Mods)").withStyle(ChatFormatting.GOLD));
+        tooltipAdder.accept(Component.literal("✦ Complete Modpack Field Guide (119 Mods)").withStyle(ChatFormatting.GOLD));
         tooltipAdder.accept(Component.literal("Right-Click: Open the searchable 16-chapter Horizon Codex").withStyle(ChatFormatting.AQUA));
         tooltipAdder.accept(Component.literal("Includes step-by-step AE2, Mekanism, Powah!, ProjectE & Occultism guides!").withStyle(ChatFormatting.GREEN));
         tooltipAdder.accept(Component.literal("Also covers: Twilight Town, Super Weapon Trials, Keyblades & Schematics").withStyle(ChatFormatting.GRAY));
