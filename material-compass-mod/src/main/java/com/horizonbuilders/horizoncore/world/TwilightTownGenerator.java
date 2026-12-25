@@ -43,11 +43,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * - "The Usual Spot" Bakery & Inn (North-West) with beds, hearth & cozy interior
  * - Twilight Market Trading Hall (South-East): 8-stall themed villager arcade with striped wool canopies,
  *   workstations, 2 starter villagers, Village Bell, trade supply barrel & Central Emerald Pedestal
+ * - Yen Sid's Arcane Enchanting Pavilion (South-West Plaza): full max-level (Lvl 30) Enchanting Table
+ *   surrounded by 28 Bookshelves with clear air ring, Lapis/Books/XP-bottle supply barrel, Anvil & Grindstone
  * - The Sandlot Struggle Courtyard (South-West): iconic wooden sparring ring & cherry blossom park
  * - Central Plaza Fountain, welcome sign, streetlamps & 3 arched cardinal gateways
  */
 public final class TwilightTownGenerator {
-    private static final int RADIUS = 20;
+    private static final int RADIUS = 22;
 
     private static final List<String> BLOCKED_BIOME_KEYWORDS = List.of(
             "snow", "ice", "frozen", "cold", "glacier", "tundra", "arctic", "frost", "winter",
@@ -242,26 +244,29 @@ public final class TwilightTownGenerator {
                 0,
                 "✦ TWILIGHT TOWN ✦",
                 "Clock Tower -> N",
-                "Trading Hall -> SE",
+                "Market->SE Ench->SW",
                 "Open your Codex!"
         );
 
-        // 4. Iconic Station Heights Clock Tower (North: dx [-4..4], dz [-18..-10])
-        buildClockTower(level, ox, oy, oz - 14);
+        // 4. Iconic Station Heights Clock Tower (North: dx [-4..4], dz [-19..-11])
+        buildClockTower(level, ox, oy, oz - 15);
 
-        // 5. Moogle Synthesis & Smithy Shop (North-East: dx [11..17], dz [-14..-6])
-        buildMoogleSmithy(level, ox + 14, oy, oz - 10);
+        // 5. Moogle Synthesis & Smithy Shop (North-East: dx [12..18], dz [-14..-6])
+        buildMoogleSmithy(level, ox + 15, oy, oz - 10);
 
-        // 6. "The Usual Spot" Twilight Bakery & Inn (North-West: dx [-17..-11], dz [-14..-6])
-        buildUsualSpotInn(level, ox - 14, oy, oz - 10);
+        // 6. "The Usual Spot" Twilight Bakery & Inn (North-West: dx [-18..-12], dz [-14..-6])
+        buildUsualSpotInn(level, ox - 15, oy, oz - 10);
 
-        // 7. Twilight Market Trading Hall (South-East: dx [4..18], dz [5..17] — 8-stall themed arcade!)
-        buildTwilightMarketTradingHall(level, ox + 11, oy, oz + 11);
+        // 7. Twilight Market Trading Hall (South-East: dx [5..19], dz [6..18] — 8-stall themed arcade!)
+        buildTwilightMarketTradingHall(level, ox + 12, oy, oz + 12);
 
-        // 8. The Sandlot Struggle Courtyard & Blossom Park (South-West: dx [-17..-5], dz [5..17])
-        buildSandlotCourtyard(level, ox - 11, oy, oz + 11);
+        // 8. Yen Sid's Arcane Enchanting Pavilion (South-West Plaza: dx [-11..-5], dz [4..10] — Max Lvl 30!)
+        buildEnchantingPavilion(level, ox - 8, oy, oz + 7);
 
-        // 9. Streetlamps, Cherry Blossom Planters & Outer Stair Ramps
+        // 9. The Sandlot Struggle Courtyard & Blossom Park (South-West: dx [-18..-12], dz [12..18])
+        buildSandlotCourtyard(level, ox - 15, oy, oz + 15);
+
+        // 10. Streetlamps, Cherry Blossom Planters & Outer Stair Ramps
         buildStreetlampsAndGreenery(level, ox, oy, oz);
         buildOuterAccessStairs(level, ox, oy, oz);
 
@@ -962,6 +967,189 @@ public final class TwilightTownGenerator {
     }
 
     /**
+     * Yen Sid's Arcane Enchanting Pavilion (South-West Plaza, 7x7 open-arch Twilight gazebo):
+     * - Centerpiece Max-Level (Lvl 30) Enchanting Table surrounded by 28 Bookshelves (2 layers of 14)
+     *   with a strictly clear 3x3 air gap so every bookshelf links in Vanilla & Enchanting Infuser!
+     * - Flush floor Froglights & Amethyst rune inlay, purple stained-glass walls, stepped brick/amethyst spire
+     * - Arcane Supply Barrel (Lapis, Books, XP Bottles & Amethyst), Anvil, Grindstone & Lectern built in!
+     */
+    private static void buildEnchantingPavilion(ServerLevel level, int cx, int baseY, int cz) {
+        int half = 3;
+
+        // 1. Mystical Rune Floor (flush lighting so nothing ever blocks the 3x3 enchanting air gap!)
+        for (int dx = -half; dx <= half; dx++) {
+            for (int dz = -half; dz <= half; dz++) {
+                BlockState floor;
+                if (dx == 0 && dz == 0) {
+                    floor = Blocks.GOLD_BLOCK.defaultBlockState();
+                } else if (Math.abs(dx) == 1 && Math.abs(dz) == 1) {
+                    floor = Blocks.OCHRE_FROGLIGHT.defaultBlockState();
+                } else if (Math.abs(dx) + Math.abs(dz) == 1) {
+                    floor = Blocks.AMETHYST_BLOCK.defaultBlockState();
+                } else if (Math.abs(dx) <= 2 && Math.abs(dz) <= 2) {
+                    floor = Blocks.DARK_OAK_PLANKS.defaultBlockState();
+                } else {
+                    floor = ((dx + dz) & 1) == 0
+                            ? Blocks.SMOOTH_SANDSTONE.defaultBlockState()
+                            : Blocks.BRICKS.defaultBlockState();
+                }
+                setBlock(level, cx + dx, baseY, cz + dz, floor);
+            }
+        }
+
+        // 2. Center Max-Level Enchanting Table & Strictly Clear 3x3 Air Ring (y = 1..2)
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                setBlock(level, cx + dx, baseY + 1, cz + dz, Blocks.AIR.defaultBlockState());
+                setBlock(level, cx + dx, baseY + 2, cz + dz, Blocks.AIR.defaultBlockState());
+            }
+        }
+        setBlock(level, cx, baseY + 1, cz, Blocks.ENCHANTING_TABLE.defaultBlockState());
+
+        // 3. Two-Tier 28-Bookshelf Ring (|dx|==2 || |dz|==2), open at East (+2,0) & North (0,-2) doorways
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                boolean onRing = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                if (!onRing) {
+                    continue;
+                }
+                boolean doorway = (dx == 2 && dz == 0) || (dx == 0 && dz == -2);
+                if (doorway) {
+                    setBlock(level, cx + dx, baseY + 1, cz + dz, Blocks.AIR.defaultBlockState());
+                    setBlock(level, cx + dx, baseY + 2, cz + dz, Blocks.AIR.defaultBlockState());
+                } else {
+                    setBlock(level, cx + dx, baseY + 1, cz + dz, Blocks.BOOKSHELF.defaultBlockState());
+                    setBlock(level, cx + dx, baseY + 2, cz + dz, Blocks.BOOKSHELF.defaultBlockState());
+                }
+            }
+        }
+
+        // 4. Open-Arch Pavilion Frame (y = 1..4) with South & West Stained Glass + East & North Archways
+        for (int y = 1; y <= 4; y++) {
+            for (int dx = -half; dx <= half; dx++) {
+                for (int dz = -half; dz <= half; dz++) {
+                    boolean edge = Math.abs(dx) == half || Math.abs(dz) == half;
+                    boolean corner = Math.abs(dx) == half && Math.abs(dz) == half;
+                    if (!edge) {
+                        continue;
+                    }
+                    if (corner) {
+                        setBlock(level, cx + dx, baseY + y, cz + dz, Blocks.STRIPPED_OAK_LOG.defaultBlockState());
+                        continue;
+                    }
+                    if (y == 4) {
+                        boolean centerKeystone = (dx == 0 || dz == 0);
+                        setBlock(level, cx + dx, baseY + y, cz + dz,
+                                centerKeystone ? Blocks.CHISELED_SANDSTONE.defaultBlockState() : Blocks.OAK_PLANKS.defaultBlockState());
+                        continue;
+                    }
+                    // Open East (dx == +3) and North (dz == -3) archways + utility station cutouts
+                    if (dx == half || dz == -half) {
+                        continue;
+                    }
+                    // South (dz == +3) and West (dx == -3) warm brick & purple stained-glass walls
+                    int u = (dz == half) ? dx : dz;
+                    if (y == 1) {
+                        setBlock(level, cx + dx, baseY + y, cz + dz, Blocks.BRICKS.defaultBlockState());
+                    } else if (Math.abs(u) <= 1) {
+                        setBlock(level, cx + dx, baseY + y, cz + dz,
+                                Blocks.STAINED_GLASS_PANE.pick(DyeColor.PURPLE).defaultBlockState());
+                    } else {
+                        setBlock(level, cx + dx, baseY + y, cz + dz, Blocks.SMOOTH_SANDSTONE.defaultBlockState());
+                    }
+                }
+            }
+        }
+
+        // 5. Built-In Enchanting Utilities flanking the East & North arches (outside the bookshelf ring!)
+        BlockPos lapisBarrelPos = new BlockPos(cx + half, baseY + 1, cz - 2);
+        setBlock(level, lapisBarrelPos.getX(), lapisBarrelPos.getY(), lapisBarrelPos.getZ(),
+                Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.EAST));
+        if (level.getBlockEntity(lapisBarrelPos) instanceof BarrelBlockEntity barrel) {
+            barrel.setItem(0, new ItemStack(Items.LAPIS_LAZULI, 32));
+            barrel.setItem(1, new ItemStack(Items.BOOK, 6));
+            barrel.setItem(2, new ItemStack(Items.EXPERIENCE_BOTTLE, 12));
+            barrel.setItem(3, new ItemStack(Items.AMETHYST_SHARD, 4));
+            barrel.setChanged();
+        }
+        setBlock(level, cx + half, baseY + 1, cz + 2, Blocks.ANVIL.defaultBlockState());
+        setBlock(level, cx - 2, baseY + 1, cz - half, Blocks.GRINDSTONE.defaultBlockState());
+        setBlock(level, cx + 2, baseY + 1, cz - half,
+                Blocks.LECTERN.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+
+        // 6. Stepped Brick, Purple Terracotta & Amethyst Gazebo Roof (y = 5..10)
+        // Eaves at y = 5 (r = 4 stairs + r = 3 soffit)
+        for (int i = -4; i <= 4; i++) {
+            setBlock(level, cx + i, baseY + 5, cz - 4,
+                    Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH).setValue(StairBlock.HALF, Half.BOTTOM));
+            setBlock(level, cx + i, baseY + 5, cz + 4,
+                    Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH).setValue(StairBlock.HALF, Half.BOTTOM));
+            setBlock(level, cx - 4, baseY + 5, cz + i,
+                    Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST).setValue(StairBlock.HALF, Half.BOTTOM));
+            setBlock(level, cx + 4, baseY + 5, cz + i,
+                    Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST).setValue(StairBlock.HALF, Half.BOTTOM));
+        }
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (Math.abs(dx) == 3 || Math.abs(dz) == 3) {
+                    setBlock(level, cx + dx, baseY + 5, cz + dz, Blocks.OAK_PLANKS.defaultBlockState());
+                }
+            }
+        }
+        // Tier y = 6 (r = 3)
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (Math.abs(dx) == 3 || Math.abs(dz) == 3) {
+                    BlockState mat = ((dx + dz) & 1) == 0
+                            ? Blocks.DYED_TERRACOTTA.pick(DyeColor.PURPLE).defaultBlockState()
+                            : Blocks.BRICKS.defaultBlockState();
+                    setBlock(level, cx + dx, baseY + 6, cz + dz, mat);
+                }
+            }
+        }
+        // Tier y = 7 (r = 2)
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (Math.abs(dx) == 2 || Math.abs(dz) == 2) {
+                    boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                    setBlock(level, cx + dx, baseY + 7, cz + dz,
+                            corner ? Blocks.AMETHYST_BLOCK.defaultBlockState()
+                                    : Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE).defaultBlockState());
+                }
+            }
+        }
+        // Skylight Cap y = 8 (r = 1) + Amethyst & Gold Finial (y = 9..10)
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                setBlock(level, cx + dx, baseY + 8, cz + dz,
+                        (dx == 0 && dz == 0)
+                                ? Blocks.GOLD_BLOCK.defaultBlockState()
+                                : Blocks.STAINED_GLASS.pick(DyeColor.PURPLE).defaultBlockState());
+            }
+        }
+        setBlock(level, cx, baseY + 9, cz, Blocks.AMETHYST_BLOCK.defaultBlockState());
+        setBlock(level, cx, baseY + 10, cz, Blocks.LIGHTNING_ROD.waxed().unaffected().defaultBlockState());
+
+        // Warm hanging lanterns under East & North eaves
+        BlockState hangingLantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+        setBlock(level, cx + 4, baseY + 4, cz - 2, hangingLantern);
+        setBlock(level, cx + 4, baseY + 4, cz + 2, hangingLantern);
+        setBlock(level, cx - 2, baseY + 4, cz - 4, hangingLantern);
+        setBlock(level, cx + 2, baseY + 4, cz - 4, hangingLantern);
+
+        // Entrance Sign facing the South Avenue
+        placeSign(
+                level,
+                new BlockPos(cx + 4, baseY + 1, cz - 1),
+                12,
+                "★ ARCANE STUDY ★",
+                "Max Lvl 30 Table",
+                "28 Bookshelves",
+                "Lapis Barrel Here!"
+        );
+    }
+
+    /**
      * Iconic Kingdom Hearts "The Sandlot" Struggle Courtyard & Blossom Park (South-West quadrant).
      */
     private static void buildSandlotCourtyard(ServerLevel level, int cx, int baseY, int cz) {
@@ -1005,7 +1193,7 @@ public final class TwilightTownGenerator {
 
     private static void buildStreetlampsAndGreenery(ServerLevel level, int ox, int oy, int oz) {
         // Warm streetlamps framing the central avenues (zero building overlap!)
-        int[][] lampCoords = {{-6, -4}, {6, -4}, {-6, 4}, {-4, 17}};
+        int[][] lampCoords = {{-6, -4}, {6, -4}, {-4, 14}, {-4, 19}, {-14, 4}};
         for (int[] lc : lampCoords) {
             int lx = ox + lc[0];
             int lz = oz + lc[1];
@@ -1016,7 +1204,7 @@ public final class TwilightTownGenerator {
         }
 
         // 4 warm sunset cherry-blossom accent trees framing the Clock Tower & Sandlot Park
-        int[][] treeCoords = {{-8, -17}, {8, -17}, {-17, 6}, {-17, 16}};
+        int[][] treeCoords = {{-8, -18}, {8, -18}, {-19, 6}, {-8, 18}};
         for (int[] tc : treeCoords) {
             int tx = ox + tc[0];
             int tz = oz + tc[1];

@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.12.1 • MC 26.3 • 118 Mods"),
+                Component.literal("v1.12.2 • MC 26.3 • 118 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -434,6 +434,7 @@ public class HorizonCodexScreen extends Screen {
                                 + "• Moogle Synthesis & Smithy (North-East): Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, and a starter supply barrel.\n"
                                 + "• The Usual Spot Inn (North-West): Warm hangout with Beds to set your spawn, Smoker, Bookshelves, and cozy lanterns.\n"
                                 + "• Twilight Market Trading Hall (South-East): Themed 8-stall covered market arcade with striped wool canopies, workstations, 2 starter villagers + 6 open stalls for Easy Villagers, a Central Emerald Pedestal ready for a Trading Post, Village Bell, and starter Emeralds barrel!\n"
+                                + "• Yen Sid's Arcane Enchanting Pavilion (South-West Plaza): Ready-to-use Max Level 30 Enchanting Table ringed by 28 Bookshelves (works with Vanilla & Enchanting Infuser!), plus a Lapis/Books/XP-Bottle supply barrel, Anvil, Grindstone & Lectern!\n"
                                 + "• The Sandlot Courtyard (South-West): Raised Struggle sparring ring, benches & cherry blossom trees."),
                         new Entry("Commands & Config", COLOR_CYAN, "Configurable in horizoncore-local.toml",
                                 "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town.\n"
