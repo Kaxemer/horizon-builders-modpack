@@ -3,8 +3,8 @@
 ## 1. Installing on Client (CurseForge App)
 1. Open the **CurseForge App** → **Minecraft**.
 2. Click **Create Custom Profile** → **Import**.
-3. Select `horizon-builders-1.8.1-mc26.3-curseforge.zip`.
-4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **116 verified CurseForge mods & libraries** (including Aquaculture 2, Antarchy, World Bosses, Bosses of Mass Destruction Reforged, Mutant Monsters, Covalence [ProjectE+EX], More Gears, Immersive Armors, Armor of the Ages, Incendium, Nullscape, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.5.0.jar`** (Super Monkey Balls & Golden Banana + Kingdom Hearts Keyblades & Synthesis + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
+3. Select `horizon-builders-1.9.0-mc26.3-curseforge.zip`.
+4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **116 verified CurseForge mods & libraries** (including Aquaculture 2, Antarchy, World Bosses, Bosses of Mass Destruction Reforged, Mutant Monsters, Covalence [ProjectE+EX], More Gears, Immersive Armors, Armor of the Ages, Incendium, Nullscape, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.6.0.jar`** (Prospector's Ore Lens + Kingdom Hearts Keyblades with Glide/Superglide & Oathkeeper+Oblivion Dual-Wield + Super Monkey Balls & Golden Banana + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
 5. Recommended RAM allocation in CurseForge profile settings: **8–10 GB** (up to 12 GB if running shaders with Iris + Antarchy + Chisels & Bits + Mekanism + Twilight Forest + AE2).
 
 ---
@@ -30,8 +30,8 @@
    - `xaeroworldmap-*.jar`
    - `EnchantmentDescriptions-*.jar`
    *(Keep ALL other mods — including `antarchy-*.jar`, `antos-*.jar`, `anthology-*.jar`, `integrated_api-*.jar`, `sizeable_foliage-*.jar`, `world-bosses-*.jar`, `bosses_of_mass_destruction-*.jar`, `mutantmonsters-*.jar`, `covalence-*.jar`, `moregears-*.jar`, `immersive_armors-*.jar`, `armoroftheages-*.jar`, `yet_another_config_lib_v3-*.jar`, `Incendium_*.jar`, `Nullscape_*.jar`, `ae2objects-*.jar`, `aeinfinitybooster-*.jar`, `mezz_config-*.jar`, `fusion-*.jar`, `elytratrims-*.jar`, `guideme-*.jar`, `modonomicon-*.jar`, `geckolib-*.jar`, and `valhelsia_core-*.jar` — on BOTH client and server!)*
-4. Confirm `horizoncore-1.5.0.jar` is present in the server's `mods/` folder (also included in the server kit zip). Because all **61 Builder's QoL Recipes** and built-in compatibility fixes are embedded inside `horizoncore-1.5.0.jar`, every server world loads them automatically.
-5. Merge settings from `server.properties.recommended` (especially `allow-flight=true` so players riding **Super Monkey Balls**, **Extreme Gear Hoverboards**, **Paragliders**, or **Mekanism Jetpacks** are never kicked for flying).
+4. Confirm `horizoncore-1.6.0.jar` is present in the server's `mods/` folder (also included in the server kit zip). Because all **61 Builder's QoL Recipes** and built-in compatibility fixes are embedded inside `horizoncore-1.6.0.jar`, every server world loads them automatically.
+5. Merge settings from `server.properties.recommended` (especially `allow-flight=true` so players using **Keyblade Glide / Superglide**, **Super Monkey Balls**, **Extreme Gear Hoverboards**, **Paragliders**, or **Mekanism Jetpacks** are never kicked for flying).
 6. Accept the EULA in `eula.txt` (`eula=true`) and start the server using `run.sh` (Linux/macOS) or `run.bat` (Windows).
 7. **Simple Voice Chat**: Open UDP port **`24454`** on your server firewall/router (or edit `config/voicechat/voicechat-server.properties` to match your host's assigned UDP port).
 8. **Teams & Chunk Claims**: Players use `/openpac-parties` (or the Xaero's World Map party/claims UI) to create teams, invite friends, ally with other teams, and protect claimed chunks!

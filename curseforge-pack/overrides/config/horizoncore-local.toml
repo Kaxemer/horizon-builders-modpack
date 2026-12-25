@@ -13,6 +13,20 @@
 	# If true, attuning to a stone ore (e.g. diamond_ore) also detects its deepslate variant and vice-versa.
 	matchOreFamilies = true
 
+[ore_lens]
+	# Spherical scan radius in blocks for the Prospector's Ore Lens highlight wave.
+	# Default: 24 | Range: 8 ~ 48
+	scanRadius = 24
+	# Maximum number of nearest ore blocks highlighted simultaneously by the Ore Lens.
+	# Default: 256 | Range: 32 ~ 512
+	maxHighlights = 256
+	# How long highlighted ore outlines remain visible through walls (in seconds).
+	# Default: 12 | Range: 4 ~ 30
+	durationSeconds = 12
+	# Cooldown between Prospector's Ore Lens scans in ticks (20 ticks = 1 second).
+	# Default: 100 | Range: 20 ~ 600
+	cooldownTicks = 100
+
 [hoverboards]
 	# Global multiplier applied to Extreme Gear Hoverboard cruising and boost speeds.
 	# Default: 1.0 | Range: 0.5 ~ 2.5

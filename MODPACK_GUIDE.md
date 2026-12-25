@@ -1,10 +1,37 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.8.1`), a 117-mod exploration, bosses & dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, building, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.9.0`), a 117-mod exploration, bosses & dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, building, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.5.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.6.0.jar`)
+
+### Prospector's Ore Lens (See-Through 3D Ore Highlighter!)
+Companion to the Material Compass that pulses a resonant scrying wave to **highlight nearby ores directly through stone & deepslate walls** with glowing, color-coded 3D outlines!
+- **Recipe**: 1 Spyglass (center) + 4 Gold Ingots (corners) + 2 Amethyst Shards (top/bottom) + 2 Glowstone Dust (left/right).
+- **Right-Click**: Scans a 24-block sphere (configurable in `horizoncore-local.toml`) and highlights up to 256 nearest ores for **12 seconds** with color-coded outlines (Cyan = Diamond, Crimson = Ancient Debris, Green = Emerald, Gold = Gold, Peach = Iron, Red = Redstone, Blue = Lapis, Orange = Copper, Purple = Modded/Amethyst). Outlines gently pulse, fade smoothly at the end, and **instantly vanish the moment you mine a block**!
+- **Default Mode (All Ores)**: Automatically detects **every vanilla and modded ore** (via `#c:ores` and ore block IDs — including Mekanism Osmium/Tin/Lead/Uranium, More Gears Ruby/Titanium/Enderite, Mythic Upgrades gems, Forbidden & Arcanus, etc.).
+- **Sneak + Right-Click any block**: Attunes the lens to highlight **only that exact block / ore family** (stone & deepslate variants auto-pair!).
+- **Sneak + Right-Click in air**: Cycles 11 built-in presets (*All Ores, Diamond, Ancient Debris, Emerald, Gold, Iron, Redstone, Lapis, Copper, Coal, Nether Quartz*).
+
+### Kingdom Hearts Keyblades, Glide & Dual-Wield ("Two Become One")
+All 4 Keyblades are tagged as `#minecraft:swords` so **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!
+- **Kingdom Key** *(Starter — Iron Sword + Gold Block + 3 Iron Ingots + Amethyst Shard + Lapis)*: `7.5` dmg, fast `1.7` speed. **Right-Click `Curaga & Aero Guard`** (10s CD) — heals 3 hearts, clears fire, and repels nearby hostile mobs with an Aero wind ring.
+- **Paopu Fruit** *(Golden Apple + 4 Glow Berries + 4 Sugar)*: Destiny Islands star fruit granting **Regeneration II, Absorption II & Luck II** — also used to forge Oathkeeper!
+- **Oathkeeper** *(Light — Kingdom Key + Paopu Fruit + 2 Quartz Blocks + 2 Sea Lanterns + 2 Diamonds + 2 Amethyst Blocks)*: `9.0` dmg, `1.8` speed.
+  - **Hold Space mid-air → `KH Glide`**: Soar smoothly forward with golden-cyan light trails and **zero fall damage**!
+  - **Right-Click `Light Firaga & Flowmotion`** (7s CD) — fires a 16-block piercing beam of radiant light-fire (9 dmg) + grants Speed II & Haste II!
+- **Oblivion** *(Dark — Kingdom Key + 2 Crying Obsidian + Echo Shard + 2 Netherite Scrap + 2 Amethyst Blocks + Ender Pearl)*: `10.5` dmg, `1.55` speed, fire-resistant. **Right-Click `Dark Warp Strike`** (8s CD) — teleports up to 10 blocks forward in a shadow burst with a 10-dmg AOE slash + Weakness II + Absorption!
+- **Dual-Wielding Oathkeeper + Oblivion (*"Two Become One" — hold one in main hand & the other in offhand!*)**:
+  - **Passive `Synch Blade Aura`**: Grants continuous **Speed I, Haste I & Jump Boost I** with orbiting Light & Dark sparkles.
+  - **Passive `Synch Blade Twin-Slash`**: Every melee strike triggers a Light/Dark follow-up cleave (**+4 bonus magic damage**, 3s ignite, Weakness I, 0.5s cooldown).
+  - **Upgraded `Twilight Superglide`** *(Hold Space mid-air)*: Fastest glide speed & flattest descent with twin Light & Dark spiral wing trails + zero fall damage!
+  - **Right-Click `★ Two Become One: Twilight Finale ★`** (12s CD): 12-block Shadow-Light Warp Dash with departure & arrival cross-slashes (`11` AOE dmg each), **3 fanning Light-Dark Firaga bolts** (`8.5` dmg), +2.5 hearts heal, and Speed II / Haste II / Absorption II!
+  - **Sneak + Right-Click `★ Final Form: Keyblade Storm ★`** (15s CD): Unleashes a **5-second 4-arm orbiting Light & Dark Keyblade vortex** that slices & knocks back all nearby enemies for rapid AOE magic damage while granting Resistance II + Strength II + Speed II!
+- **Orichalcum+** *(Endgame Synthesis Crystal — Netherite Ingot + 4 Diamonds + 2 Gold Blocks + 2 Amethyst Blocks)*: Grindy KH synthesis crystal — forge 4 to craft the Ultima Weapon!
+- **Ultima Weapon** *(Endgame Trophy — Oathkeeper + Oblivion + Nether Star + 4 Orichalcum+ + 2 Diamond Blocks)*: `13.0` dmg, `1.85` speed, `4096` durability, fire-resistant.
+  - **Hold Space mid-air → `KH Superglide`**: High-speed radiant sky-glide with zero fall damage!
+  - **Right-Click `★ Trinity Limit ★`** (14s CD) — unleashes a 10-block radiant KH light shockwave (16 AOE dmg + knockback), heals 4 hearts, and grants Resistance II + Strength II + Speed II!
 
 ### Super Monkey Balls & Golden Banana (4 Iconic Rolling Spheres!)
 Craft and hop inside translucent 3D rolling spheres straight out of **Super Monkey Ball** — complete with standing hamster-ball running animation inside the sphere, inertia-based rolling physics, downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, and high-speed **Monkey Bowling** mob knockback!
@@ -20,15 +47,6 @@ Craft and hop inside translucent 3D rolling spheres straight out of **Super Monk
   - **Ctrl (Sprint) + W** → **Spin Dash** burst (bowl through mobs for **`★ MONKEY BOWLING! ★`**!).
   - **Shift** → Hop out & pack your Monkey Ball straight back into your inventory.
 
-### Kingdom Hearts Keyblades & Synthesis (4 Keyblades + Paopu Fruit + Orichalcum+)
-All 4 Keyblades are tagged as `#minecraft:swords` so **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!
-- **Kingdom Key** *(Starter — Iron Sword + Gold Block + 3 Iron Ingots + Amethyst Shard + Lapis)*: `7.5` dmg, fast `1.7` speed. **Right-Click `Curaga & Aero Guard`** (10s CD) — heals 3 hearts, clears fire, and repels nearby hostile mobs with an Aero wind ring.
-- **Paopu Fruit** *(Golden Apple + 4 Glow Berries + 4 Sugar)*: Destiny Islands star fruit granting **Regeneration II, Absorption II & Luck II** — also used to forge Oathkeeper!
-- **Oathkeeper** *(Light — Kingdom Key + Paopu Fruit + 2 Quartz Blocks + 2 Sea Lanterns + 2 Diamonds + 2 Amethyst Blocks)*: `9.0` dmg, `1.8` speed. **Right-Click `Light Firaga & Flowmotion`** (7s CD) — fires a 16-block piercing beam of radiant light-fire (9 dmg) + grants Speed II & Haste II!
-- **Oblivion** *(Dark — Kingdom Key + 2 Crying Obsidian + Echo Shard + 2 Netherite Scrap + 2 Amethyst Blocks + Ender Pearl)*: `10.5` dmg, `1.55` speed, fire-resistant. **Right-Click `Dark Warp Strike`** (8s CD) — teleports up to 10 blocks forward in a shadow burst with a 10-dmg AOE slash + Weakness II + Absorption!
-- **Orichalcum+** *(Endgame Synthesis Crystal — Netherite Ingot + 4 Diamonds + 2 Gold Blocks + 2 Amethyst Blocks)*: Grindy KH synthesis crystal — forge 4 to craft the Ultima Weapon!
-- **Ultima Weapon** *(Endgame Trophy — Oathkeeper + Oblivion + Nether Star + 4 Orichalcum+ + 2 Diamond Blocks)*: `13.0` dmg, `1.85` speed, `4096` durability, fire-resistant. **Right-Click `★ Trinity Limit ★`** (14s CD) — unleashes a 10-block radiant KH light shockwave (16 AOE dmg + knockback), heals 4 hearts, and grants Resistance II + Strength II + Speed II!
-
 ### Max-Level Enchantment Visualizer & Tome of Enchantment Mastery
 - **Instant Visual Clarity (Client + Server)**:
   - **MAX-LEVEL enchantments** glow in bright gold: **`★ Sharpness V [MAX]`** across every weapon, tool, armor piece, Enchanted Book, villager trade offer, Anvil preview, and modded enchantment!
@@ -41,11 +59,11 @@ All 4 Keyblades are tagged as `#minecraft:swords` so **Sharpness / Looting / Swe
   - **Anvil**: Combine with any enchanted item or Enchanted Book to upgrade **every non-max enchantment by +1 level** (up to MAX) for a fair capped XP cost (`4 XP levels × upgraded enchants`, max 16 — never "Too Expensive!").
   - **Quick-Infuse**: Hold the Tome in your main hand and an enchanted item/book in your offhand, then **Right-Click** to upgrade on the spot!
 
-### Material Compass (Anti-X-Ray Ore & Block Finder)
+### Material Compass (Long-Range Ore & Block Finder)
 - **Recipe**: 1 Compass (center) + 4 Copper Ingots (sides) + 4 Amethyst Shards (corners).
 - **Sneak + Right-Click any block** in the world to attune the compass to that exact material (vanilla OR modded — including Mekanism Osmium, Biomes O' Plenty logs, Calcite, Clay, Tuff, Terracotta, Ancient Debris, etc. Stone/Deepslate ore variants automatically pair together!).
 - **Sneak + Right-Click in the air** to cycle **16 built-in presets**: *Diamond, Iron, Gold, Copper, Redstone, Lapis, Emerald, Coal, Ancient Debris, Nether Quartz, Calcite, Tuff, Clay, Terracotta, Amethyst Block, Budding Amethyst*.
-- **Right-Click** to scan loaded chunks (64-block horizontal radius by default). The animated copper-and-amethyst needle locks onto the nearest vein/deposit, displays distance + heading + elevation in your action bar, and pulses subtle directional guide particles.
+- **Right-Click** to scan loaded chunks (64-block horizontal radius by default). The animated copper-and-amethyst needle locks onto the nearest vein/deposit, displays distance + heading + elevation in your action bar, and pulses subtle directional guide particles. Pair it with the **Prospector's Ore Lens** once you get within 24 blocks to see every ore vein through the walls!
 
 ### Guild Trading Hall Charter (Instant 8-Stall Trading Hall)
 - **Recipe**: Top row: Log + Paper + Log · Middle row: Bookshelf + Emerald Block + Bookshelf · Bottom row: 3 Stone Bricks.

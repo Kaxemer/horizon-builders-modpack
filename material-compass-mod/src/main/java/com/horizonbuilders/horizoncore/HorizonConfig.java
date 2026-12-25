@@ -11,6 +11,12 @@ public final class HorizonConfig {
     public static final ModConfigSpec.IntValue COMPASS_COOLDOWN_TICKS;
     public static final ModConfigSpec.BooleanValue COMPASS_MATCH_ORE_FAMILIES;
 
+    // --- Prospector's Ore Lens ---
+    public static final ModConfigSpec.IntValue ORE_LENS_SCAN_RADIUS;
+    public static final ModConfigSpec.IntValue ORE_LENS_MAX_HIGHLIGHTS;
+    public static final ModConfigSpec.IntValue ORE_LENS_DURATION_SECONDS;
+    public static final ModConfigSpec.IntValue ORE_LENS_COOLDOWN_TICKS;
+
     // --- Extreme Gear Hoverboards ---
     public static final ModConfigSpec.DoubleValue HOVERBOARD_SPEED_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue HOVERBOARD_AIR_DRAIN_MULTIPLIER;
@@ -26,7 +32,7 @@ public final class HorizonConfig {
     public static final ModConfigSpec SPEC;
 
     static {
-        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Extreme Gear Hoverboards & Super Monkey Balls)")
+        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Prospector's Ore Lens, Extreme Gear Hoverboards & Super Monkey Balls)")
                 .push("material_compass");
 
         COMPASS_SCAN_RADIUS = BUILDER
@@ -44,6 +50,24 @@ public final class HorizonConfig {
         COMPASS_MATCH_ORE_FAMILIES = BUILDER
                 .comment("If true, attuning to a stone ore (e.g. diamond_ore) also detects its deepslate variant and vice-versa.")
                 .define("matchOreFamilies", true);
+
+        BUILDER.pop().push("ore_lens");
+
+        ORE_LENS_SCAN_RADIUS = BUILDER
+                .comment("Spherical scan radius in blocks for the Prospector's Ore Lens highlight wave.")
+                .defineInRange("scanRadius", 24, 8, 48);
+
+        ORE_LENS_MAX_HIGHLIGHTS = BUILDER
+                .comment("Maximum number of nearest ore blocks highlighted simultaneously by the Ore Lens.")
+                .defineInRange("maxHighlights", 256, 32, 512);
+
+        ORE_LENS_DURATION_SECONDS = BUILDER
+                .comment("How long highlighted ore outlines remain visible through walls (in seconds).")
+                .defineInRange("durationSeconds", 12, 4, 30);
+
+        ORE_LENS_COOLDOWN_TICKS = BUILDER
+                .comment("Cooldown between Prospector's Ore Lens scans in ticks (20 ticks = 1 second).")
+                .defineInRange("cooldownTicks", 100, 20, 600);
 
         BUILDER.pop().push("hoverboards");
 

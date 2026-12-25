@@ -3,6 +3,7 @@ package com.horizonbuilders.horizoncore;
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
+import com.horizonbuilders.horizoncore.event.KeybladeEvents;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.GoldenBananaItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
@@ -13,6 +14,7 @@ import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
 import com.horizonbuilders.horizoncore.item.MonkeyBallItem;
 import com.horizonbuilders.horizoncore.item.MonkeyBallVariant;
+import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.mojang.logging.LogUtils;
@@ -54,6 +56,12 @@ public class HorizonCoreMod {
             "material_compass",
             MaterialCompassItem::new,
             props -> props.stacksTo(1).rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<OreScannerItem> PROSPECTOR_LENS = ITEMS.registerItem(
+            "prospector_lens",
+            OreScannerItem::new,
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
     );
 
     public static final DeferredItem<HoverboardItem> BLUE_STAR_BOARD = ITEMS.registerItem(
@@ -199,6 +207,7 @@ public class HorizonCoreMod {
                     .icon(() -> MATERIAL_COMPASS.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(MATERIAL_COMPASS.get());
+                        output.accept(PROSPECTOR_LENS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
                         output.accept(MASTERY_TOME.get());
                         output.accept(KINGDOM_KEY.get());
@@ -227,8 +236,9 @@ public class HorizonCoreMod {
 
         modEventBus.addListener(this::onAddPackFinders);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
+        NeoForge.EVENT_BUS.register(new KeybladeEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Material Compass + Prospector's Ore Lens + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {

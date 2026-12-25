@@ -672,12 +672,44 @@ def main() -> None:
         "................",
     ], gb_pal)
 
+    # Prospector's Ore Lens (16x16 gold-framed amethyst & cyan scrying lens)
+    lens_pal = {
+        ".": T,
+        "O": (74, 48, 22, 255),
+        "G": (244, 198, 56, 255),
+        "D": (166, 98, 54, 255),
+        "C": (48, 206, 232, 255),
+        "L": (140, 244, 255, 255),
+        "H": (242, 252, 255, 255),
+        "A": (196, 112, 255, 255),
+        "P": (132, 62, 208, 255),
+    }
+    write_sprite("prospector_lens", [
+        "................",
+        "......OOOO......",
+        "....OOGGGGOO.H..",
+        "...OGGCCCCGGO...",
+        "..OGCCLLHHCCGO..",
+        "..OGCLLAAHCCGO..",
+        "..OGCLAAAACCGO..",
+        "..OGCCAAPACCGO..",
+        "..OGCCCCPPCCGO..",
+        "...OGGCCCCGGO...",
+        "..OOGGGGGGGOO...",
+        ".OODGOOOOOOO....",
+        ".ODDO...........",
+        "OODDO...........",
+        ".OOO............",
+        "................",
+    ], lens_pal)
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
         {
             "itemGroup.horizoncore": "Horizon Builders",
             "item.horizoncore.material_compass": "Material Compass",
+            "item.horizoncore.prospector_lens": "Prospector's Ore Lens",
             "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
             "item.horizoncore.mastery_tome": "Tome of Enchantment Mastery",
             "item.horizoncore.kingdom_key": "Kingdom Key",
@@ -699,6 +731,7 @@ def main() -> None:
             "entity.horizoncore.monkey_ball": "Super Monkey Ball",
             "horizoncore.configuration.title": "Horizon Pack Core Config",
             "horizoncore.configuration.material_compass": "Material Compass",
+            "horizoncore.configuration.ore_lens": "Prospector's Ore Lens",
             "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
             "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
         },
@@ -716,6 +749,18 @@ def main() -> None:
                 "#": "minecraft:compass",
             },
             "result": {"id": "horizoncore:material_compass", "count": 1},
+        },
+        "prospector_lens": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["GAG", "ESE", "GAG"],
+            "key": {
+                "G": "minecraft:gold_ingot",
+                "A": "minecraft:amethyst_shard",
+                "E": "minecraft:glowstone_dust",
+                "S": "minecraft:spyglass",
+            },
+            "result": {"id": "horizoncore:prospector_lens", "count": 1},
         },
         "trading_hall_charter": {
             "type": "minecraft:crafting_shaped",

@@ -3,6 +3,8 @@ package com.horizonbuilders.horizoncore.client;
 import com.horizonbuilders.horizoncore.HorizonCoreMod;
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
+import com.horizonbuilders.horizoncore.event.KeybladeEvents;
+import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +24,8 @@ public class HorizonCoreClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         HoverboardRiderClient hoverboardRiderClient = new HoverboardRiderClient();
         MonkeyBallRiderClient monkeyBallRiderClient = new MonkeyBallRiderClient();
+        OreHighlightClient oreHighlightClient = new OreHighlightClient();
+        OreScannerItem.setClientHighlightHandler(oreHighlightClient::startHighlight);
         modEventBus.addListener(this::registerRenderers);
         modEventBus.addListener(hoverboardRiderClient::onRegisterRenderStateModifiers);
         modEventBus.addListener(monkeyBallRiderClient::onRegisterRenderStateModifiers);
@@ -29,6 +33,7 @@ public class HorizonCoreClient {
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryClient());
         NeoForge.EVENT_BUS.register(hoverboardRiderClient);
         NeoForge.EVENT_BUS.register(monkeyBallRiderClient);
+        NeoForge.EVENT_BUS.register(oreHighlightClient);
     }
 
     private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -45,6 +50,8 @@ public class HorizonCoreClient {
                 board.setClientInput(player.input.keyPresses);
             } else if (player.getVehicle() instanceof MonkeyBallEntity ball) {
                 ball.setClientInput(player.input.keyPresses);
+            } else {
+                KeybladeEvents.applyGlidePhysics(player, player.input.keyPresses.jump());
             }
         }
     }
