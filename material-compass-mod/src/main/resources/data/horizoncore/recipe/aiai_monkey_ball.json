@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "ISI",
+    "GWG"
+  ],
+  "key": {
+    "G": "minecraft:red_stained_glass",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:slime_ball",
+    "W": "minecraft:wind_charge"
+  },
+  "result": {
+    "id": "horizoncore:aiai_monkey_ball",
+    "count": 1
+  }
+}

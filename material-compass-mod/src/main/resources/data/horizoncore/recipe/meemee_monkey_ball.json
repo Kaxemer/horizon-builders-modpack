@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "ASA",
+    "GFG"
+  ],
+  "key": {
+    "G": "minecraft:pink_stained_glass",
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:slime_ball",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "horizoncore:meemee_monkey_ball",
+    "count": 1
+  }
+}

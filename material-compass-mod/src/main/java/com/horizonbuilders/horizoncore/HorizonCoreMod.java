@@ -1,14 +1,18 @@
 package com.horizonbuilders.horizoncore;
 
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
+import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
+import com.horizonbuilders.horizoncore.item.GoldenBananaItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
 import com.horizonbuilders.horizoncore.item.KeybladeItem;
 import com.horizonbuilders.horizoncore.item.KeybladeType;
 import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
+import com.horizonbuilders.horizoncore.item.MonkeyBallItem;
+import com.horizonbuilders.horizoncore.item.MonkeyBallVariant;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.mojang.logging.LogUtils;
@@ -74,6 +78,37 @@ public class HorizonCoreMod {
             "air_cell",
             AirCellItem::new,
             props -> props.stacksTo(16).rarity(Rarity.COMMON)
+    );
+
+    // Super Monkey Ball Rolling Spheres & Golden Banana
+    public static final DeferredItem<MonkeyBallItem> AIAI_MONKEY_BALL = ITEMS.registerItem(
+            "aiai_monkey_ball",
+            props -> new MonkeyBallItem(MonkeyBallVariant.AIAI, props),
+            props -> props.stacksTo(1).rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<MonkeyBallItem> MEEMEE_MONKEY_BALL = ITEMS.registerItem(
+            "meemee_monkey_ball",
+            props -> new MonkeyBallItem(MonkeyBallVariant.MEEMEE, props),
+            props -> props.stacksTo(1).rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<MonkeyBallItem> BABY_MONKEY_BALL = ITEMS.registerItem(
+            "baby_monkey_ball",
+            props -> new MonkeyBallItem(MonkeyBallVariant.BABY, props),
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
+    );
+
+    public static final DeferredItem<MonkeyBallItem> GONGON_MONKEY_BALL = ITEMS.registerItem(
+            "gongon_monkey_ball",
+            props -> new MonkeyBallItem(MonkeyBallVariant.GONGON, props),
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
+    );
+
+    public static final DeferredItem<GoldenBananaItem> GOLDEN_BANANA = ITEMS.registerItem(
+            "golden_banana",
+            GoldenBananaItem::new,
+            props -> props.stacksTo(16).rarity(Rarity.UNCOMMON)
     );
 
     public static final DeferredItem<TradingHallCharterItem> TRADING_HALL_CHARTER = ITEMS.registerItem(
@@ -144,6 +179,18 @@ public class HorizonCoreMod {
                             .updateInterval(2)
             );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<MonkeyBallEntity>> MONKEY_BALL_ENTITY =
+            ENTITIES.registerEntityType(
+                    "monkey_ball",
+                    MonkeyBallEntity::new,
+                    MobCategory.MISC,
+                    builder -> builder
+                            .sized(1.56F, 1.56F)
+                            .eyeHeight(1.05F)
+                            .clientTrackingRange(10)
+                            .updateInterval(2)
+            );
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> HORIZON_TAB = CREATIVE_TABS.register(
             "horizon_tab",
             () -> CreativeModeTab.builder()
@@ -164,6 +211,11 @@ public class HorizonCoreMod {
                         output.accept(AMETHYST_SURGE_BOARD.get());
                         output.accept(HYPER_NOVA_BOARD.get());
                         output.accept(AIR_CELL.get());
+                        output.accept(AIAI_MONKEY_BALL.get());
+                        output.accept(MEEMEE_MONKEY_BALL.get());
+                        output.accept(BABY_MONKEY_BALL.get());
+                        output.accept(GONGON_MONKEY_BALL.get());
+                        output.accept(GOLDEN_BANANA.get());
                     })
                     .build()
     );
@@ -176,7 +228,7 @@ public class HorizonCoreMod {
         modEventBus.addListener(this::onAddPackFinders);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades + Extreme Gear Hoverboards + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {
@@ -195,6 +247,15 @@ public class HorizonCoreMod {
             case BLUE_STAR -> BLUE_STAR_BOARD.get();
             case AMETHYST_SURGE -> AMETHYST_SURGE_BOARD.get();
             case HYPER_NOVA -> HYPER_NOVA_BOARD.get();
+        };
+    }
+
+    public static Item getMonkeyBallItemForVariant(MonkeyBallVariant variant) {
+        return switch (variant) {
+            case AIAI -> AIAI_MONKEY_BALL.get();
+            case MEEMEE -> MEEMEE_MONKEY_BALL.get();
+            case BABY -> BABY_MONKEY_BALL.get();
+            case GONGON -> GONGON_MONKEY_BALL.get();
         };
     }
 }

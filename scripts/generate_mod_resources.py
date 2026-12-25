@@ -13,7 +13,7 @@ import zipfile
 import zlib
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/horizon-builders-pack")
+ROOT = Path(__file__).resolve().parent.parent
 MOD_RES = ROOT / "material-compass-mod" / "src" / "main" / "resources"
 ASSETS = MOD_RES / "assets" / "horizoncore"
 DATA = MOD_RES / "data" / "horizoncore"
@@ -226,7 +226,8 @@ def main() -> None:
     tex_dst.mkdir(parents=True, exist_ok=True)
     for i in range(32):
         src_png = ROOT / "assets-gen" / "textures" / "item" / f"material_compass_{i:02d}.png"
-        shutil.copy2(src_png, tex_dst / f"material_compass_{i:02d}.png")
+        if src_png.exists():
+            shutil.copy2(src_png, tex_dst / f"material_compass_{i:02d}.png")
         write_json(
             ASSETS / "models" / "item" / f"material_compass_{i:02d}.json",
             {
@@ -562,6 +563,115 @@ def main() -> None:
         },
     )
 
+    # 3b. Super Monkey Ball Rolling Spheres & Golden Banana (entity sphere textures + item sprites)
+    def generate_monkey_ball_sphere_texture(path: Path, shell_rgb, band_rgb, accent_rgb) -> None:
+        """64x32 translucent equirectangular sphere texture with iconic Super Monkey Ball equator seam & shine."""
+        sr, sg, sb = shell_rgb
+        br, bg, bb = band_rgb
+        ar, ag, ab = accent_rgb
+        rows = []
+        for y in range(32):
+            row = []
+            for x in range(64):
+                # Iconic Super Monkey Ball equator clasp ring (rows 14..17)
+                if y in (15, 16):
+                    # Crisp white-tinted center seam with 4 colored hub clasps around the circumference
+                    if (x % 16) in (0, 1, 2, 15):
+                        row.append((ar, ag, ab, 240))
+                    else:
+                        row.append((248, 250, 255, 228))
+                elif y in (14, 17):
+                    row.append((br, bg, bb, 205))
+                # Polar hub rings (top/bottom subtle anchor circles so rolling motion is super clear!)
+                elif y <= 3 or y >= 28:
+                    row.append((ar, ag, ab, 155))
+                # Four subtle translucent meridian seam lines so you clearly see the sphere rolling!
+                elif (x % 16) == 0:
+                    row.append((min(255, sr + 45), min(255, sg + 45), min(255, sb + 45), 148))
+                # Specular glossy highlight band near upper hemisphere
+                elif y in (6, 7, 8) and ((x % 32) in (4, 5, 6, 7)):
+                    row.append((255, 255, 255, 165))
+                else:
+                    # Translucent colored glass shell so the running player inside is clearly visible!
+                    row.append((sr, sg, sb, 102))
+            rows.append(row)
+        write_png(path, 64, 32, rows)
+
+    monkey_ball_specs = [
+        ("aiai_monkey_ball", "monkey_ball_aiai", (245, 58, 58), (255, 222, 130), (255, 42, 42), (160, 26, 26)),
+        ("meemee_monkey_ball", "monkey_ball_meemee", (255, 105, 198), (255, 218, 244), (255, 76, 184), (168, 40, 122)),
+        ("baby_monkey_ball", "monkey_ball_baby", (58, 208, 255), (212, 246, 255), (36, 188, 255), (20, 104, 164)),
+        ("gongon_monkey_ball", "monkey_ball_gongon", (62, 222, 100), (214, 255, 196), (42, 196, 76), (22, 118, 48)),
+    ]
+
+    for item_name, entity_tex_name, shell_rgb, band_rgb, accent_rgb, rim_rgb in monkey_ball_specs:
+        generate_monkey_ball_sphere_texture(
+            ASSETS / "textures" / "entity" / f"{entity_tex_name}.png",
+            shell_rgb,
+            band_rgb,
+            accent_rgb,
+        )
+        # 16x16 glossy Super Monkey Ball item sprite
+        sr, sg, sb = shell_rgb
+        br, bg, bb = band_rgb
+        rr, rg, rb = rim_rgb
+        mb_pal = {
+            ".": T,
+            "O": (rr, rg, rb, 255),
+            "S": (sr, sg, sb, 210),
+            "L": (min(255, sr + 55), min(255, sg + 55), min(255, sb + 55), 225),
+            "H": (255, 255, 255, 250),
+            "W": (246, 248, 255, 255),
+            "B": (br, bg, bb, 255),
+            "D": (max(0, sr - 45), max(0, sg - 45), max(0, sb - 45), 225),
+        }
+        write_sprite(item_name, [
+            "................",
+            ".....OOOOOO.....",
+            "...OOLLLLLLOO...",
+            "..OLLHHLLLLSSO..",
+            ".OLLHHLLLLSSSSO.",
+            ".OLLLLLLLSSSSSO.",
+            ".OBBBBBBBBBBBBO.",
+            ".OWWWWWWWWWWWWO.",
+            ".OWWWWWWWWWWWWO.",
+            ".OBBBBBBBBBBBBO.",
+            ".OSSSSSSSDDDDSO.",
+            ".OSSSSSDDDDDDSO.",
+            "..OSSDDDDDDDSO..",
+            "...OODDDDDDOO...",
+            ".....OOOOOO.....",
+            "................",
+        ], mb_pal)
+
+    # Golden Banana (16x16 curved golden Super Monkey Ball banana!)
+    gb_pal = {
+        ".": T,
+        "O": (128, 76, 12, 255),
+        "K": (72, 46, 18, 255),
+        "G": (255, 214, 38, 255),
+        "L": (255, 246, 130, 255),
+        "D": (222, 158, 18, 255),
+    }
+    write_sprite("golden_banana", [
+        "................",
+        "...........KK...",
+        "..........OKKO..",
+        "..........OGGO..",
+        ".........OGLGO..",
+        "........OGLLGO..",
+        ".......OGLLGDO..",
+        "......OGLLGDO...",
+        ".....OGLLGDO....",
+        "...OOGLLGDO.....",
+        "..OGGLLGDO......",
+        ".OOGGGDDO.......",
+        "..OODDDO........",
+        "...OOOO.........",
+        "................",
+        "................",
+    ], gb_pal)
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
@@ -580,10 +690,17 @@ def main() -> None:
             "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
             "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
             "item.horizoncore.air_cell": "Compressed Air Cell",
+            "item.horizoncore.aiai_monkey_ball": "AiAi's Monkey Ball",
+            "item.horizoncore.meemee_monkey_ball": "MeeMee's Monkey Ball",
+            "item.horizoncore.baby_monkey_ball": "Baby's Monkey Ball",
+            "item.horizoncore.gongon_monkey_ball": "GonGon's Monkey Ball",
+            "item.horizoncore.golden_banana": "Golden Banana",
             "entity.horizoncore.hoverboard": "Extreme Gear Hoverboard",
+            "entity.horizoncore.monkey_ball": "Super Monkey Ball",
             "horizoncore.configuration.title": "Horizon Pack Core Config",
             "horizoncore.configuration.material_compass": "Material Compass",
             "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
+            "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
         },
     )
 
@@ -748,6 +865,66 @@ def main() -> None:
                 "F": "minecraft:blaze_rod",
             },
             "result": {"id": "horizoncore:hyper_nova_board", "count": 1},
+        },
+        "aiai_monkey_ball": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["GGG", "ISI", "GWG"],
+            "key": {
+                "G": "minecraft:red_stained_glass",
+                "I": "minecraft:iron_ingot",
+                "S": "minecraft:slime_ball",
+                "W": "minecraft:wind_charge",
+            },
+            "result": {"id": "horizoncore:aiai_monkey_ball", "count": 1},
+        },
+        "meemee_monkey_ball": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["GGG", "ASA", "GFG"],
+            "key": {
+                "G": "minecraft:pink_stained_glass",
+                "A": "minecraft:amethyst_shard",
+                "S": "minecraft:slime_ball",
+                "F": "minecraft:feather",
+            },
+            "result": {"id": "horizoncore:meemee_monkey_ball", "count": 1},
+        },
+        "baby_monkey_ball": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["GGG", "DSD", "GWG"],
+            "key": {
+                "G": "minecraft:light_blue_stained_glass",
+                "D": "minecraft:diamond",
+                "S": "minecraft:slime_ball",
+                "W": "minecraft:wind_charge",
+            },
+            "result": {"id": "horizoncore:baby_monkey_ball", "count": 1},
+        },
+        "gongon_monkey_ball": {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "pattern": ["GGG", "ISI", "GBG"],
+            "key": {
+                "G": "minecraft:lime_stained_glass",
+                "I": "minecraft:iron_block",
+                "S": "minecraft:slime_ball",
+                "B": "minecraft:slime_block",
+            },
+            "result": {"id": "horizoncore:gongon_monkey_ball", "count": 1},
+        },
+        "golden_banana": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": ["NG ", "SAS", " GN"],
+            "key": {
+                "N": "minecraft:gold_nugget",
+                "G": "minecraft:glow_berries",
+                "S": "minecraft:sugar",
+                "A": "minecraft:apple",
+            },
+            "result": {"id": "horizoncore:golden_banana", "count": 2},
         },
     }
 

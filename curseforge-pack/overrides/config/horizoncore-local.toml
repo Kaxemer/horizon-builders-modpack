@@ -24,3 +24,15 @@
 	allowLavaSkim = true
 	# Automatically return the hoverboard to your inventory when dismounting (preserves Air charge).
 	autoReturnOnDismount = true
+
+[monkey_balls]
+	# Global multiplier applied to Super Monkey Ball rolling and Spin Dash speeds.
+	# Default: 1.0 | Range: 0.5 ~ 2.5
+	speedMultiplier = 1.0
+	# Elastic bounce multiplier on hard landings and wall rebounds (0.0 = no bounce).
+	# Default: 1.0 | Range: 0.0 ~ 2.0
+	bounciness = 1.0
+	# Allow high-speed Monkey Balls to bowl into and knock back hostile/neutral mobs.
+	mobBowling = true
+	# Automatically pack your Monkey Ball back into your inventory when dismounting.
+	autoReturnOnDismount = true

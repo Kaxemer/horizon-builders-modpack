@@ -9,8 +9,12 @@ displayName="${mod_name}"
 authors="Horizon Builders Team"
 description='''
 Custom core mod for the Horizon Builders modpack (Minecraft 26.3 / NeoForge):
+- Super Monkey Balls: 4 rideable translucent rolling spheres (AiAi, MeeMee, Baby, GonGon) with downhill momentum, elastic bounce, water buoyancy, Spin Dash, Monkey Bowling, and Golden Banana Turbo.
+- Kingdom Hearts Keyblades & Synthesis: Kingdom Key, Oathkeeper, Oblivion, Ultima Weapon, Orichalcum+, and Paopu Fruit.
+- Max-Level Enchantment Visualizer & Mastery Tome: Golden [MAX] tooltips, fanfare, and +1 level upgrade tomes.
 - Material Compass: Anti-X-Ray prospecting compass for ores and building materials.
-- Extreme Gear Hoverboards: Sonic Riders-inspired 3-tier hoverboards with Air Gauge, boost dashes, water/lava skimming, and trick refills.
+- Guild Trading Hall Charter: Instant 8-stall covered villager trading hall blueprint.
+- Extreme Gear Hoverboards: Sonic Riders-inspired 3-tier hoverboards with standing surfer stance, Air Gauge, boost dashes, water/lava skimming, and trick refills.
 - Builder's QoL Recipes: Slab-to-block uncrafting and renewable bulk building material recipes.
 '''
 

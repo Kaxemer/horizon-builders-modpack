@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NG ",
+    "SAS",
+    " GN"
+  ],
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "G": "minecraft:glow_berries",
+    "S": "minecraft:sugar",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "id": "horizoncore:golden_banana",
+    "count": 2
+  }
+}

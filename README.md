@@ -1,25 +1,26 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 107-mod **Exploration, Bosses & Dimensions, Kingdom Hearts Keyblades, Custom Weapons, Grindy Tech & Magic, Building, Cooking & Farming, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 116-mod **Exploration, Bosses & Dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Building, Cooking & Farming, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.8.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.7.2-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizon-builders-1.7.2-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.4.2.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizoncore-1.4.2.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.7.2-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/horizon-builders-1.7.2-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.7.2-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.7.2/builders-qol-datapack-1.7.2-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.4.2.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.8.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizon-builders-1.8.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.5.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizoncore-1.5.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.8.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizon-builders-1.8.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.8.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/builders-qol-datapack-1.8.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.5.0.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.4.2.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.5.0.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
-| **Kingdom Hearts Keyblades & Synthesis** | 4 craftable, enchantable, **Better Combat–compatible** Keyblades with Right-Click KH Magic skills: **Kingdom Key** (*Curaga & Aero Guard* heal + knockback ring), **Oathkeeper** (*Light Firaga* piercing beam + Speed/Haste II), **Oblivion** (*Dark Warp Strike* shadow blink + AOE slash), and the grindy endgame **Ultima Weapon** (*★ Trinity Limit ★* 10-block light shockwave + heal + Resistance/Strength/Speed II) forged from **Orichalcum+** crystals and **Paopu Fruit**! |
+| **Super Monkey Balls & Golden Banana** | 4 craftable translucent 3D rolling spheres straight out of **Super Monkey Ball** (**AiAi's Red**, **MeeMee's Pink**, **Baby's Sky-Blue**, and **GonGon's Green**) with running-inside-the-ball rider animation, inertia & downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, **Ctrl+W Spin Dash**, high-speed **Monkey Bowling** mob knockback, and craftable **Golden Bananas** for instant **`★ BANANA TURBO ★`** speed surges! |
+| **Kingdom Hearts Keyblades & Synthesis** | 4 craftable, enchantable Keyblades with Right-Click KH Magic skills: **Kingdom Key** (*Curaga & Aero Guard* heal + knockback ring), **Oathkeeper** (*Light Firaga* piercing beam + Speed/Haste II), **Oblivion** (*Dark Warp Strike* shadow blink + AOE slash), and the grindy endgame **Ultima Weapon** (*★ Trinity Limit ★* 10-block light shockwave + heal + Resistance/Strength/Speed II) forged from **Orichalcum+** crystals and **Paopu Fruit**! |
 | **Max-Level Enchantment Visualizer & Fanfare** | Automatically highlights every **MAX-LEVEL** enchantment across all gear, books, villager trades, and modded enchants in gleaming gold (**`★ Sharpness V [MAX]`**), marks over-max enchants in radiant purple (**`✦ [OVERMAX]`**), shows level progress (**`(3/5)`**) on upgradeable enchants, adds a top **`★ FULLY MAXED ★`** badge, and celebrates with golden sparkles, chime, and banner the moment you roll or forge a max-level enchant! |
 | **Tome of Enchantment Mastery** | Craftable upgrade tome (Book + 4 Lapis + 2 Amethyst Shards + 2 Gold Ingots). Combine in an **Anvil** or hold an enchanted item/book in your **offhand + Right-Click** to upgrade **every non-max enchantment by +1 level (up to MAX)** for a fair capped XP cost (4 levels/enchant, max 16). |
 | **Material Compass** | Anti-X-Ray prospecting compass (Compass + 4 Copper + 4 Amethyst Shards). **Sneak + Right-Click any block** to attune to *any* vanilla or modded material (ores auto-pair stone & deepslate variants), **Sneak + Right-Click in air** to cycle 16 built-in presets, and **Right-Click** to scan loaded chunks (64-block radius) with an animated 32-frame needle lock, action-bar distance/heading/elevation, and subtle guide particles. |
@@ -30,7 +31,7 @@ Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (107 Mods)
+## Complete Mod List (116 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -50,25 +51,31 @@ Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`
 ### Bosses & Adventure Dimensions
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Antarchy](https://www.curseforge.com/minecraft/mc-mods/antarchy) | Both | Massive adventure expansion adding 3 fleshed-out ant-portal dimensions (Elythia, inverted-gravity Thoraxis, and Cavaryn), 50+ mobs, 8 bosses (King, Queen, Kraken, Brutalfly & more), absurd weapons, and Big Bertha. |
+| [World Bosses](https://www.curseforge.com/minecraft/mc-mods/world-bosses) | Both | Summon, fight, and loot epic world bosses across every dimension with custom shrines, ritual items, raid rewards, trophies, and a final Primordial Boss. |
+| [Bosses of Mass Destruction Reforged](https://www.curseforge.com/minecraft/mc-mods/bosses-of-mass-destruction-reforged) | Both | Adds 4 iconic structured boss encounters across dimensions: **Night Lich**, **Obsidilith**, **Nether Gauntlet**, and **Void Blossom** with unique arenas and loot. |
+| [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | Both | Classic overworld mutant boss mobs (Mutant Creeper, Zombie, Skeleton, Enderman, Snow Golem & Spider Pig) with powerful drops and Chemical X brewing. |
 | [The Twilight Forest](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) | Both | Iconic progression dimension packed with labyrinths, castles, treasure, and 7+ major bosses (Naga, Lich, Hydra, Ur-Ghast, Snow Queen, Knight Phantoms, Alpha Yeti). |
 | [Twilight Forest Bosses Resurrection](https://www.curseforge.com/minecraft/mc-mods/tw-resurrection) | Both | Adds boss respawn pedestals for the Naga, Lich, Hydra, Ur-Ghast, and Snow Queen so multiplayer groups can refight & farm bosses together. |
 | [True Ending ~ Ender Dragon Overhaul](https://www.curseforge.com/minecraft/mc-mods/true-ending) | Both | Overhauls the Ender Dragon into an intense multi-phase endgame boss battle with new attacks and mechanics. |
 | [End Remastered](https://www.curseforge.com/minecraft/mc-mods/endremastered) | Both | Replaces standard Eyes of Ender with 12 unique Eyes found across dungeons, bosses, and structures for a true adventure quest to the End. |
 
-### Weapons, Gear & Combat
-*(Also includes **Kingdom Hearts Keyblades — Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon** — in **Horizon Pack Core** above!)*
+### Weapons, Armor & Gear
+*(Also includes **Kingdom Hearts Keyblades — Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon** — in **Horizon Pack Core** above! Crisp vanilla combat — Better Combat & Silent Gear removed.)*
 
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
-| [Silent Gear](https://www.curseforge.com/minecraft/mc-mods/silent-gear) | Both | Deep modular weapon, tool, and armor forging: alloy custom materials, grade/starlight-charge ingots, and craft katanas, glaives, hammers, bows, and repairable gear. |
-| [Better Combat](https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus) | Both | Smooth Minecraft Dungeons–style melee weapon swing combos, dual-wielding, and accurate weapon reach (works natively with our Keyblades & Silent Gear!). |
+| [More Gears](https://www.curseforge.com/minecraft/mc-mods/more-gears) | Both | Adds Bronze, Steel, Ruby, Echoite (Deep Dark), Titanium, and unbreakable Enderite armor, tools, weapons, bows, crossbows, Enderite Trident, and unbreakable Enderite Elytra. |
+| [Immersive Armors](https://www.curseforge.com/minecraft/mc-mods/immersive-armors) | Both | Adds iconic craftable armor sets with unique abilities and perks (Steampunk, Warrior, Heavy, Robe, Slime, Divine, Prismarine, Wither, Bone, and Wooden). |
+| [Armor of the Ages](https://www.curseforge.com/minecraft/mc-mods/armor-of-the-ages) | Both | Equip richly detailed 3D animated historical armor sets (Japanese Samurai, Medieval, Mayan, and more) with configurable set effects. |
 | [Advanced Netherite](https://www.curseforge.com/minecraft/mc-mods/advanced-netherite) | Both | Multi-tier post-Netherite upgrades (Netherite-Iron, Gold, Emerald, and Diamond) for endgame weapons, tools, and armor with special perks. |
 | [Mythic Upgrades](https://www.curseforge.com/minecraft/mc-mods/mythic-upgrades) | Both | Rare cave gems (Ruby, Sapphire, Jade, Topaz, Ametrine, Aquamarine) that upgrade Netherite gear with unique combat and utility abilities. |
 | [Forbidden and Arcanus](https://www.curseforge.com/minecraft/mc-mods/forbidden-arcanus) | Both | Arcane multiblock **Hephaestus Forge** ritual crafting for mythical weapons, Draco Arcanus armor, and **Eternal Stellas** (make any tool or weapon unbreakable!). |
 
-### Grindy Progression, Tech & Magic
+### Equivalent Exchange, Grindy Progression, Tech & Magic
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Covalence (ProjectE + ProjectEX)](https://www.curseforge.com/minecraft/mc-mods/covalence) | Both | Full MC 26.3 Equivalent Exchange fork of ProjectE + Project Expansion: Philosopher's Stone, Transmutation Table/Tablet, Energy Collectors/Relays/Condensers, Dark/Red Matter & Gem Armor, Power Flowers, Team EMC Vaults, and JEI/Jade/Curios integration. |
 | [Applied Energistics 2 (AE2)](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2) | Both | Endgame digital ME storage networks, crafting CPUs, full molecular autocrafting factories, and spatial storage (pairs cleanly with Mekanism). |
 | [AE2 Objects](https://www.curseforge.com/minecraft/mc-mods/ae2-objects) | Both | Adds high-density Deep Storage DISK cells with **no 63-item-type limit** (continuation of *AE2 Things*). |
 | [AEInfinityBooster](https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster) | Both | Adds the craftable **Infinity Range Card** and **Dimension Card** so AE2 Wireless Terminals reach across unlimited distance and dimensions. |
@@ -87,7 +94,7 @@ Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`
 ### Villager Trading & Trading Hall
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
-| **Horizon Pack Core** *(Bundled)* | Both | Adds **Kingdom Hearts Keyblades & Synthesis**, **Max-Level Enchantment Visualizer & Mastery Tome**, **Guild Trading Hall Charter**, **Material Compass**, **Extreme Gear Hoverboards**, and 61 Builder's QoL recipes. |
+| **Horizon Pack Core** *(Bundled)* | Both | Adds **Super Monkey Balls & Golden Banana**, **Kingdom Hearts Keyblades & Synthesis**, **Max-Level Enchantment Visualizer & Mastery Tome**, **Guild Trading Hall Charter**, **Material Compass**, **Extreme Gear Hoverboards**, and 61 Builder's QoL recipes. |
 | [Easy Villagers](https://www.curseforge.com/minecraft/mc-mods/easy-villagers) | Both | Pick up villagers as items in your inventory and place them in stalls or compact 1-block Trader, Auto Trader, Breeder, Iron Farm, and Zombie Converter blocks. |
 | [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycling) | Both | Adds a 1-click button right inside the villager trade UI to reroll offers without breaking and replacing workstations. |
 | [Trading Post](https://www.curseforge.com/minecraft/mc-mods/trading-post) | Both | Place one Trading Post block in the center of your Trading Hall to browse, search, and trade with **every nearby villager at once**. |
@@ -134,7 +141,7 @@ Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`
 | [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) | Both | Survival-friendly real-time mirrors, arrays, circles, diagonal lines, undo/redo, and Randomizer Bags for textured walls. |
 
 ### Transportation & Armor Trims
-*(Also includes **Extreme Gear Hoverboards** & **Compressed Air Cells** from **Horizon Pack Core** above.)*
+*(Also includes **Super Monkey Balls & Golden Banana** + **Extreme Gear Hoverboards & Compressed Air Cells** from **Horizon Pack Core** above.)*
 
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
@@ -177,33 +184,36 @@ Direct one-click downloads for **`v1.7.2`** (Minecraft **26.3** • NeoForge **`
 | [FerriteCore](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Both | Significantly reduces RAM usage across modded block states and models on both client and server. |
 | [Entity Culling](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Client | Skips rendering hidden entities and block entities behind walls for major FPS gains in busy bases. |
 
-### Required Libraries & APIs (24)
+### Required Libraries & APIs (27)
 | Library | Side | Required By |
 | :--- | :---: | :--- |
+| [Anthology: Time & Space API](https://www.curseforge.com/minecraft/mc-mods/anthology) | Both | Antarchy (inverted gravity & time mechanics) |
+| [AntOS Computer \| Quests + Guidebook](https://www.curseforge.com/minecraft/mc-mods/antos) | Both | Antarchy (in-game computer guidebook & quests) |
 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | Both | Waystones, Crafting Tweaks, Inventory Essentials, Cooking for Blockheads, Farming for Blockheads |
 | [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | Both | Distracting Trims, Enchantment Descriptions |
-| [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree, Building Wands, Cristel Lib, Better Combat, Mythic Upgrades, Powah! |
+| [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config) | Both | FallingTree, Building Wands, Cristel Lib, Mythic Upgrades, Powah! |
 | [Cristel Lib](https://www.curseforge.com/minecraft/mc-mods/cristel-lib) | Both | Towns and Towers |
-| [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | Both | Sophisticated Backpacks, Building Wands, Occultism |
+| [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | Both | Sophisticated Backpacks, Building Wands, Occultism, Covalence |
 | [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | Both | Rechiseled connected block textures |
-| [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) | Both | Occultism |
+| [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) | Both | Antarchy, World Bosses, Bosses of Mass Destruction Reforged, Occultism |
 | [GlitchCore](https://www.curseforge.com/minecraft/mc-mods/glitchcore) | Both | Biomes O' Plenty |
 | [GuideME](https://www.curseforge.com/minecraft/mc-mods/guideme) | Both | Applied Energistics 2 (AE2), Powah! |
+| [Integrated API](https://www.curseforge.com/minecraft/mc-mods/integrated-api) | Both | Antarchy (dimensions & structures) |
 | [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | Both | Tectonic, Terralith |
 | [MezzConfig](https://www.curseforge.com/minecraft/mc-mods/mezzconfig) | Both | Just Enough Items (JEI) |
 | [Modonomicon](https://www.curseforge.com/minecraft/mc-mods/modonomicon) | Both | Occultism (in-game ritual guidebook) |
 | [MonoLib](https://www.curseforge.com/minecraft/mc-mods/monolib) | Both | Dis-Enchanting Table |
-| [Player Animation Library](https://www.curseforge.com/minecraft/mc-mods/player-animation-library) | Both | Better Combat |
 | [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | Both | Distracting Trims, Enchantment Descriptions |
 | [Pufferfish's Attributes](https://www.curseforge.com/minecraft/mc-mods/puffish-attributes) | Both | Stronger Skill Tree / Pufferfish's Skills |
-| [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Enchanting Infuser, Easy Magic, Easy Anvils, Trading Post |
+| [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Both | Mutant Monsters, Enchanting Infuser, Easy Magic, Easy Anvils, Trading Post |
 | [Shogi](https://www.curseforge.com/minecraft/mc-mods/shogi) | Both | Waystones (26.3 warp rules engine) |
-| [Silent Lib](https://www.curseforge.com/minecraft/mc-mods/silent-lib) | Both | Silent Gear |
+| [Sizeable Foliage](https://www.curseforge.com/minecraft/mc-mods/sizeable-foliage) | Both | Antarchy |
 | [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | Both | Sophisticated Backpacks & Sophisticated Storage |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | Both | Rechiseled |
 | [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | Both | Rechiseled |
 | [TerraBlender (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge) | Both | Biomes O' Plenty + Terralith biome blending |
 | [Valhelsia Core](https://www.curseforge.com/minecraft/mc-mods/valhelsia-core) | Both | Forbidden and Arcanus |
+| [YetAnotherConfigLib (YACL)](https://www.curseforge.com/minecraft/mc-mods/yacl) | Both | Armor of the Ages |
 
 ---
 

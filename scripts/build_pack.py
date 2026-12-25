@@ -9,7 +9,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/horizon-builders-pack")
+ROOT = Path(__file__).resolve().parent.parent
 PACK_DIR = ROOT / "curseforge-pack"
 DIST_DIR = ROOT / "dist"
 MOD_JAR_DIR = ROOT / "material-compass-mod" / "build" / "libs"
@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.7.2"
+PACK_VERSION = "1.8.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 106 verified CurseForge 26.3 NeoForge mods & libraries.
+# 115 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -46,22 +46,31 @@ MODS = [
     {"slug": "unified-xaero-worldmap", "name": "Unified Xaero Worldmap", "category": "Multiplayer & Teams", "projectID": 1704237, "fileID": 10271676, "side": "both"},
 
     # --- Bosses & Adventure ---
+    {"slug": "antarchy", "name": "Antarchy", "category": "Bosses & Adventure", "projectID": 1504802, "fileID": 10555865, "side": "both"},
+    {"slug": "antos", "name": "AntOS Computer | Quests + Guidebook", "category": "Libraries", "projectID": 1700593, "fileID": 10176382, "side": "both"},
+    {"slug": "anthology", "name": "Anthology: Time & Space API", "category": "Libraries", "projectID": 1741821, "fileID": 10453763, "side": "both"},
+    {"slug": "integrated-api", "name": "Integrated API", "category": "Libraries", "projectID": 817709, "fileID": 10047689, "side": "both"},
+    {"slug": "sizeable-foliage", "name": "Sizeable Foliage", "category": "Libraries", "projectID": 1601832, "fileID": 9722107, "side": "both"},
+    {"slug": "world-bosses", "name": "World Bosses", "category": "Bosses & Adventure", "projectID": 1545677, "fileID": 9984335, "side": "both"},
+    {"slug": "bosses-of-mass-destruction-reforged", "name": "Bosses of Mass Destruction Reforged", "category": "Bosses & Adventure", "projectID": 1809432, "fileID": 9644043, "side": "both"},
+    {"slug": "mutant-monsters", "name": "Mutant Monsters", "category": "Bosses & Adventure", "projectID": 852665, "fileID": 10073529, "side": "both"},
     {"slug": "the-twilight-forest", "name": "The Twilight Forest", "category": "Bosses & Adventure", "projectID": 227639, "fileID": 10175198, "side": "both"},
     {"slug": "tw-resurrection", "name": "Twilight Forest Bosses Resurrection", "category": "Bosses & Adventure", "projectID": 916943, "fileID": 10385594, "side": "both"},
     {"slug": "true-ending", "name": "True Ending ~ Ender Dragon Overhaul", "category": "Bosses & Adventure", "projectID": 1094533, "fileID": 9849193, "side": "both"},
     {"slug": "endremastered", "name": "End Remastered", "category": "Bosses & Adventure", "projectID": 404183, "fileID": 9183392, "side": "both"},
 
-    # --- Weapons, Gear & Combat ---
-    {"slug": "silent-gear", "name": "Silent Gear", "category": "Weapons & Combat", "projectID": 297039, "fileID": 10096510, "side": "both"},
-    {"slug": "silent-lib", "name": "Silent Lib", "category": "Libraries", "projectID": 242998, "fileID": 9827923, "side": "both"},
-    {"slug": "better-combat-by-daedelus", "name": "Better Combat", "category": "Weapons & Combat", "projectID": 639842, "fileID": 8906530, "side": "both"},
-    {"slug": "player-animation-library", "name": "Player Animation Library", "category": "Libraries", "projectID": 1283899, "fileID": 10325390, "side": "both"},
-    {"slug": "advanced-netherite", "name": "Advanced Netherite", "category": "Weapons & Combat", "projectID": 495336, "fileID": 9049373, "side": "both"},
-    {"slug": "mythic-upgrades", "name": "Mythic Upgrades", "category": "Weapons & Combat", "projectID": 663567, "fileID": 8999861, "side": "both"},
-    {"slug": "forbidden-arcanus", "name": "Forbidden and Arcanus", "category": "Weapons & Combat", "projectID": 309858, "fileID": 10216121, "side": "both"},
+    # --- Weapons, Armor & Gear ---
+    {"slug": "more-gears", "name": "More Gears", "category": "Weapons & Armor", "projectID": 1180717, "fileID": 9623371, "side": "both"},
+    {"slug": "immersive-armors", "name": "Immersive Armors", "category": "Weapons & Armor", "projectID": 580681, "fileID": 9866043, "side": "both"},
+    {"slug": "armor-of-the-ages", "name": "Armor of the Ages", "category": "Weapons & Armor", "projectID": 975288, "fileID": 9257820, "side": "both"},
+    {"slug": "yacl", "name": "YetAnotherConfigLib (YACL)", "category": "Libraries", "projectID": 667299, "fileID": 10154158, "side": "both"},
+    {"slug": "advanced-netherite", "name": "Advanced Netherite", "category": "Weapons & Armor", "projectID": 495336, "fileID": 9049373, "side": "both"},
+    {"slug": "mythic-upgrades", "name": "Mythic Upgrades", "category": "Weapons & Armor", "projectID": 663567, "fileID": 8999861, "side": "both"},
+    {"slug": "forbidden-arcanus", "name": "Forbidden and Arcanus", "category": "Weapons & Armor", "projectID": 309858, "fileID": 10216121, "side": "both"},
     {"slug": "valhelsia-core", "name": "Valhelsia Core", "category": "Libraries", "projectID": 416935, "fileID": 10216104, "side": "both"},
 
     # --- Grindy Progression, Tech & Magic ---
+    {"slug": "covalence", "name": "Covalence (ProjectE + ProjectEX)", "category": "Tech & Progression", "projectID": 1775439, "fileID": 10583999, "side": "both"},
     {"slug": "applied-energistics-2", "name": "Applied Energistics 2 (AE2)", "category": "Tech & Progression", "projectID": 223794, "fileID": 10145035, "side": "both"},
     {"slug": "ae2-objects", "name": "AE2 Objects", "category": "Tech & Progression", "projectID": 1673362, "fileID": 9586166, "side": "both"},
     {"slug": "aeinfinitybooster", "name": "AEInfinityBooster", "category": "Tech & Progression", "projectID": 559313, "fileID": 9483398, "side": "both"},
@@ -198,8 +207,9 @@ def build_modlist_html(mod_jar_name: str) -> str:
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
         f"<li><strong>Horizon Pack Core ({mod_jar_name})</strong> — Custom bundled mod: "
-        "Kingdom Hearts Keyblades &amp; Synthesis + Max-Level Enchantment Visualizer &amp; Mastery Tome + "
-        "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + Builder's QoL Recipes</li>"
+        "Super Monkey Balls &amp; Golden Banana + Kingdom Hearts Keyblades &amp; Synthesis + "
+        "Max-Level Enchantment Visualizer &amp; Mastery Tome + Material Compass + Guild Trading Hall Charter + "
+        "3-Tier Sonic Riders Extreme Gear Hoverboards + Builder's QoL Recipes</li>"
     )
     return "<ul>\n" + "\n".join(items) + "\n</ul>\n"
 

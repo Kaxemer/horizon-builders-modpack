@@ -2,6 +2,7 @@ package com.horizonbuilders.horizoncore.client;
 
 import com.horizonbuilders.horizoncore.HorizonCoreMod;
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
+import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.neoforged.api.distmarker.Dist;
@@ -20,23 +21,31 @@ public class HorizonCoreClient {
     public HorizonCoreClient(IEventBus modEventBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         HoverboardRiderClient hoverboardRiderClient = new HoverboardRiderClient();
+        MonkeyBallRiderClient monkeyBallRiderClient = new MonkeyBallRiderClient();
         modEventBus.addListener(this::registerRenderers);
         modEventBus.addListener(hoverboardRiderClient::onRegisterRenderStateModifiers);
+        modEventBus.addListener(monkeyBallRiderClient::onRegisterRenderStateModifiers);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryClient());
         NeoForge.EVENT_BUS.register(hoverboardRiderClient);
+        NeoForge.EVENT_BUS.register(monkeyBallRiderClient);
     }
 
     private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(HorizonCoreMod.HOVERBOARD_ENTITY.get(), HoverboardRenderer::new);
+        event.registerEntityRenderer(HorizonCoreMod.MONKEY_BALL_ENTITY.get(), MonkeyBallRenderer::new);
     }
 
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player != null && player.getVehicle() instanceof HoverboardEntity board) {
-            board.setClientInput(player.input.keyPresses);
+        if (player != null) {
+            if (player.getVehicle() instanceof HoverboardEntity board) {
+                board.setClientInput(player.input.keyPresses);
+            } else if (player.getVehicle() instanceof MonkeyBallEntity ball) {
+                ball.setClientInput(player.input.keyPresses);
+            }
         }
     }
 }

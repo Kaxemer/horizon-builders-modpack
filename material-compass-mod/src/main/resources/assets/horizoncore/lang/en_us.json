@@ -13,8 +13,15 @@
   "item.horizoncore.amethyst_surge_board": "Amethyst Surge Hoverboard",
   "item.horizoncore.hyper_nova_board": "Hyper Nova Hoverboard",
   "item.horizoncore.air_cell": "Compressed Air Cell",
+  "item.horizoncore.aiai_monkey_ball": "AiAi's Monkey Ball",
+  "item.horizoncore.meemee_monkey_ball": "MeeMee's Monkey Ball",
+  "item.horizoncore.baby_monkey_ball": "Baby's Monkey Ball",
+  "item.horizoncore.gongon_monkey_ball": "GonGon's Monkey Ball",
+  "item.horizoncore.golden_banana": "Golden Banana",
   "entity.horizoncore.hoverboard": "Extreme Gear Hoverboard",
+  "entity.horizoncore.monkey_ball": "Super Monkey Ball",
   "horizoncore.configuration.title": "Horizon Pack Core Config",
   "horizoncore.configuration.material_compass": "Material Compass",
-  "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards"
+  "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
+  "horizoncore.configuration.monkey_balls": "Super Monkey Balls"
 }

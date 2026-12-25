@@ -11,7 +11,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Horizon Builders",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "author": "Horizon Builders Team",
   "overrides": "overrides",
   "files": [
@@ -106,6 +106,46 @@
       "required": true
     },
     {
+      "projectID": 1504802,
+      "fileID": 10555865,
+      "required": true
+    },
+    {
+      "projectID": 1700593,
+      "fileID": 10176382,
+      "required": true
+    },
+    {
+      "projectID": 1741821,
+      "fileID": 10453763,
+      "required": true
+    },
+    {
+      "projectID": 817709,
+      "fileID": 10047689,
+      "required": true
+    },
+    {
+      "projectID": 1601832,
+      "fileID": 9722107,
+      "required": true
+    },
+    {
+      "projectID": 1545677,
+      "fileID": 9984335,
+      "required": true
+    },
+    {
+      "projectID": 1809432,
+      "fileID": 9644043,
+      "required": true
+    },
+    {
+      "projectID": 852665,
+      "fileID": 10073529,
+      "required": true
+    },
+    {
       "projectID": 227639,
       "fileID": 10175198,
       "required": true
@@ -126,23 +166,23 @@
       "required": true
     },
     {
-      "projectID": 297039,
-      "fileID": 10096510,
+      "projectID": 1180717,
+      "fileID": 9623371,
       "required": true
     },
     {
-      "projectID": 242998,
-      "fileID": 9827923,
+      "projectID": 580681,
+      "fileID": 9866043,
       "required": true
     },
     {
-      "projectID": 639842,
-      "fileID": 8906530,
+      "projectID": 975288,
+      "fileID": 9257820,
       "required": true
     },
     {
-      "projectID": 1283899,
-      "fileID": 10325390,
+      "projectID": 667299,
+      "fileID": 10154158,
       "required": true
     },
     {
@@ -163,6 +203,11 @@
     {
       "projectID": 416935,
       "fileID": 10216104,
+      "required": true
+    },
+    {
+      "projectID": 1775439,
+      "fileID": 10583999,
       "required": true
     },
     {

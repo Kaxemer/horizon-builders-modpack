@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "DSD",
+    "GWG"
+  ],
+  "key": {
+    "G": "minecraft:light_blue_stained_glass",
+    "D": "minecraft:diamond",
+    "S": "minecraft:slime_ball",
+    "W": "minecraft:wind_charge"
+  },
+  "result": {
+    "id": "horizoncore:baby_monkey_ball",
+    "count": 1
+  }
+}

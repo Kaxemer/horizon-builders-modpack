@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "ISI",
+    "GBG"
+  ],
+  "key": {
+    "G": "minecraft:lime_stained_glass",
+    "I": "minecraft:iron_block",
+    "S": "minecraft:slime_ball",
+    "B": "minecraft:slime_block"
+  },
+  "result": {
+    "id": "horizoncore:gongon_monkey_ball",
+    "count": 1
+  }
+}

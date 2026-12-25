@@ -17,10 +17,16 @@ public final class HorizonConfig {
     public static final ModConfigSpec.BooleanValue HOVERBOARD_ALLOW_LAVA_SKIM;
     public static final ModConfigSpec.BooleanValue HOVERBOARD_AUTO_RETURN_ON_DISMOUNT;
 
+    // --- Super Monkey Balls ---
+    public static final ModConfigSpec.DoubleValue MONKEY_BALL_SPEED_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue MONKEY_BALL_BOUNCINESS;
+    public static final ModConfigSpec.BooleanValue MONKEY_BALL_MOB_BOWLING;
+    public static final ModConfigSpec.BooleanValue MONKEY_BALL_AUTO_RETURN_ON_DISMOUNT;
+
     public static final ModConfigSpec SPEC;
 
     static {
-        BUILDER.comment("Horizon Pack Core configuration (Material Compass & Extreme Gear Hoverboards)")
+        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Extreme Gear Hoverboards & Super Monkey Balls)")
                 .push("material_compass");
 
         COMPASS_SCAN_RADIUS = BUILDER
@@ -55,6 +61,24 @@ public final class HorizonConfig {
 
         HOVERBOARD_AUTO_RETURN_ON_DISMOUNT = BUILDER
                 .comment("Automatically return the hoverboard to your inventory when dismounting (preserves Air charge).")
+                .define("autoReturnOnDismount", true);
+
+        BUILDER.pop().push("monkey_balls");
+
+        MONKEY_BALL_SPEED_MULTIPLIER = BUILDER
+                .comment("Global multiplier applied to Super Monkey Ball rolling and Spin Dash speeds.")
+                .defineInRange("speedMultiplier", 1.0, 0.5, 2.5);
+
+        MONKEY_BALL_BOUNCINESS = BUILDER
+                .comment("Elastic bounce multiplier on hard landings and wall rebounds (0.0 = no bounce).")
+                .defineInRange("bounciness", 1.0, 0.0, 2.0);
+
+        MONKEY_BALL_MOB_BOWLING = BUILDER
+                .comment("Allow high-speed Monkey Balls to bowl into and knock back hostile/neutral mobs.")
+                .define("mobBowling", true);
+
+        MONKEY_BALL_AUTO_RETURN_ON_DISMOUNT = BUILDER
+                .comment("Automatically pack your Monkey Ball back into your inventory when dismounting.")
                 .define("autoReturnOnDismount", true);
 
         BUILDER.pop();

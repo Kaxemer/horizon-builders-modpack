@@ -1,13 +1,27 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.7.2`), a 107-mod exploration, bosses, Kingdom Hearts Keyblades, custom weapons, grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.8.0`), a 116-mod exploration, bosses & dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, building, cooking & farming, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.4.2.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.5.0.jar`)
+
+### Super Monkey Balls & Golden Banana (4 Iconic Rolling Spheres!)
+Craft and hop inside translucent 3D rolling spheres straight out of **Super Monkey Ball** — complete with standing hamster-ball running animation inside the sphere, inertia-based rolling physics, downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, and high-speed **Monkey Bowling** mob knockback!
+- **AiAi's Monkey Ball** *(Red — 6 Red Stained Glass + 2 Iron Ingots + Slime Ball + Wind Charge)*: **Balanced** all-rounder with crisp rolling acceleration and smooth bounce.
+- **MeeMee's Monkey Ball** *(Pink — 6 Pink Stained Glass + 2 Amethyst Shards + Slime Ball + Feather)*: **Agile & High-Bounce** — tightest turning, highest bounce-hop, and loftiest rebounds!
+- **Baby's Monkey Ball** *(Light Blue — 6 Light Blue Stained Glass + 2 Diamonds + Slime Ball + Wind Charge)*: **Speedster** — fastest top speed, downhill acceleration, and blazing Spin Dash!
+- **GonGon's Monkey Ball** *(Lime Green — 6 Lime Stained Glass + 2 Iron Blocks + Slime Ball + Slime Block)*: **Heavy Smasher** — maximum ramming damage (`9+` dmg) and huge **Monkey Bowling** knockback!
+- **Golden Banana** *(2 Gold Nuggets + 2 Glow Berries + 2 Sugar + Apple → 2)*: Eat on foot for Speed II + Jump Boost II (15s), OR **Right-Click while rolling inside any Monkey Ball** for an instant **`★ BANANA TURBO ★`** speed surge!
+- **Controls**:
+  - **Right-Click ball** → Hop inside and start rolling!
+  - **WASD** → Roll with arcade momentum & downhill slope acceleration (pull back with S to brake).
+  - **Space** → Elastic **Bounce Hop** (landing from drops bounces cleanly with **zero fall damage**!).
+  - **Ctrl (Sprint) + W** → **Spin Dash** burst (bowl through mobs for **`★ MONKEY BOWLING! ★`**!).
+  - **Shift** → Hop out & pack your Monkey Ball straight back into your inventory.
 
 ### Kingdom Hearts Keyblades & Synthesis (4 Keyblades + Paopu Fruit + Orichalcum+)
-All 4 Keyblades are tagged as `#minecraft:swords` so **Better Combat** combo animations, **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!
+All 4 Keyblades are tagged as `#minecraft:swords` so **Sharpness / Looting / Sweeping Edge / Mending**, **Enchanting Infuser**, and **Expanded Enchantments** work natively!
 - **Kingdom Key** *(Starter — Iron Sword + Gold Block + 3 Iron Ingots + Amethyst Shard + Lapis)*: `7.5` dmg, fast `1.7` speed. **Right-Click `Curaga & Aero Guard`** (10s CD) — heals 3 hearts, clears fire, and repels nearby hostile mobs with an Aero wind ring.
 - **Paopu Fruit** *(Golden Apple + 4 Glow Berries + 4 Sugar)*: Destiny Islands star fruit granting **Regeneration II, Absorption II & Luck II** — also used to forge Oathkeeper!
 - **Oathkeeper** *(Light — Kingdom Key + Paopu Fruit + 2 Quartz Blocks + 2 Sea Lanterns + 2 Diamonds + 2 Amethyst Blocks)*: `9.0` dmg, `1.8` speed. **Right-Click `Light Firaga & Flowmotion`** (7s CD) — fires a 16-block piercing beam of radiant light-fire (9 dmg) + grants Speed II & Haste II!
@@ -68,10 +82,10 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (106 CurseForge Mods + Horizon Pack Core)
-- **Bosses & Adventure Dimensions**: **The Twilight Forest** + **Twilight Forest Bosses Resurrection** (7+ iconic bosses + multiplayer respawn pedestals), **Incendium** (Nether overhaul with 8 biomes, 9 structures & mini-bosses), **Nullscape** (End dimension terrain overhaul), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
-- **Weapons, Gear & Combat**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **Silent Gear** (custom alloy weapons/tools/armor), **Better Combat** (Minecraft Dungeons combo swings & dual-wielding), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas).
-- **Grindy Progression, Tech & Magic**: **Applied Energistics 2 (AE2)** + **AE2 Objects** (typeless Deep Storage DISK cells) + **AEInfinityBooster** (unlimited/cross-dimension wireless range), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
+## 2. Full Mod Highlights (115 CurseForge Mods + Horizon Pack Core)
+- **Bosses & Adventure Dimensions**: **Antarchy** (3 huge ant-portal dimensions — Elythia, inverted-gravity Thoraxis, and Cavaryn — 50+ mobs, 8 bosses including King, Queen & Kraken, plus Big Bertha & AntOS guidebook), **World Bosses** (summonable world bosses across every dimension with shrines, raid rewards, trophies & a final Primordial Boss), **Bosses of Mass Destruction Reforged** (Night Lich, Obsidilith, Nether Gauntlet & Void Blossom), **Mutant Monsters** (Mutant Creeper, Zombie, Skeleton, Enderman & more), **The Twilight Forest** + **Twilight Forest Bosses Resurrection**, **Incendium** (Nether overhaul with 8 biomes, 9 structures & mini-bosses), **Nullscape** (End dimension terrain overhaul), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
+- **Weapons, Armor & Gear**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **More Gears** (Bronze, Steel, Ruby, Echoite, Titanium & Enderite ores, armor, weapons, crossbows, Enderite Trident & Unbreakable Enderite Elytra), **Immersive Armors** (craftable perk armor sets — Steampunk, Warrior, Robe, Heavy, Slime, Divine, Prismarine, Wither, Bone), **Armor of the Ages** (3D animated Samurai, Medieval & Mayan armor sets), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas). *(Vanilla crisp combat — Better Combat & Silent Gear removed!)*
+- **Equivalent Exchange, Grindy Tech & Magic**: **Covalence (ProjectE + ProjectEX for 26.3)** (Philosopher's Stone, Transmutation Table/Tablet, Energy Collectors/Relays/Condensers, Dark/Red Matter & Gem Armor, Power Flowers, Team EMC Vaults & full JEI/Jade/Curios integration), **Applied Energistics 2 (AE2)** + **AE2 Objects** (typeless Deep Storage DISK cells) + **AEInfinityBooster** (unlimited/cross-dimension wireless range), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
 - **Exploration & Worldgen**: Terralith, Incendium, Nullscape, Tectonic (3.0.31), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory, Waystones, Nature's Compass, Explorer's Compass, Xaero's Minimap & World Map + Unified Xaero Worldmap (shared multiplayer map sync!).
 - **Cooking & Farming**: **Farmer's Delight Neoforged** (Cooking Pot, Stove, Skillet, Cutting Board, Knives, crops, Rich Soil, hearty Nourishment meals & placeable Feasts), **Cooking for Blockheads** (modular Cooking Table, Fridge, Oven, Sink, Spice Rack & Counters), and **Farming for Blockheads** (Market merchant for any seed/sapling right at your base!).
 - **Villager Trading & Trading Hall**: **Guild Trading Hall Charter** (custom instant 8-stall hall), **Easy Villagers** (pick up villagers as items + compact 1-block Trader/Auto-Trader/Breeder/Converter blocks), **Trade Cycling** (1-click trade reroll button), and **Trading Post** (trade with every villager in your hall from one central block).
@@ -79,7 +93,7 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 - **Tech**: Full Mekanism 26.3 Suite (Mekanism Core, Generators, Tools, Additions — factories, 5x ore processing, Digital Miner, Jetpacks, MekaSuit, plastic building blocks, reactors).
 - **Enchanting & Additional Enchantments**: **Max-Level Enchantment Visualizer & Mastery Tome** (custom gold `[MAX]` badges, fanfare & +1 level upgrade tomes), **Easy Anvils** (no "Too Expensive!" cap, stored items, iron-block anvil repair), Enchanting Infuser (pick exact enchants for XP with zero RNG!), Easy Magic (reroll & keep items in table), Dis-Enchanting Table (strip enchants onto books), Enchantment Descriptions, and Expanded Enchantments (Lifesteal, Auto-Smelt, Tank, Elytra upgrades, XP boosts, boss books).
 - **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
-- **Transportation**: Extreme Gear Hoverboards (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
+- **Transportation**: **Super Monkey Balls & Golden Banana** (custom), **Extreme Gear Hoverboards** (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
 - **Building**: Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
 - **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
 - **Performance**: Sodium, Iris Shaders, Lithium, FerriteCore, Entity Culling.
