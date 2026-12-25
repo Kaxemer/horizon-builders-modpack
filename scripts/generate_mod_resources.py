@@ -902,55 +902,8 @@ def main() -> None:
             ],
             "result": {"id": "horizoncore:horizon_codex", "count": 1},
         },
-        "orbital_strike_cannon": {
-            "type": "minecraft:crafting_shaped",
-            "category": "equipment",
-            "pattern": ["NEN", "ESE", "GEG"],
-            "key": {
-                "N": "minecraft:netherite_ingot",
-                "E": "minecraft:end_crystal",
-                "S": "minecraft:nether_star",
-                "G": "minecraft:gold_block",
-            },
-            "result": {"id": "horizoncore:orbital_strike_cannon", "count": 1},
-        },
-        "wither_cannon": {
-            "type": "minecraft:crafting_shaped",
-            "category": "equipment",
-            "pattern": ["WWW", "NLN", "CBC"],
-            "key": {
-                "W": "minecraft:wither_skeleton_skull",
-                "N": "minecraft:netherite_ingot",
-                "L": "minecraft:soul_lantern",
-                "C": "minecraft:crying_obsidian",
-                "B": "minecraft:blaze_rod",
-            },
-            "result": {"id": "horizoncore:wither_cannon", "count": 1},
-        },
-        "pearl_cannon": {
-            "type": "minecraft:crafting_shaped",
-            "category": "equipment",
-            "pattern": ["APA", "PEP", "OPO"],
-            "key": {
-                "A": "minecraft:amethyst_block",
-                "P": "minecraft:ender_pearl",
-                "E": "minecraft:ender_eye",
-                "O": "minecraft:obsidian",
-            },
-            "result": {"id": "horizoncore:pearl_cannon", "count": 1},
-        },
-        "aether_cannon": {
-            "type": "minecraft:crafting_shaped",
-            "category": "equipment",
-            "pattern": ["DWD", "WSW", "GWG"],
-            "key": {
-                "D": "minecraft:diamond_block",
-                "W": "minecraft:wind_charge",
-                "S": "minecraft:nether_star",
-                "G": "minecraft:glowstone",
-            },
-            "result": {"id": "horizoncore:aether_cannon", "count": 1},
-        },
+        # Note: The 4 Endgame Super Weapons have NO crafting recipes — strictly 1 of each exists per world
+        # and must be earned by conquering its dimension-spread Trial Boss (/trials)!
         "material_compass": {
             "type": "minecraft:crafting_shaped",
             "category": "equipment",

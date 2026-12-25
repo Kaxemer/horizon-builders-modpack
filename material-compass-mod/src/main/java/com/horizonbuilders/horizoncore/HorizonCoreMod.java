@@ -23,6 +23,7 @@ import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.PearlCannonItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.horizonbuilders.horizoncore.item.WitherCannonItem;
+import com.horizonbuilders.horizoncore.world.SuperWeaponTrialEvents;
 import com.horizonbuilders.horizoncore.world.TwilightTownEvents;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
@@ -294,6 +295,7 @@ public class HorizonCoreMod {
         NeoForge.EVENT_BUS.register(new KeybladeEvents());
         NeoForge.EVENT_BUS.register(new TwilightTownEvents());
         NeoForge.EVENT_BUS.register(new SuperWeaponEvents());
+        NeoForge.EVENT_BUS.register(new SuperWeaponTrialEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
         LOGGER.info("Horizon Pack Core loaded: Super Weapons + Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }

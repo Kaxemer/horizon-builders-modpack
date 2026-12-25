@@ -125,10 +125,10 @@ public class OrbitalStrikeCannonItem extends Item {
             Consumer<Component> tooltipAdder,
             TooltipFlag flag
     ) {
-        tooltipAdder.accept(Component.literal("★ SUPER WEAPON • Reusable Orbital Artillery ★").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        tooltipAdder.accept(Component.literal("★ UNIQUE WORLD RELIC • Only 1 Exists Per World ★").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         tooltipAdder.accept(Component.literal("Active Mode: ").withStyle(ChatFormatting.GRAY).append(modeLabel(getModeIndex(stack))));
         tooltipAdder.accept(Component.literal("Right-Click: Paint orbital laser target (up to 160m)").withStyle(ChatFormatting.AQUA));
         tooltipAdder.accept(Component.literal("Sneak + Right-Click: Switch Nuke / Stab Bore / No-Grief").withStyle(ChatFormatting.YELLOW));
-        tooltipAdder.accept(Component.literal("Never breaks • Zero redstone required").withStyle(ChatFormatting.DARK_GRAY));
+        tooltipAdder.accept(Component.literal("Never breaks • Orbital Command Spire Trial Reward (/trials)").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

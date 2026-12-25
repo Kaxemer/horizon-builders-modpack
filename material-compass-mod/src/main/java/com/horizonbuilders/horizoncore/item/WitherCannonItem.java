@@ -146,10 +146,10 @@ public class WitherCannonItem extends Item {
             Consumer<Component> tooltipAdder,
             TooltipFlag flag
     ) {
-        tooltipAdder.accept(Component.literal("★ SUPER WEAPON • Handheld Wither Artillery ★").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+        tooltipAdder.accept(Component.literal("★ UNIQUE WORLD RELIC • Only 1 Exists Per World ★").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
         tooltipAdder.accept(Component.literal("Active Mode: ").withStyle(ChatFormatting.GRAY).append(modeLabel(getModeIndex(stack))));
         tooltipAdder.accept(Component.literal("Right-Click: Fire Wither Skull Railgun / Salvo / Beam").withStyle(ChatFormatting.AQUA));
         tooltipAdder.accept(Component.literal("Sneak + Right-Click: Switch fire mode").withStyle(ChatFormatting.YELLOW));
-        tooltipAdder.accept(Component.literal("Never breaks • Unlimited Wither Skulls").withStyle(ChatFormatting.DARK_GRAY));
+        tooltipAdder.accept(Component.literal("Never breaks • Obsidian Citadel Trial Reward (/trials)").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

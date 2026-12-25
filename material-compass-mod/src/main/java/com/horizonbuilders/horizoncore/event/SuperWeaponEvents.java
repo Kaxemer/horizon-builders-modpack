@@ -4,12 +4,15 @@ import com.horizonbuilders.horizoncore.HorizonConfig;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +23,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
@@ -54,13 +58,15 @@ public class SuperWeaponEvents {
         final UUID ownerId;
         final Vec3 target;
         final OrbitalMode mode;
+        final boolean bossAttack;
         int ticksRemaining;
 
-        OrbitalStrikeTask(ResourceKey<Level> dimension, UUID ownerId, Vec3 target, OrbitalMode mode, int delayTicks) {
+        OrbitalStrikeTask(ResourceKey<Level> dimension, UUID ownerId, Vec3 target, OrbitalMode mode, int delayTicks, boolean bossAttack) {
             this.dimension = dimension;
             this.ownerId = ownerId;
             this.target = target;
             this.mode = mode;
+            this.bossAttack = bossAttack;
             this.ticksRemaining = delayTicks;
         }
     }
@@ -97,19 +103,23 @@ public class SuperWeaponEvents {
         }
     }
 
-    private static final class LaunchedMobTask {
+    private static final class MobPearlBarrageTask {
         final ResourceKey<Level> dimension;
         final UUID ownerId;
-        final UUID mobId;
-        final Vec3 velocity;
-        int ticksLeft;
+        final Vec3 target;
+        final String mobId;
+        int lockTicksRemaining;
+        int pearlsRemaining;
+        int dropCooldown;
 
-        LaunchedMobTask(ResourceKey<Level> dimension, UUID ownerId, UUID mobId, Vec3 velocity, int maxTicks) {
+        MobPearlBarrageTask(ResourceKey<Level> dimension, UUID ownerId, Vec3 target, String mobId, int pearlCount) {
             this.dimension = dimension;
             this.ownerId = ownerId;
+            this.target = target;
             this.mobId = mobId;
-            this.velocity = velocity;
-            this.ticksLeft = maxTicks;
+            this.lockTicksRemaining = 26;
+            this.pearlsRemaining = pearlCount;
+            this.dropCooldown = 0;
         }
     }
 
@@ -130,11 +140,15 @@ public class SuperWeaponEvents {
     private static final List<OrbitalStrikeTask> ORBITAL_TASKS = new ArrayList<>();
     private static final List<WitherSalvoTask> WITHER_SALVOS = new ArrayList<>();
     private static final List<WarpPearlTask> WARP_PEARLS = new ArrayList<>();
-    private static final List<LaunchedMobTask> LAUNCHED_MOBS = new ArrayList<>();
+    private static final List<MobPearlBarrageTask> MOB_PEARL_BARRAGES = new ArrayList<>();
     private static final List<GravityVortexTask> VORTEX_TASKS = new ArrayList<>();
 
     public static void scheduleOrbitalStrike(ServerLevel level, ServerPlayer owner, Vec3 target, OrbitalMode mode) {
-        ORBITAL_TASKS.add(new OrbitalStrikeTask(level.dimension(), owner.getUUID(), target, mode, 40));
+        ORBITAL_TASKS.add(new OrbitalStrikeTask(level.dimension(), owner.getUUID(), target, mode, 40, false));
+    }
+
+    public static void scheduleBossOrbitalStrike(ServerLevel level, Vec3 target) {
+        ORBITAL_TASKS.add(new OrbitalStrikeTask(level.dimension(), null, target, OrbitalMode.TACTICAL, 32, true));
     }
 
     public static void scheduleWitherSalvo(ServerLevel level, ServerPlayer owner, int shots) {
@@ -146,8 +160,8 @@ public class SuperWeaponEvents {
         WARP_PEARLS.add(new WarpPearlTask(level.dimension(), owner.getUUID(), start, dir, 16.0D, 16, vortexOnHit));
     }
 
-    public static void trackLaunchedMob(ServerLevel level, ServerPlayer owner, LivingEntity mob, Vec3 velocity) {
-        LAUNCHED_MOBS.add(new LaunchedMobTask(level.dimension(), owner.getUUID(), mob.getUUID(), velocity, 45));
+    public static void scheduleMobPearlBarrage(ServerLevel level, ServerPlayer owner, Vec3 target, String mobId, int pearlCount) {
+        MOB_PEARL_BARRAGES.add(new MobPearlBarrageTask(level.dimension(), owner.getUUID(), target, mobId, pearlCount));
     }
 
     public static boolean canDestroyBlocks() {
@@ -184,7 +198,7 @@ public class SuperWeaponEvents {
         tickOrbitalStrikes(server);
         tickWitherSalvos(server);
         tickWarpPearls(server);
-        tickLaunchedMobs(server);
+        tickMobPearlBarrages(server);
         tickGravityVortices(server);
     }
 
@@ -230,16 +244,16 @@ public class SuperWeaponEvents {
 
             // DETONATION!
             it.remove();
-            ServerPlayer owner = server.getPlayerList().getPlayer(task.ownerId);
-            detonateOrbitalStrike(level, owner, task.target, task.mode);
+            ServerPlayer owner = task.ownerId != null ? server.getPlayerList().getPlayer(task.ownerId) : null;
+            detonateOrbitalStrike(level, owner, task.target, task.mode, task.bossAttack);
         }
     }
 
-    private void detonateOrbitalStrike(ServerLevel level, ServerPlayer owner, Vec3 target, OrbitalMode mode) {
+    private void detonateOrbitalStrike(ServerLevel level, ServerPlayer owner, Vec3 target, OrbitalMode mode, boolean bossAttack) {
         double tx = target.x;
         double ty = target.y;
         double tz = target.z;
-        boolean destroy = canDestroyBlocks() && mode != OrbitalMode.TACTICAL;
+        boolean destroy = !bossAttack && canDestroyBlocks() && mode != OrbitalMode.TACTICAL;
         float dmgMult = damageScale();
 
         // Blinding sky-to-ground plasma lance & thunderbolt
@@ -256,6 +270,13 @@ public class SuperWeaponEvents {
             level.sendParticles(ParticleTypes.SONIC_BOOM, tx, ty + dy, tz, 1, 0.0, 0.0, 0.0, 0.0);
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, tx, ty + dy, tz, 1, 0.4, 0.4, 0.4, 0.0);
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, tx, ty + dy, tz, 6, 0.9, 0.5, 0.9, 0.05);
+        }
+
+        if (bossAttack) {
+            // Fair dodgeable mini-orbital strike called by Architect Prime (zero arena grief)
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, tx, ty + 2.0D, tz, 4, 2.0, 1.0, 2.0, 0.0);
+            damageAndLaunchEntities(level, null, target, 5.5D, 14.0F, 1.0D, 0.55D);
+            return;
         }
 
         if (mode == OrbitalMode.NUKE) {
@@ -416,39 +437,84 @@ public class SuperWeaponEvents {
         }
     }
 
-    private void tickLaunchedMobs(MinecraftServer server) {
-        Iterator<LaunchedMobTask> it = LAUNCHED_MOBS.iterator();
+    private void tickMobPearlBarrages(MinecraftServer server) {
+        Iterator<MobPearlBarrageTask> it = MOB_PEARL_BARRAGES.iterator();
         while (it.hasNext()) {
-            LaunchedMobTask task = it.next();
+            MobPearlBarrageTask task = it.next();
             ServerLevel level = server.getLevel(task.dimension);
             if (level == null) {
                 it.remove();
                 continue;
             }
-            Entity raw = level.getEntity(task.mobId);
-            if (!(raw instanceof LivingEntity mob) || !mob.isAlive()) {
+            double tx = task.target.x;
+            double ty = task.target.y;
+            double tz = task.target.z;
+
+            // Phase 1: 1.3s Purple/Cyan Orbital Pearl Lock-On Laser
+            if (task.lockTicksRemaining > 0) {
+                task.lockTicksRemaining--;
+                float progress = 1.0F - (task.lockTicksRemaining / 26.0F);
+                double ringR = Math.max(1.2D, (1.0D - progress) * 7.0D);
+                for (int dy = 0; dy <= 70; dy += 2) {
+                    level.sendParticles(ParticleTypes.PORTAL, tx, ty + dy, tz, 2, 0.25, 0.2, 0.25, 0.04);
+                    if (dy % 4 == 0) {
+                        level.sendParticles(ParticleTypes.END_ROD, tx, ty + dy, tz, 1, 0.08, 0.08, 0.08, 0.0);
+                    }
+                }
+                for (int a = 0; a < 14; a++) {
+                    double ang = (a / 14.0D) * Math.PI * 2.0D + progress * 3.5D;
+                    level.sendParticles(ParticleTypes.WITCH, tx + Math.cos(ang) * ringR, ty + 0.5D, tz + Math.sin(ang) * ringR, 1, 0.0, 0.05, 0.0, 0.01);
+                }
+                if (task.lockTicksRemaining % 7 == 0) {
+                    level.playSound(null, BlockPos.containing(task.target),
+                            SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4F, 0.9F + progress * 0.9F);
+                }
+                continue;
+            }
+
+            // Phase 2: Rain down 8 Quantum Ender Pearls from orbit (1 every 2 ticks) materializing the loaded mob!
+            if (task.dropCooldown > 0) {
+                task.dropCooldown--;
+                continue;
+            }
+            if (task.pearlsRemaining <= 0) {
                 it.remove();
                 continue;
             }
-            task.ticksLeft--;
 
-            // Keep blazing cannon momentum & firework trail
-            mob.setDeltaMovement(task.velocity.x, task.velocity.y - (45 - task.ticksLeft) * 0.015D, task.velocity.z);
-            level.sendParticles(ParticleTypes.FIREWORK, mob.getX(), mob.getY() + 0.5D, mob.getZ(), 4, 0.2, 0.2, 0.2, 0.04);
-            level.sendParticles(ParticleTypes.FLAME, mob.getX(), mob.getY() + 0.5D, mob.getZ(), 3, 0.15, 0.15, 0.15, 0.02);
+            int idx = 8 - task.pearlsRemaining;
+            double ang = (idx / 8.0D) * Math.PI * 2.0D;
+            double dist = (idx == 0) ? 0.0D : (3.2D + (idx % 2) * 2.2D);
+            double px = tx + Math.cos(ang) * dist;
+            double pz = tz + Math.sin(ang) * dist;
+            double py = ty + 0.4D;
 
-            boolean collided = mob.horizontalCollision || mob.verticalCollision || mob.onGround();
-            if (collided || task.ticksLeft <= 0) {
+            // Vertical orbital pearl descent trail straight from the sky!
+            for (int dy = 0; dy <= 52; dy += 2) {
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, px, py + dy, pz, 2, 0.12, 0.15, 0.12, 0.02);
+                if (dy % 6 == 0) {
+                    level.sendParticles(ParticleTypes.END_ROD, px, py + dy, pz, 1, 0.05, 0.05, 0.05, 0.0);
+                }
+            }
+            level.sendParticles(ParticleTypes.PORTAL, px, py + 0.8D, pz, 35, 0.6, 0.7, 0.6, 0.14);
+            level.sendParticles(ParticleTypes.EXPLOSION, px, py + 0.6D, pz, 1, 0.2, 0.2, 0.2, 0.0);
+            level.playSound(null, BlockPos.containing(px, py, pz), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.3F, 1.15F + (idx * 0.06F));
+
+            // Materialize the loaded mob right at the pearl's orbital impact!
+            Identifier id = Identifier.tryParse(task.mobId);
+            Optional<EntityType<?>> typeOpt = id != null ? BuiltInRegistries.ENTITY_TYPE.getOptional(id) : Optional.empty();
+            if (typeOpt.isPresent()) {
+                Entity spawned = typeOpt.get().create(level, EntitySpawnReason.TRIGGERED);
+                if (spawned != null) {
+                    spawned.snapTo(px, py + 0.2D, pz, (float) Math.toDegrees(ang), 0.0F);
+                    level.addFreshEntity(spawned);
+                }
+            }
+
+            task.pearlsRemaining--;
+            task.dropCooldown = 2;
+            if (task.pearlsRemaining <= 0) {
                 it.remove();
-                ServerPlayer owner = server.getPlayerList().getPlayer(task.ownerId);
-                Vec3 impact = mob.position();
-                Level.ExplosionInteraction mode = canDestroyBlocks()
-                        ? Level.ExplosionInteraction.TNT
-                        : Level.ExplosionInteraction.NONE;
-                level.explode(owner, impact.x, impact.y + 0.5D, impact.z, 4.5F, false, mode);
-                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, impact.x, impact.y + 0.5D, impact.z, 4, 1.5, 1.0, 1.5, 0.0);
-                level.playSound(null, mob.blockPosition(), SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.PLAYERS, 2.0F, 0.85F);
-                damageAndLaunchEntities(level, owner, impact, 8.0D, 45.0F * damageScale(), 1.4D, 0.8D);
             }
         }
     }

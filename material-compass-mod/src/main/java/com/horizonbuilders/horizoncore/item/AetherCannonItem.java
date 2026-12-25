@@ -207,10 +207,10 @@ public class AetherCannonItem extends Item {
             Consumer<Component> tooltipAdder,
             TooltipFlag flag
     ) {
-        tooltipAdder.accept(Component.literal("★ SUPER WEAPON • Aether Plasma Railgun ★").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+        tooltipAdder.accept(Component.literal("★ UNIQUE WORLD RELIC • Only 1 Exists Per World ★").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
         tooltipAdder.accept(Component.literal("Active Mode: ").withStyle(ChatFormatting.GRAY).append(modeLabel(getModeIndex(stack))));
         tooltipAdder.accept(Component.literal("Right-Click: Fire 80m Plasma Beam / Mountain Tunnel / Nova").withStyle(ChatFormatting.AQUA));
         tooltipAdder.accept(Component.literal("Sneak + Right-Click: Switch mode").withStyle(ChatFormatting.YELLOW));
-        tooltipAdder.accept(Component.literal("Never breaks • Reusable endgame artillery").withStyle(ChatFormatting.DARK_GRAY));
+        tooltipAdder.accept(Component.literal("Never breaks • Sky Spire of the Aether Trial Reward (/trials)").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

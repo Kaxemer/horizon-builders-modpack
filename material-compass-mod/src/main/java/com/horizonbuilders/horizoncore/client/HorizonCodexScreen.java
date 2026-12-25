@@ -286,7 +286,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.11.0 • MC 26.3 • 118 Mods"),
+                Component.literal("v1.12.0 • MC 26.3 • 118 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -440,33 +440,34 @@ public class HorizonCodexScreen extends Screen {
                 )
         ));
 
-        // 4. Endgame Super Weapons
+        // 4. Endgame Super Weapons (Unique 1-Per-World Trial Relics!)
         list.add(new Chapter(
                 "Super Weapons",
-                "Endgame Reusable Super Weapons",
-                "Orbital Strike, Wither Railgun, Pearl & Mob Cannon & Aether Nova — Zero Redstone Needed!",
+                "Unique Super Weapons & World Trials",
+                "STRICTLY 1 OF EACH PER WORLD! Conquer 4 Trial Bosses across Overworld, Nether & The End (/trials)",
                 List.of(
-                        new Entry("Orbital Strike Designator", COLOR_SUNSET, "Recipe: Nether Star + 4 End Crystals + 2 Netherite Ingots + 2 Gold Blocks",
-                                "Reusable handheld Orbital Strike Cannon! Aim up to 160 blocks away & Right-Click to lock an intensifying 2-second sky-to-ground orbital laser.\n"
-                                + "• Nuke Strike: Massive orbital crater + ring blast shockwaves + 80 AOE dmg + thunder.\n"
-                                + "• Stab Bore (Classic OSC): Drills a 5x5 shaft 48 blocks straight down + 120 direct boss dmg.\n"
-                                + "• Tactical Strike (No Grief): Full orbital beam & 90 AOE boss-melting shockwave with ZERO blocks broken!\n"
-                                + "Sneak + Right-Click to cycle modes."),
-                        new Entry("Wither Railgun Cannon", COLOR_LILAC, "Recipe: 3 Wither Skulls + 2 Netherite + Soul Lantern + 2 Crying Obsidian + Blaze Rod",
+                        new Entry("How to Find & Conquer the 4 Trials", COLOR_GOLD, "Command: /trials (shows coordinates & claim status for all 4!)",
+                                "Super Weapons CANNOT be crafted — only ONE of each exists per world! Run /trials to see each Sanctum's dimension & coordinates. Travel there to spawn the Trial Arena, Right-Click the central Lodestone Altar to awaken the Guardian Boss, and defeat it to claim the world's ONLY copy!"),
+                        new Entry("Overworld Trial: Aether Nova Cannon", COLOR_CYAN, "Sky Spire of the Aether • Boss: Aether Sentinel (260 HP)",
+                                "Radiant plasma railgun & mountain-tunneling wave cannon (Sneak+Right-Click cycles modes):\n"
+                                + "• Hyper Plasma Beam: 80-block piercing golden-cyan railgun + lightning + nova blast.\n"
+                                + "• Bunker Buster Wave: Blasts a 5-wide, 28-deep tunnel straight through mountains!\n"
+                                + "• Tactical Nova (No Grief): 80m piercing beam + 65 AOE dmg & lightning with zero block grief."),
+                        new Entry("Nether Trial: Wither Railgun Cannon", COLOR_LILAC, "Obsidian Citadel of Ruin • Boss: Overlord Malakor (320 HP)",
                                 "Unlimited handheld Wither artillery! Sneak + Right-Click switches modes:\n"
                                 + "• Blue Wither Railgun: Supersonic Dangerous Blue Wither Skull (breaks obsidian & stone).\n"
                                 + "• Wither Salvo: 5-skull rapid barrage spread (center Blue Skull!).\n"
                                 + "• Tactical Wither Beam (No Grief): 48-block piercing Wither III beam (42 dmg, zero block grief)."),
-                        new Entry("Hyper-Velocity Pearl & Mob Cannon", COLOR_CYAN, "Recipe: Eye of Ender + 4 Ender Pearls + 2 Amethyst Blocks + 2 Obsidian",
-                                "Replaces massive TNT Pearl & Mob Cannons with one reusable blaster!\n"
-                                + "• Quantum Warp Shot: Zero-gravity 250-block instant warp pearl with zero fall damage & zero pearls consumed!\n"
-                                + "• Mob Cannon: Right-Click any mob to load it into the Stasis Chamber, then Right-Click to BLAST it at supersonic speed for a 45-dmg firework explosion! (Or Right-Click empty to shockwave-yeet nearby mobs!)\n"
+                        new Entry("The End Trial I: Hyper-Velocity Pearl & Mob Cannon", COLOR_MINT, "Void Singularity Sanctum • Boss: Nullweaver (300 HP)",
+                                "An Orbital Strike Cannon powered by Quantum Ender Pearls! Sneak + Right-Click ANY mob to load its mob data:\n"
+                                + "• Orbital Mob-Pearl Barrage: Aim up to 160m & Right-Click to paint a purple-cyan orbital laser and rain down 8 Quantum Ender Pearls from the sky, each bursting to materialize your loaded mob across the strike zone!\n"
+                                + "• Quantum Warp Shot: Zero-gravity 250-block instant personal warp pearl (zero fall damage, zero pearls consumed).\n"
                                 + "• Gravity Vortex Shot: Fires a singularity pearl that pulls mobs inward then launches them sky-high."),
-                        new Entry("Aether Nova Cannon", COLOR_GOLD, "Recipe: Nether Star + 4 Wind Charges + 2 Diamond Blocks + 2 Glowstone",
-                                "Radiant plasma railgun & mountain-tunneling wave cannon (Sneak+Right-Click cycles modes):\n"
-                                + "• Hyper Plasma Beam: 80-block piercing golden-cyan railgun + lightning + nova blast.\n"
-                                + "• Bunker Buster Wave: Blasts a 5-wide, 28-deep tunnel straight through mountains!\n"
-                                + "• Tactical Nova (No Grief): 80m piercing beam + 65 AOE dmg & lightning with zero block grief.")
+                        new Entry("The End Trial II: Orbital Strike Designator", COLOR_SUNSET, "Orbital Command Spire • Boss: Architect Prime (400 HP)",
+                                "Reusable handheld Orbital Strike Cannon! Aim up to 160 blocks away & Right-Click to lock an intensifying 2-second sky-to-ground orbital laser:\n"
+                                + "• Nuke Strike: Massive orbital crater + ring blast shockwaves + 80 AOE dmg + thunder.\n"
+                                + "• Stab Bore (Classic OSC): Drills a 5x5 shaft 48 blocks straight down + 120 direct boss dmg.\n"
+                                + "• Tactical Strike (No Grief): Full orbital beam & 90 AOE boss-melting shockwave with ZERO blocks broken!")
                 )
         ));
 

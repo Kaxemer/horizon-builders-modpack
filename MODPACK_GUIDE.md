@@ -1,29 +1,31 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.11.0`), a 118-mod Super Weapons, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.12.0`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.8.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.0.jar`)
 
-### Endgame Reusable Super Weapons (4 Handheld Cannons — Zero Redstone Needed!)
-Unbreakable, fire-resistant reusable superweapons with **Sneak + Right-Click** fire-mode switching (including **No-Grief Tactical** modes so you never accidentally nuke your base — plus global server toggles under `[super_weapons]` in `horizoncore-local.toml`!):
-- **Orbital Strike Designator** *(Nether Star + 4 End Crystals + 2 Netherite Ingots + 2 Gold Blocks)*: Aim up to **160 blocks** away and Right-Click to call down a 2-second sky-to-ground orbital targeting laser:
-  - **`Nuke Strike`**: Massive orbital crater + ring blast shockwaves + thunderbolt + 80 AOE damage!
-  - **`Stab Bore`** *(Classic OSC)*: Precision 5×5 vertical plasma shaft drilling 48 blocks straight down + 120 boss damage!
-  - **`Tactical Strike (No Grief)`**: Full orbital plasma beam & 90 AOE shockwave with **zero blocks broken**!
-- **Wither Railgun Cannon** *(3 Wither Skulls + 2 Netherite Ingots + Soul Lantern + 2 Crying Obsidian + Blaze Rod)*: Unlimited reusable Wither artillery:
-  - **`Blue Wither Railgun`**: Hyper-velocity Dangerous Blue Wither Skull (breaks obsidian & stone!).
-  - **`Wither Salvo (5×)`**: Rapid 5-skull spread barrage with a center Blue Skull.
-  - **`Tactical Wither Beam (No Grief)`**: 48-block piercing Wither III beam (42 dmg, zero block destruction).
-- **Hyper-Velocity Pearl & Mob Cannon** *(Eye of Ender + 4 Ender Pearls + 2 Amethyst Blocks + 2 Obsidian)*:
-  - **`Quantum Warp Shot`**: Supersonic zero-gravity **250-block** Ender Pearl warp with zero fall damage and zero pearls consumed!
-  - **`Mob Cannon`**: Aim at any mob & Right-Click to load it into the **Stasis Chamber**, then Right-Click again to **BLAST** it at supersonic speed for a 45-dmg firework explosion! *(Right-Click empty to shockwave-launch nearby mobs!)*
-  - **`Gravity Vortex Shot`**: Fires a singularity pearl that yanks enemies inward for 3 seconds then launches them sky-high!
-- **Aether Nova Cannon** *(Nether Star + 4 Wind Charges + 2 Diamond Blocks + 2 Glowstone)*:
+### Unique Super Weapons & 4 Dimension-Spread World Trials (Strictly 1 Per World!)
+Super Weapons **cannot be crafted** — only **ONE of each** exists per world! Run **`/trials`** anytime to see every Trial's dimension, coordinates, and claim status. Travel to the Trial Sanctum, Right-Click the glowing central **Lodestone Altar** to awaken the Guardian Boss, and defeat it to claim the world's ONLY copy (unbreakable, fire-resistant, **Sneak + Right-Click** switches fire modes including **No-Grief Tactical** modes):
+- **Overworld Trial — Sky Spire of the Aether** *(Boss: **Aether Sentinel**, 260 HP → **Aether Nova Cannon**)*:
   - **`Hyper Plasma Beam`**: 80-block piercing golden-cyan railgun + lightning + radiant nova detonation!
   - **`Bunker Buster Wave`**: Blasts a clean 5-wide, 28-deep tunnel straight through mountains!
   - **`Tactical Nova (No Grief)`**: Full 80m piercing beam + 65 AOE damage & lightning with zero block grief!
+- **The Nether Trial — Obsidian Citadel of Ruin** *(Boss: **Overlord Malakor**, 320 HP → **Wither Railgun Cannon**)*:
+  - **`Blue Wither Railgun`**: Hyper-velocity Dangerous Blue Wither Skull (breaks obsidian & stone!).
+  - **`Wither Salvo (5×)`**: Rapid 5-skull spread barrage with a center Blue Skull.
+  - **`Tactical Wither Beam (No Grief)`**: 48-block piercing Wither III beam (42 dmg, zero block destruction).
+- **The End Trial I — Void Singularity Sanctum** *(Boss: **Nullweaver**, 300 HP → **Hyper-Velocity Pearl & Mob Cannon**)*:
+  - **Load Mob Data**: **Sneak + Right-Click** while aiming at any mob (vanilla or modded!) to scan & imprint its mob data into the cannon's Pearl Matrix.
+  - **`Orbital Mob-Pearl Barrage`**: Aim up to **160 blocks** away and Right-Click to paint a purple-cyan orbital targeting laser and rain down **8 Quantum Ender Pearls** from orbit, each bursting on impact to drop your loaded mob across the strike zone!
+  - **`Quantum Warp Shot`**: Supersonic zero-gravity **250-block** Ender Pearl warp with zero fall damage and zero pearls consumed!
+  - **`Gravity Vortex Shot`**: Fires a singularity pearl that yanks enemies inward for 3 seconds then launches them sky-high!
+- **The End Trial II — Orbital Command Spire** *(Boss: **Architect Prime**, 400 HP → **Orbital Strike Designator**)*:
+  - **`Nuke Strike`**: 160m orbital laser lock-on → massive orbital crater + ring blast shockwaves + thunderbolt + 80 AOE damage!
+  - **`Stab Bore`** *(Classic OSC)*: Precision 5×5 vertical plasma shaft drilling 48 blocks straight down + 120 boss damage!
+  - **`Tactical Strike (No Grief)`**: Full orbital plasma beam & 90 AOE shockwave with **zero blocks broken**!
+- **Admin Command**: Operators can run `/trials reset <aether|wither|pearl|orbital>` if a server ever wants to re-open a Trial, and global No-Grief can be toggled under `[super_weapons]` in `horizoncore-local.toml`.
 
 ### Twilight Town Starting Hub & Themed Trading Hall (Temperate Non-Arctic Spawn!)
 Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds a warm Kingdom Hearts–inspired **Twilight Town**:
