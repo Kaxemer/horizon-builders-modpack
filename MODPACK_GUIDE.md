@@ -1,10 +1,10 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.12.2`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.12.3`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.2.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.3.jar`)
 
 ### Unique Super Weapons & 4 Dimension-Spread World Trials (Strictly 1 Per World!)
 Super Weapons **cannot be crafted** — only **ONE of each** exists per world! Run **`/trials`** anytime to see every Trial's dimension, coordinates, and claim status. Travel to the Trial Sanctum, Right-Click the glowing central **Lodestone Altar** to awaken the Guardian Boss, and defeat it to claim the world's ONLY copy (unbreakable, fire-resistant, **Sneak + Right-Click** switches fire modes including **No-Grief Tactical** modes):
@@ -27,15 +27,16 @@ Super Weapons **cannot be crafted** — only **ONE of each** exists per world! R
   - **`Tactical Strike (No Grief)`**: Full orbital plasma beam & 90 AOE shockwave with **zero blocks broken**!
 - **Admin Command**: Operators can run `/trials reset <aether|wither|pearl|orbital>` if a server ever wants to re-open a Trial, and global No-Grief can be toggled under `[super_weapons]` in `horizoncore-local.toml`.
 
-### Twilight Town Starting Hub, Trading Hall & Max-Level Enchanting (Temperate Non-Arctic Spawn!)
+### Twilight Town Safe-Zone Hub, Trading Hall & Max-Level Enchanting (Temperate Non-Arctic Spawn!)
 Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds a warm Kingdom Hearts–inspired **Twilight Town**:
+- **Sanctuary Ward (100% Mob-Proof Safe Zone!)**: Automatically protects the entire `49×49` town footprint (walls, gateways, roofs, and airspace) — cancels all vanilla & modded hostile mob spawns (including Phantoms & patrols), defuses Creepers, and smoothly repels any hostile mob attempting to cross the perimeter with a golden-cyan barrier shimmer! Friendly villagers, pets, and animals roam freely. Configurable under `[twilight_town]` (`sanctuaryWard`, `wardPadding`) in `config/horizoncore-local.toml`.
 - **Station Heights Clock Tower (North)**: Soaring sandstone & brick tower with 4 glowing clock faces, climbable interior spiral stairs, and a sunset overlook balcony with a **Welcome Chest** (including a **Paopu Fruit**, **Golden Bananas**, and a spare Codex).
 - **Moogle Synthesis & Smithy Shop (North-East)**: Full Day-1 workstations (Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, Grindstone) plus a **Starter Supply Barrel** (stone tools, food, torches, Compass & Spyglass).
 - **"The Usual Spot" Bakery & Inn (North-West)**: Cozy hangout with **Beds** ready to set your spawn, Smoker, Campfire hearth, Bookshelves, and food barrel.
 - **Twilight Market Trading Hall (South-East)**: Warm sandstone-and-brick **8-stall covered Kingdom Hearts Market Arcade** with striped wool stall canopies, stained-glass sunset skylights, Village Bell, 8 workstation-equipped mob-proof stalls (**2 Lecterns, Fletching Table, Cartography Table, Blast Furnace, Smithing Table, Stonecutter, Brewing Stand**), **2 persistent starter villagers** already ready to trade (+ 6 open stalls for **Easy Villagers**), a **Central Emerald Pedestal** ready for a **Trading Post**, and a trade barrel with starter Emeralds, Paper, Books & a Name Tag!
 - **Yen Sid's Arcane Enchanting Pavilion (South-West Plaza)**: Open-arch amethyst-and-brick Twilight gazebo featuring a ready-to-use **Max Level 30 Enchanting Table** surrounded by **28 Bookshelves** (clear 3×3 air ring — works for both Vanilla & **Enchanting Infuser**!), plus a starter **Arcane Supply Barrel** (32 Lapis Lazuli, 6 Books, 12 Bottles o' Enchanting, 4 Amethyst Shards), **Anvil**, **Grindstone**, and **Lectern**!
 - **The Sandlot Struggle Courtyard (South-West)**: Iconic raised oak-and-brick sparring ring with spectator benches & cherry blossom trees.
-- **Commands**: `/twilighttown locate` shows coordinates anytime; operators can run `/twilighttown build` in existing worlds.
+- **Commands**: `/twilighttown locate` shows coordinates & ward status; `/twilighttown ward` inspects Sanctuary Ward bounds; operators can run `/twilighttown build` in existing worlds.
 
 ### Horizon Builders Codex (Searchable 16-Chapter In-Game Guide & Deep-Dive Walkthroughs!)
 - **Auto-Delivered** to every player on first login (and craftable anytime with **1 Book + 1 Amethyst Shard**, or via `/horizoncodex`).

@@ -56,6 +56,11 @@
 	enabled = true
 	# Give every player a Horizon Builders Codex modpack guide book on their first login.
 	giveCodexOnJoin = true
+	# Protect Twilight Town with a Sanctuary Ward that blocks hostile mob spawns and repels hostile mobs crossing the perimeter.
+	sanctuaryWard = true
+	# Extra buffer blocks outside Twilight Town's perimeter walls covered by the Sanctuary Ward.
+	# Default: 2 | Range: 0 ~ 16
+	wardPadding = 2
 
 [super_weapons]
 	# Allow destructive modes of Super Weapons (Orbital Nuke/Stab, Bunker Buster, Mob Impact) to break blocks. Set false for global No-Grief mode.

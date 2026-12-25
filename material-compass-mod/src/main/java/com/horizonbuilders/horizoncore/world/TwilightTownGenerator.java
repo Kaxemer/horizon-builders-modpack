@@ -49,7 +49,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * - Central Plaza Fountain, welcome sign, streetlamps & 3 arched cardinal gateways
  */
 public final class TwilightTownGenerator {
-    private static final int RADIUS = 22;
+    public static final int RADIUS = 22;
 
     private static final List<String> BLOCKED_BIOME_KEYWORDS = List.of(
             "snow", "ice", "frozen", "cold", "glacier", "tundra", "arctic", "frost", "winter",

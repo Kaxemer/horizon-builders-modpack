@@ -32,6 +32,8 @@ public final class HorizonConfig {
     // --- Twilight Town Spawn & Horizon Codex ---
     public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_ENABLED;
     public static final ModConfigSpec.BooleanValue GIVE_CODEX_ON_JOIN;
+    public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_SANCTUARY_WARD;
+    public static final ModConfigSpec.IntValue TWILIGHT_TOWN_WARD_PADDING;
 
     // --- Endgame Super Weapons ---
     public static final ModConfigSpec.BooleanValue SUPER_WEAPONS_ALLOW_BLOCK_DESTRUCTION;
@@ -123,6 +125,14 @@ public final class HorizonConfig {
         GIVE_CODEX_ON_JOIN = BUILDER
                 .comment("Give every player a Horizon Builders Codex modpack guide book on their first login.")
                 .define("giveCodexOnJoin", true);
+
+        TWILIGHT_TOWN_SANCTUARY_WARD = BUILDER
+                .comment("Protect Twilight Town with a Sanctuary Ward that blocks hostile mob spawns and repels hostile mobs crossing the perimeter.")
+                .define("sanctuaryWard", true);
+
+        TWILIGHT_TOWN_WARD_PADDING = BUILDER
+                .comment("Extra buffer blocks outside Twilight Town's perimeter walls covered by the Sanctuary Ward.")
+                .defineInRange("wardPadding", 2, 0, 16);
 
         BUILDER.pop().push("super_weapons");
 
