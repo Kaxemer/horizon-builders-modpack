@@ -3,8 +3,8 @@
 ## 1. Installing on Client (CurseForge App)
 1. Open the **CurseForge App** → **Minecraft**.
 2. Click **Create Custom Profile** → **Import**.
-3. Select `horizon-builders-1.8.0-mc26.3-curseforge.zip`.
-4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **115 verified CurseForge mods & libraries** (including Antarchy, World Bosses, Bosses of Mass Destruction Reforged, Mutant Monsters, Covalence [ProjectE+EX], More Gears, Immersive Armors, Armor of the Ages, Incendium, Nullscape, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.5.0.jar`** (Super Monkey Balls & Golden Banana + Kingdom Hearts Keyblades & Synthesis + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
+3. Select `horizon-builders-1.8.1-mc26.3-curseforge.zip`.
+4. CurseForge automatically installs **NeoForge 26.3.0.119**, downloads all **116 verified CurseForge mods & libraries** (including Aquaculture 2, Antarchy, World Bosses, Bosses of Mass Destruction Reforged, Mutant Monsters, Covalence [ProjectE+EX], More Gears, Immersive Armors, Armor of the Ages, Incendium, Nullscape, AE2 + AE2 Objects + AEInfinityBooster, Powah!, Occultism, Skill Trees & Cooking), and unpacks our custom **`horizoncore-1.5.0.jar`** (Super Monkey Balls & Golden Banana + Kingdom Hearts Keyblades & Synthesis + Material Compass + Guild Trading Hall Charter + Max-Level Enchantment Visualizer & Mastery Tome + Sonic Riders Extreme Gear Hoverboards with standing stance + 61 Builder's QoL Recipes + Mod Compat Fixes) plus pre-tuned configs.
 5. Recommended RAM allocation in CurseForge profile settings: **8–10 GB** (up to 12 GB if running shaders with Iris + Antarchy + Chisels & Bits + Mekanism + Twilight Forest + AE2).
 
 ---

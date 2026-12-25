@@ -1,17 +1,17 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 116-mod **Exploration, Bosses & Dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Building, Cooking & Farming, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 117-mod **Exploration, Bosses & Dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Building, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.8.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.8.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.8.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizon-builders-1.8.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.5.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizoncore-1.5.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.8.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/horizon-builders-1.8.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.8.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.0/builders-qol-datapack-1.8.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.5.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.8.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.1/horizon-builders-1.8.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.5.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.1/horizoncore-1.5.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.8.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.1/horizon-builders-1.8.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.8.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.8.1/builders-qol-datapack-1.8.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.5.0.jar`)*.
 
 ---
 
@@ -31,7 +31,7 @@ Direct one-click downloads for **`v1.8.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (116 Mods)
+## Complete Mod List (117 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -84,9 +84,10 @@ Direct one-click downloads for **`v1.8.0`** (Minecraft **26.3** • NeoForge **`
 | [Pufferfish's Skills](https://www.curseforge.com/minecraft/mc-mods/puffish-skills) | Both | Long-term RPG skill tree engine that lets players grind XP across activities to unlock permanent passive bonuses. |
 | [Stronger Skill Tree](https://www.curseforge.com/minecraft/mc-mods/stronger-skill-tree-for-pufferfishs-skills) | Both | Pre-built progression skill trees (Melee, Ranged, Physical Strength, Health, Luck & Mobility) ready to grind out of the box with Pufferfish's Skills. |
 
-### Cooking & Farming
+### Cooking, Farming & Fishing
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Aquaculture 2](https://www.curseforge.com/minecraft/mc-mods/aquaculture) | Both | Overhauls fishing with 30+ biome-specific fish (including modded biomes), customizable rods/hooks/bobbers, Tackle Box, treasure chests, and craftable **Neptunium** armor & tools. |
 | [Farmer's Delight Neoforged](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-neoforged) | Both | Full cozy cooking & farming overhaul: Cooking Pot, Stove, Skillet, Cutting Board, Knives, tomatoes/onions/cabbages/rice, Rich Soil, Nourishment/Comfort buffs, stackable stews, and placeable multi-serving Feasts (full JEI + AppleSkin support). |
 | [Cooking for Blockheads](https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads) | Both | Modular multiblock kitchens (Cooking Table, Fridge, Oven, Sink, Spice Rack, Counters, Milk Jar) that pull ingredients across your whole kitchen for 1-click meal crafting. |
 | [Farming for Blockheads](https://www.curseforge.com/minecraft/mc-mods/farming-for-blockheads) | Both | Adds a Market merchant block where you can buy any vanilla or modded seeds & saplings (including Farmer's Delight and Biomes O' Plenty), plus Fertilized Farmland, Chicken Nests, and Feeding Troughs. |
