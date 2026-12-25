@@ -49,6 +49,7 @@ public class HorizonCodexScreen extends Screen {
 
     private int selectedChapter = 0;
     private double scrollOffset = 0.0D;
+    private double sidebarScroll = 0.0D;
     private int totalContentHeight = 0;
     private String searchQuery = "";
 
@@ -223,10 +224,19 @@ public class HorizonCodexScreen extends Screen {
     private void clampScroll() {
         int maxScroll = Math.max(0, this.totalContentHeight - this.contentHeight);
         this.scrollOffset = Mth.clamp(this.scrollOffset, 0.0D, maxScroll);
+        int sidebarAvail = Math.max(40, this.bookHeight - 44);
+        int maxSidebarScroll = Math.max(0, CHAPTERS.size() * getTabHeight() - sidebarAvail);
+        this.sidebarScroll = Mth.clamp(this.sidebarScroll, 0.0D, maxSidebarScroll);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (mouseX >= this.bookLeft && mouseX <= this.bookLeft + this.sidebarWidth
+                && mouseY >= this.bookTop + 36 && mouseY <= this.bookTop + this.bookHeight) {
+            this.sidebarScroll -= scrollY * 18.0D;
+            clampScroll();
+            return true;
+        }
         if (mouseX >= this.contentLeft - 4 && mouseX <= this.bookLeft + this.bookWidth
                 && mouseY >= this.contentTop && mouseY <= this.contentTop + this.contentHeight) {
             this.scrollOffset -= scrollY * 22.0D;
@@ -244,9 +254,10 @@ public class HorizonCodexScreen extends Screen {
             int tabLeft = this.bookLeft + 6;
             int tabRight = this.bookLeft + this.sidebarWidth - 4;
             int tabTop = this.bookTop + 38;
+            int tabBottom = this.bookTop + this.bookHeight - 6;
             int tabH = getTabHeight();
-            if (mx >= tabLeft && mx <= tabRight && my >= tabTop) {
-                int idx = (int) ((my - tabTop) / tabH);
+            if (mx >= tabLeft && mx <= tabRight && my >= tabTop && my <= tabBottom) {
+                int idx = (int) ((my - tabTop + this.sidebarScroll) / tabH);
                 if (idx >= 0 && idx < CHAPTERS.size()) {
                     selectChapter(idx);
                     return true;
@@ -257,8 +268,7 @@ public class HorizonCodexScreen extends Screen {
     }
 
     private int getTabHeight() {
-        int avail = this.bookHeight - 46;
-        return Mth.clamp(avail / CHAPTERS.size(), 15, 22);
+        return 18;
     }
 
     @Override
@@ -286,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.12.0 • MC 26.3 • 118 Mods"),
+                Component.literal("v1.12.1 • MC 26.3 • 118 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -297,26 +307,48 @@ public class HorizonCodexScreen extends Screen {
         graphics.fill(bookLeft, bookTop + 35, bookLeft + sidebarWidth, bookTop + bookHeight, COLOR_PANEL_LEFT);
         graphics.fill(bookLeft + sidebarWidth, bookTop + 35, bookLeft + sidebarWidth + 1, bookTop + bookHeight, COLOR_RULE);
 
-        // Render Chapter Tabs
+        // Render Scrollable Chapter Tabs
         int tabLeft = bookLeft + 6;
-        int tabRight = bookLeft + sidebarWidth - 4;
+        int tabRight = bookLeft + sidebarWidth - 6;
         int tabTop = bookTop + 38;
+        int tabBottom = bookTop + bookHeight - 6;
         int tabH = getTabHeight();
         boolean searching = !this.searchQuery.isBlank();
 
+        graphics.enableScissor(bookLeft + 2, tabTop, bookLeft + sidebarWidth - 1, tabBottom);
         for (int i = 0; i < CHAPTERS.size(); i++) {
-            int ty = tabTop + i * tabH;
+            int ty = tabTop + i * tabH - (int) Math.round(this.sidebarScroll);
+            if (ty + tabH < tabTop || ty > tabBottom) {
+                continue;
+            }
             boolean active = !searching && i == selectedChapter;
-            boolean hovered = mouseX >= tabLeft && mouseX <= tabRight && mouseY >= ty && mouseY < ty + tabH - 1;
+            boolean hovered = mouseX >= tabLeft && mouseX <= tabRight && mouseY >= Math.max(ty, tabTop) && mouseY < Math.min(ty + tabH - 1, tabBottom);
             int bg = active ? COLOR_TAB_ACTIVE : (hovered ? COLOR_TAB_HOVER : COLOR_TAB_IDLE);
             graphics.fill(tabLeft, ty, tabRight, ty + tabH - 2, bg);
+            String title = CHAPTERS.get(i).shortTitle();
+            boolean isDeepGuide = title.startsWith("★");
             if (active) {
                 graphics.fill(tabLeft, ty, tabLeft + 3, ty + tabH - 2, COLOR_GOLD);
+            } else if (isDeepGuide) {
+                graphics.fill(tabLeft, ty, tabLeft + 2, ty + tabH - 2, COLOR_MINT);
             }
-            int textColor = active ? COLOR_GOLD : (hovered ? COLOR_TEXT : COLOR_MUTED);
-            String label = this.font.plainSubstrByWidth(CHAPTERS.get(i).shortTitle(), (tabRight - tabLeft) - 10);
+            int textColor = active ? COLOR_GOLD : (hovered ? COLOR_TEXT : (isDeepGuide ? COLOR_MINT : COLOR_MUTED));
+            String label = this.font.plainSubstrByWidth(title, (tabRight - tabLeft) - 10);
             int textY = ty + Math.max(2, (tabH - 2 - 8) / 2);
             graphics.text(this.font, label, tabLeft + 6, textY, textColor, active);
+        }
+        graphics.disableScissor();
+
+        // Subtle sidebar scrollbar when needed
+        int sidebarAvail = Math.max(40, tabBottom - tabTop);
+        int totalSideH = CHAPTERS.size() * tabH;
+        int maxSideScroll = Math.max(0, totalSideH - sidebarAvail);
+        if (maxSideScroll > 0) {
+            int sx = bookLeft + sidebarWidth - 4;
+            int thumbH = Mth.clamp((int) ((float) sidebarAvail * sidebarAvail / totalSideH), 16, sidebarAvail);
+            int thumbY = tabTop + (int) ((this.sidebarScroll / maxSideScroll) * (sidebarAvail - thumbH));
+            graphics.fill(sx, tabTop, sx + 2, tabBottom, 0x33000000);
+            graphics.fill(sx, thumbY, sx + 2, thumbY + thumbH, COLOR_FRAME_OUTER);
         }
 
         // Render Scrollable Content Panel
@@ -603,35 +635,117 @@ public class HorizonCodexScreen extends Screen {
                 )
         ));
 
-        // 10. ProjectE & Magic
+        // 10. ★ AE2 Step-by-Step Guide
         list.add(new Chapter(
-                "ProjectE & Magic",
-                "Covalence (ProjectE+EX), Occultism & Skill Trees",
-                "Equivalent Exchange, Spirit Rituals & Long-Term RPG Progression",
+                "★ AE2 Guide",
+                "Applied Energistics 2 — Step-by-Step Guide",
+                "Digital Storage, DISK Drives (No Type Limit!), Channels, Autocrafting & Infinite Wireless",
                 List.of(
-                        new Entry("Covalence (ProjectE + ProjectEX for MC 26.3)", COLOR_LILAC, "Equivalent Exchange & EMC Automation",
-                                "Craft the Philosopher's Stone & Transmutation Table/Tablet to learn items and convert EMC freely! Progress into Energy Collectors, Relays, Condensers, Power Flowers, Team EMC Vaults, Dark/Red Matter tools, and Gem Armor — with full JEI, Jade & Curios support."),
-                        new Entry("Occultism (Ritual Spirit Magic)", COLOR_SUNSET, "Up to 6x Ore Crushing & Dimensional Miners",
-                                "Open the Dictionary of Spirits (Modonomicon) to draw chalk pentacles and summon Foliot, Djinni, Afrit & Marid spirits for massive ore multiplication, dimensional quarry miners, spirit storage, and loyal familiars."),
-                        new Entry("Pufferfish's Skills + Stronger Skill Tree", COLOR_GOLD, "Long-Term RPG Grinding",
-                                "Earn skill points through combat, mining, and exploration to unlock permanent passive upgrades across Melee, Ranged, Strength, Health, Luck & Mobility trees.")
+                        new Entry("Step 1: Meteors, Presses & Certus Quartz", COLOR_CYAN, "Craft a Meteorite Compass (4 Iron + 1 Compass)",
+                                "1. Follow the Meteorite Compass to a Sky Stone Meteorite and break the Mysterious Cube in the center — it drops all 4 Inscriber Presses (Calculation, Engineering, Logic, Silicon).\n"
+                                + "2. Collect Certus Quartz & Budding Certus Quartz inside the meteor! Place powered Crystal Growth Accelerators next to Budding Quartz for fast automated crystal farming."),
+                        new Entry("Step 2: Charger, Fluix Crystals & Power", COLOR_GOLD, "Water Mixing: Charged Certus + Redstone + Nether Quartz",
+                                "1. Craft a Charger (power it with Mekanism/Powah FE or a wooden Crank) to turn Certus Quartz into Charged Certus Quartz.\n"
+                                + "2. Toss 1 Charged Certus Quartz + 1 Redstone + 1 Nether Quartz into a puddle of Water -> transforms into 2 Fluix Crystals!\n"
+                                + "3. Connect ANY FE power cable (Mekanism Universal Cable / Powah! Energy Cable) into an Energy Acceptor to power your whole ME network."),
+                        new Entry("Step 3: First ME Network (Use DISK Drives!)", COLOR_MINT, "PRO TIP: AE2 Objects DISK Cells have NO 63-item-type limit!",
+                                "1. Place an Energy Acceptor + ME Drive + ME Crafting Terminal connected with ME Glass/Fluix Cables.\n"
+                                + "2. Standard ME Item Storage Cells hold 63 unique item types — instead, craft DISK Drives (1k to 256k DISK) from AE2 Objects! DISK cells store UNLIMITED unique item types cleanly.\n"
+                                + "3. Also attach an ME Storage Bus to a Storage Drawers Controller or Sophisticated Storage Controller to view all bulk chests right inside your ME Terminal!"),
+                        new Entry("Step 4: Channels & The ME Controller", COLOR_SUNSET, "Normal Cable = 8 Channels • Dense Cable = 32 Channels",
+                                "• Without an ME Controller, an entire network supports max 8 devices (Drives, Terminals, Buses, Pattern Providers).\n"
+                                + "• Craft an ME Controller (Sky Stone + Fluix + Engineering Processor; build hollow frames up to 7x7x7). Every face outputs 32 channels over Dense Cables!\n"
+                                + "• Use Smart Cables to visually see exactly how many channels are in use on each line."),
+                        new Entry("Step 5: Autocrafting & Processing Automation", COLOR_LILAC, "Crafting CPU + Pattern Providers + Molecular Assemblers",
+                                "1. Build a rectangular Crafting CPU multiblock (Crafting Storage + Crafting Co-Processing Units + optional Crafting Monitor).\n"
+                                + "2. Place ME Pattern Providers touching Molecular Assemblers (for crafting table recipes) OR touching Mekanism/Powah machines (for smelting/infusing — set the machine's side to Auto-Eject back into the Pattern Provider!).\n"
+                                + "3. Encode recipes at an ME Pattern Encoding Terminal onto Blank Patterns and insert them into the Pattern Provider."),
+                        new Entry("Step 6: Infinite Cross-Dimension Wireless", COLOR_CYAN, "AEInfinityBooster Addon Included!",
+                                "Place an ME Wireless Access Point on your network, link a Wireless Crafting Terminal inside it, and drop in an Infinity Range Card (unlimited distance) + Dimension Card (access your full ME network from the Nether, End, Twilight Forest & Antarchy!).")
                 )
         ));
 
-        // 11. Tech: AE2, Mekanism & Powah
+        // 11. ★ Mekanism Step-by-Step Guide
         list.add(new Chapter(
-                "Tech & Automation",
-                "Mekanism 26.3, Applied Energistics 2 & Powah!",
-                "Digital Storage, Autocrafting, 5x Ore Processing & Nuclear Power",
+                "★ Mekanism Guide",
+                "Mekanism 26.3 — Step-by-Step Guide",
+                "Osmium, Metallurgic Infuser, 2x-5x Ore Processing, Digital Miner, Fission, MekaSuit & Fusion",
                 List.of(
-                        new Entry("Mekanism Suite (Core, Generators, Tools, Additions)", COLOR_CYAN, "Endgame Industry & MekaSuit",
-                                "Build factories, cables/pipes, 2x-5x ore processing, the Digital Miner, QIO wireless storage, Jetpacks, Free Runners, Atomic Disassembler, Wind/Solar/Fission/Fusion power, and the modular MekaSuit."),
-                        new Entry("Applied Energistics 2 + AE2 Objects + AEInfinityBooster", COLOR_LILAC, "Digital ME Networks & Unlimited Wireless",
-                                "• AE2: ME storage networks, Crafting CPUs & full molecular autocrafting (use GuideME in-game docs).\n"
-                                + "• AE2 Objects: Deep Storage DISK cells with NO 63-item-type limit!\n"
-                                + "• AEInfinityBooster: Craft the Infinity Range Card & Dimension Card for cross-dimension wireless ME terminals."),
-                        new Entry("Powah! (Rearchitected)", COLOR_GOLD, "Starter -> Nitro Energy Progression",
-                                "Energizing Orb crafting, Thermoelectric/Magmator/Solar/Reactor power, wireless Ender Gates & Ender Cells, and Player Transmitters to keep your gear charged anywhere.")
+                        new Entry("Step 1: Osmium, Free Power & Metallurgic Infuser", COLOR_CYAN, "PRO TIP: Enrich Coal/Redstone/Diamond first for 8x output!",
+                                "1. Mine Osmium Ore (use Prospector's Ore Lens!) and craft a Heat Generator or Wind Generator (place Wind Generators high up at Y=150+ for huge free FE!) plus Basic Universal Cables.\n"
+                                + "2. Craft a Metallurgic Infuser:\n"
+                                + "   • Iron + Redstone -> Enriched Alloy\n"
+                                + "   • Osmium + Redstone -> Basic Control Circuit\n"
+                                + "   • Iron + Coal -> Enriched Iron -> + Coal -> Steel Dust -> smelt to Steel!\n"
+                                + "3. ALWAYS run Redstone, Coal, Diamond & Obsidian through an Enrichment Chamber first — Enriched items give 80 mB instead of 10 mB (8x cheaper!)."),
+                        new Entry("Step 2: Factories, Upgrades & Configurator", COLOR_GOLD, "Shift+Scroll with Configurator to switch Item/Energy/Gas modes",
+                                "• Right-click any Mekanism machine with Basic -> Advanced -> Elite -> Ultimate Tier Installers to upgrade it into a Factory (up to 9 parallel slots at once!).\n"
+                                + "• Install 8x Speed Upgrades + 8x Energy Upgrades (+ Muffling Upgrades) in every machine!\n"
+                                + "• Use the Configurator (Shift+Right-Click pipe ends) to toggle Pull / Push / Normal on Logistical Transporters, Mechanical Pipes & Pressurized Tubes."),
+                        new Entry("Step 3: Ore Multiplication (2x -> 3x -> 4x -> 5x!)", COLOR_MINT, "Scale up as your power grows",
+                                "• 2x (Early): Enrichment Chamber -> Energized Smelter.\n"
+                                + "• 3x (Mid): Electrolytic Separator (Water -> Hydrogen + Oxygen) -> pump Oxygen into Purification Chamber (Raw Ore -> Clumps) -> Crusher -> Enrichment Chamber -> Smelter.\n"
+                                + "• 4x (Late): Thermal Evaporation Plant (Water -> Brine) -> Electrolytic Separator (Chlorine) -> Chemical Infuser (HCl Gas) -> Chemical Injection Chamber (Shards) -> 3x chain.\n"
+                                + "• 5x (Endgame): Sulfuric Acid -> Chemical Dissolution Chamber -> Chemical Washer -> Chemical Crystallizer -> 4x chain!"),
+                        new Entry("Step 4: Ethylene Power, Digital Miner & QIO", COLOR_LILAC, "Best Mid-Game Power & Quarry",
+                                "• Ethylene Gas-Burning Generator: Crusher (crops -> Bio Fuel) -> Pressurized Reaction Chamber (+ Water + Hydrogen) -> Ethylene Gas -> Gas-Burning Generator produces massive FE!\n"
+                                + "• Digital Miner: Set radius (up to 32), Y-range, and add a Tag Filter 'c:ores' — extracts every ore directly without wrecking the landscape!\n"
+                                + "• QIO Storage: Endgame wireless billion-item storage (QIO Drive Array + Dashboard + Portable Dashboard)."),
+                        new Entry("Step 5: Fission Reactor, Polonium & MekaSuit", COLOR_SUNSET, "CRITICAL: Never let a Fission Reactor run out of Water!",
+                                "1. Build a hollow Fission Reactor (Casing + Reactor Glass + Fuel Assemblies + Control Rods + 4 Ports: Coolant In, Fuel In, Steam Out, Waste Out).\n"
+                                + "2. Pump abundant Water (Eternal Sink/Electric Pumps) before activating! Pipe Steam into an Industrial Turbine for massive FE.\n"
+                                + "3. Pipe Radioactive Waste via Pressurized Tubes to a Solar Neutron Activator (sunlight!) -> Polonium -> PRC -> Polonium Pellets to forge the invincible MekaSuit & Meka-Tool!"),
+                        new Entry("Step 6: Fusion Reactor & Antimatter (SPS)", COLOR_GOLD, "Infinite Endgame Power",
+                                "Pump Deuterium (Electric Pump w/ Filter Upgrade -> Heavy Water -> Separator) + Tritium (Thermal Evap -> Liquid Lithium -> Solar Neutron Activator) into a Fusion Reactor and fire a 400 MFE Laser Amplifier pulse into the Laser Focus Matrix to ignite infinite clean power!")
+                )
+        ));
+
+        // 12. ★ Powah! & ProjectE (Covalence) Guide
+        list.add(new Chapter(
+                "★ Powah & ProjectE",
+                "Powah! & Covalence (ProjectE + ProjectEX) Guide",
+                "Energizing Orb, Zero-Fuel Thermo Power, Wireless Charging, EMC Farms & Power Flowers",
+                List.of(
+                        new Entry("Powah! Step 1: Energizing Orb & Tier Progression", COLOR_GOLD, "Starter -> Basic -> Hardened -> Blazing -> Niotic -> Spirited -> Nitro",
+                                "1. Place an Energizing Orb with 2-4 Energizing Rods aimed at it (connect Rods to any FE power cable — higher-tier rods craft dramatically faster!).\n"
+                                + "2. Key Energizing Recipes:\n"
+                                + "   • Iron + Gold -> Energized Steel (Hardened tier)\n"
+                                + "   • Blaze Rod -> Blazing Crystal (Blazing tier)\n"
+                                + "   • Diamond -> Niotic Crystal | Emerald -> Spirited Crystal\n"
+                                + "   • Nether Star + 2 Redstone Blocks + 1 Blazing Crystal Block -> Nitro Crystal!"),
+                        new Entry("Powah! Step 2: Best Easy Power & Wireless Charging", COLOR_CYAN, "Silent, Infinite, Zero-Fuel Power + Cross-Dimension Charging",
+                                "• Best Set-and-Forget Power: Place a Nitro/Spirited Thermo Generator directly on top of a Blazing Crystal Block (or Magma/Lava) and pipe in Water — infinite zero-fuel FE forever!\n"
+                                + "• Ender Cells & Ender Gates: Bind wireless energy channels across your entire base & dimensions.\n"
+                                + "• Player Transmitter (+ Dimensional Binding Card): Automatically keeps your MekaSuit, tools, and inventory charged from anywhere in any dimension!"),
+                        new Entry("Covalence (ProjectE+EX) Step 1: Transmutation & EMC", COLOR_LILAC, "Equivalent Exchange for MC 26.3",
+                                "1. Craft the Philosopher's Stone (4 Glowstone + 4 Redstone + 1 Diamond) -> use it to craft the Transmutation Table (and later the portable Transmutation Tablet).\n"
+                                + "2. Drop items into the burn slot to learn their pattern and bank their EMC value. Pull out unlimited copies of any learned block or ingot anytime!"),
+                        new Entry("Covalence Step 2: Power Flowers, Gem Armor & AE2 Links", COLOR_MINT, "Passive Millions of EMC/sec + Infinite AE2 Autocrafting",
+                                "• Upgrade Energy Collectors (MK1-MK16) + Antimatter Relays and combine them into compact ProjectEX Power Flowers for passive hands-free EMC generation!\n"
+                                + "• Craft Dark Matter -> Red Matter -> Gem Armor for endgame flight & protection.\n"
+                                + "• Pro Tip: Connect a Personal or Team EMC Link to an AE2 Storage Bus so your ME network can pull infinite EMC items directly for autocrafting!")
+                )
+        ));
+
+        // 13. ★ Occultism, Hephaestus Forge & Skills Guide
+        list.add(new Chapter(
+                "★ Occultism & Forge",
+                "Occultism Rituals, Hephaestus Forge & Skill Trees",
+                "Spirit Pentacles, 6x Ore Crushing, Unbreakable Eternal Stellas & RPG Progression",
+                List.of(
+                        new Entry("Occultism Step 1: Third Eye & Dictionary of Spirits", COLOR_SUNSET, "Start by breaking tall grass for Demon's Dream Seeds!",
+                                "1. Grow Demon's Dream Fruit and eat one to gain Third Eye — while active, special Otherstone and Otherworld Trees reveal themselves in the world so you can harvest them!\n"
+                                + "2. Craft the Dictionary of Spirits (Book + Demon's Dream Fruit). Inside ANY ritual page, click the Eye/Visualize button to project a 3D hologram right in the world showing where to draw Chalk & place Candles/Skulls/Sacrificial Bowls!"),
+                        new Entry("Occultism Step 2: 6x Ore Crushers & Dimensional Miners", COLOR_GOLD, "Up to 6x Raw Ore Dust Multiplication!",
+                                "• Craft White -> Gold -> Purple -> Red Chalk to unlock higher-tier rituals.\n"
+                                + "• Summon Foliot (2x) -> Djinni (3x) -> Afrit (4x) -> Marid (6x!) Crusher Spirits — drop raw ores near them and they crush every raw ore into up to 6 dusts!\n"
+                                + "• Build a Dimensional Mineshaft + Miner Spirit Lamp to mine infinite vanilla & modded ores passively from another dimension."),
+                        new Entry("Forbidden & Arcanus: Hephaestus Forge & Eternal Stellas", COLOR_LILAC, "Make ANY Weapon, Keyblade, Tool or Armor 100% Unbreakable!",
+                                "1. Build the 9x9 Polished Darkstone base (4 Arcane Chiseled Polished Darkstone + 9 Chiseled Arcane Polished Darkstone + Polished Darkstone tiles; check JEI for the exact 9x9 layout).\n"
+                                + "2. Place a Smithing Table in the center and Right-Click it with Mundabitur Dust -> transforms into the Hephaestus Forge!\n"
+                                + "3. Surround with Darkstone Pedestals, fill Aureal/Souls/Blood/XP, and strike with a Blacksmith Gavel to forge Eternal Stellas — combine an Eternal Stella with ANY gear to make it permanently UNBREAKABLE!"),
+                        new Entry("Pufferfish's Skills & Stronger Skill Tree", COLOR_CYAN, "Permanent Passive RPG Upgrades",
+                                "Open your Skill Tree screen as you fight, mine, and explore to spend earned skill points on permanent Melee, Ranged, Health, Strength, Luck & Mobility boosts!")
                 )
         ));
 

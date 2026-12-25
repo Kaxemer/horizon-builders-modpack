@@ -1,10 +1,10 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.12.0`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.12.1`), a 118-mod Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.9.1.jar`)
 
 ### Unique Super Weapons & 4 Dimension-Spread World Trials (Strictly 1 Per World!)
 Super Weapons **cannot be crafted** — only **ONE of each** exists per world! Run **`/trials`** anytime to see every Trial's dimension, coordinates, and claim status. Travel to the Trial Sanctum, Right-Click the glowing central **Lodestone Altar** to awaken the Guardian Boss, and defeat it to claim the world's ONLY copy (unbreakable, fire-resistant, **Sneak + Right-Click** switches fire modes including **No-Grief Tactical** modes):
@@ -36,9 +36,9 @@ Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, t
 - **The Sandlot Struggle Courtyard (South-West)**: Iconic raised oak-and-brick sparring ring with spectator benches & cherry blossom trees.
 - **Commands**: `/twilighttown locate` shows coordinates anytime; operators can run `/twilighttown build` in existing worlds.
 
-### Horizon Builders Codex (Searchable In-Game Modpack Guide!)
+### Horizon Builders Codex (Searchable 16-Chapter In-Game Guide & Deep-Dive Walkthroughs!)
 - **Auto-Delivered** to every player on first login (and craftable anytime with **1 Book + 1 Amethyst Shard**, or via `/horizoncodex`).
-- **Right-Click** to open the **13-chapter illustrated Codex** with a **live Search bar** explaining Twilight Town, **Simple Schematics**, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and every major mod in the pack!
+- **Right-Click** to open the **16-chapter illustrated Codex** with a **scrollable sidebar** and **live Search bar** covering **4 dedicated step-by-step deep-dive mod walkthroughs** (**`★ AE2 Guide`**, **`★ Mekanism Guide`**, **`★ Powah & ProjectE`**, **`★ Occultism & Forge`**) plus Twilight Town, Super Weapons & Trials, **Simple Schematics**, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and every major mod in the pack!
 
 ### Prospector's Ore Lens (See-Through 3D Ore Highlighter!)
 Companion to the Material Compass that pulses a resonant scrying wave to **highlight nearby ores directly through stone & deepslate walls** with glowing, color-coded 3D outlines!

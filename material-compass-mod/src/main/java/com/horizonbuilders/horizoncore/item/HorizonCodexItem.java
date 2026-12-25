@@ -55,8 +55,9 @@ public class HorizonCodexItem extends Item {
             TooltipFlag flag
     ) {
         tooltipAdder.accept(Component.literal("✦ Complete Modpack Field Guide (118 Mods)").withStyle(ChatFormatting.GOLD));
-        tooltipAdder.accept(Component.literal("Right-Click: Open the searchable Horizon Codex").withStyle(ChatFormatting.AQUA));
-        tooltipAdder.accept(Component.literal("Covers: Twilight Town, Keyblades, Ore Lens, Schematics & All Mods").withStyle(ChatFormatting.GRAY));
-        tooltipAdder.accept(Component.literal("Craft anytime: 1 Book + 1 Amethyst Shard").withStyle(ChatFormatting.DARK_GRAY));
+        tooltipAdder.accept(Component.literal("Right-Click: Open the searchable 16-chapter Horizon Codex").withStyle(ChatFormatting.AQUA));
+        tooltipAdder.accept(Component.literal("Includes step-by-step AE2, Mekanism, Powah!, ProjectE & Occultism guides!").withStyle(ChatFormatting.GREEN));
+        tooltipAdder.accept(Component.literal("Also covers: Twilight Town, Super Weapon Trials, Keyblades & Schematics").withStyle(ChatFormatting.GRAY));
+        tooltipAdder.accept(Component.literal("Craft anytime: 1 Book + 1 Amethyst Shard (or /horizoncodex)").withStyle(ChatFormatting.DARK_GRAY));
     }
 }
