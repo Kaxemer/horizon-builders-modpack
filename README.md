@@ -1,24 +1,26 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 117-mod **Exploration, Bosses & Dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Building, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 118-mod **Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.9.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.10.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.9.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.9.0/horizon-builders-1.9.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.6.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.9.0/horizoncore-1.6.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.9.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.9.0/horizon-builders-1.9.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.9.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.9.0/builders-qol-datapack-1.9.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.6.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.10.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.10.0/horizon-builders-1.10.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.7.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.10.0/horizoncore-1.7.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.10.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.10.0/horizon-builders-1.10.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.10.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.10.0/builders-qol-datapack-1.10.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.7.0.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.6.0.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.7.0.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
+| **Twilight Town Starting Spawn** | Automatically searches for a **guaranteed sunny, temperate, snow-free Overworld biome** on every new world (no more arctic/frozen spawns!) and constructs a warm, Kingdom Hearts–inspired **Twilight Town** right at world spawn: the soaring **Station Heights Clock Tower** (4 glowing clock faces, spiral stairs & sunset balcony chest with a Paopu Fruit), **Moogle Synthesis & Smithy Shop** (Day-1 workstations + starter supply barrel), **"The Usual Spot" Bakery & Inn** (beds to set spawn + hearth), and a lantern-lit **Central Sandlot Plaza & Fountain**! Also includes `/twilighttown locate` and `/twilighttown build` (OP). |
+| **Horizon Builders Codex** | Illustrated, **searchable in-game guide book** (`horizoncore:horizon_codex`) automatically granted to every new player on first join (and craftable anytime with **1 Book + 1 Amethyst Shard**, or `/horizoncodex`). Features **13 clickable chapters + live keyword search** covering Twilight Town, Simple Schematics, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and all **118 mods**! |
 | **Prospector's Ore Lens** | Companion to the Material Compass (Spyglass + 4 Gold Ingots + 2 Amethyst Shards + 2 Glowstone Dust). **Right-Click** to pulse a resonant 24-block scan that **highlights nearby vanilla & modded ores directly through walls** with color-coded 3D glowing outlines (12s duration, auto-clears blocks the moment you mine them). Defaults to **All Ores** (`#c:ores` + modded ore IDs); **Sneak + Right-Click any block** to lock onto that exact block/ore family, or **Sneak + Right-Click air** to cycle 11 presets! |
 | **Kingdom Hearts Keyblades, Glide & Dual-Wield** | 4 craftable, enchantable Keyblades with Right-Click KH Magic skills, **KH Glide / Superglide** (hold **Space** mid-air to glide smoothly with zero fall damage & light trails — **Oathkeeper** has *KH Glide*, **Ultima Weapon** has *Superglide*, and dual-wielding upgrades to *Twilight Superglide*), plus **Oathkeeper + Oblivion Dual-Wield ("Two Become One")**: passive **Synch Blade Aura** (Speed/Haste/Jump Boost I), melee **Synch Blade Twin-Slash** (+4 bonus magic dmg + ignite + Weakness), Right-Click **`★ Twilight Finale ★`** (12-block warp dash + dual cross-slashes + 3 fanning Light-Dark Firaga bolts), and **Sneak + Right-Click `★ Final Form: Keyblade Storm ★`** (5-second 4-arm orbiting Light & Dark Keyblade vortex)! |
 | **Super Monkey Balls & Golden Banana** | 4 craftable translucent 3D rolling spheres straight out of **Super Monkey Ball** (**AiAi's Red**, **MeeMee's Pink**, **Baby's Sky-Blue**, and **GonGon's Green**) with running-inside-the-ball rider animation, inertia & downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, **Ctrl+W Spin Dash**, high-speed **Monkey Bowling** mob knockback, and craftable **Golden Bananas** for instant **`★ BANANA TURBO ★`** speed surges! |
@@ -32,7 +34,7 @@ Direct one-click downloads for **`v1.9.0`** (Minecraft **26.3** • NeoForge **`
 
 ---
 
-## Complete Mod List (117 Mods)
+## Complete Mod List (118 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -96,7 +98,7 @@ Direct one-click downloads for **`v1.9.0`** (Minecraft **26.3** • NeoForge **`
 ### Villager Trading & Trading Hall
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
-| **Horizon Pack Core** *(Bundled)* | Both | Adds **Prospector's Ore Lens**, **Kingdom Hearts Keyblades (Glide/Superglide & Dual-Wield)**, **Super Monkey Balls & Golden Banana**, **Max-Level Enchantment Visualizer & Mastery Tome**, **Guild Trading Hall Charter**, **Material Compass**, **Extreme Gear Hoverboards**, and 61 Builder's QoL recipes. |
+| **Horizon Pack Core** *(Bundled)* | Both | Adds **Twilight Town Temperate Spawn**, **Searchable Horizon Builders Codex**, **Prospector's Ore Lens**, **Kingdom Hearts Keyblades (Glide/Superglide & Dual-Wield)**, **Super Monkey Balls & Golden Banana**, **Max-Level Enchantment Visualizer & Mastery Tome**, **Guild Trading Hall Charter**, **Material Compass**, **Extreme Gear Hoverboards**, and 61 Builder's QoL recipes. |
 | [Easy Villagers](https://www.curseforge.com/minecraft/mc-mods/easy-villagers) | Both | Pick up villagers as items in your inventory and place them in stalls or compact 1-block Trader, Auto Trader, Breeder, Iron Farm, and Zombie Converter blocks. |
 | [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycling) | Both | Adds a 1-click button right inside the villager trade UI to reroll offers without breaking and replacing workstations. |
 | [Trading Post](https://www.curseforge.com/minecraft/mc-mods/trading-post) | Both | Place one Trading Post block in the center of your Trading Hall to browse, search, and trade with **every nearby villager at once**. |
@@ -128,9 +130,10 @@ Direct one-click downloads for **`v1.9.0`** (Minecraft **26.3** • NeoForge **`
 | [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | Client | Adds clear in-game tooltip descriptions for every vanilla and modded enchantment. |
 | [Expanded Enchantments - Get More](https://www.curseforge.com/minecraft/mc-mods/expanded-enchantments-get-more) | Both | Adds Lifesteal, Tank Armor, Auto-Smelting, Elytra upgrades, XP boosts, Glowing Helmets, Shock effects, curses, and guaranteed boss enchantment books. |
 
-### Building Blocks & Survival Helpers
+### Building Blocks, Schematics & Survival Helpers
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Simple Schematics](https://www.curseforge.com/minecraft/mc-mods/simple-schematics) | Both | Load Litematica (`.litematic`), WorldEdit/Sponge (`.schem`), Vanilla (`.nbt`), and legacy `.schematic` blueprints with holographic in-world preview (`V`/`G`), Creative paste + undo, and a craftable **Survival Schematic Printer** that builds block-by-block from your chests (supports modded blocks!). |
 | [Macaw's Roofs](https://www.curseforge.com/minecraft/mc-mods/macaws-roofs) | Both | True sloped roofs, attics, gutters, and steep/lower roof variants in wood, stone, terracotta, and 26.3 Poplar. |
 | [Macaw's Furniture](https://www.curseforge.com/minecraft/mc-mods/macaws-furniture) | Both | Functional cabinets, desks, wardrobes, tables, chairs, kitchen counters, and bookshelves across all wood types. |
 | [Macaw's Doors](https://www.curseforge.com/minecraft/mc-mods/macaws-doors) | Both | Modern, medieval, Japanese shoji, barn, glass, and sliding doors for every building style. |

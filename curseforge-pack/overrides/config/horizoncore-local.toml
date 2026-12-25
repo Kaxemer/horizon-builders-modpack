@@ -50,3 +50,9 @@
 	mobBowling = true
 	# Automatically pack your Monkey Ball back into your inventory when dismounting.
 	autoReturnOnDismount = true
+
+[twilight_town]
+	# Automatically generate the Twilight Town starting hub in a temperate (non-arctic) Overworld biome on new worlds.
+	enabled = true
+	# Give every player a Horizon Builders Codex modpack guide book on their first login.
+	giveCodexOnJoin = true

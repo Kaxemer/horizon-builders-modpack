@@ -1,5 +1,6 @@
 {
   "itemGroup.horizoncore": "Horizon Builders",
+  "item.horizoncore.horizon_codex": "Horizon Builders Codex",
   "item.horizoncore.material_compass": "Material Compass",
   "item.horizoncore.prospector_lens": "Prospector's Ore Lens",
   "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
@@ -25,5 +26,6 @@
   "horizoncore.configuration.material_compass": "Material Compass",
   "horizoncore.configuration.ore_lens": "Prospector's Ore Lens",
   "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
-  "horizoncore.configuration.monkey_balls": "Super Monkey Balls"
+  "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
+  "horizoncore.configuration.twilight_town": "Twilight Town Spawn & Codex"
 }

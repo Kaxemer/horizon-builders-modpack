@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.9.0"
+PACK_VERSION = "1.10.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 116 verified CurseForge 26.3 NeoForge mods & libraries.
+# 117 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -139,6 +139,7 @@ MODS = [
     {"slug": "chisels-bits", "name": "Chisels & Bits", "category": "Building", "projectID": 231095, "fileID": 10354108, "side": "both"},
     {"slug": "building-wands", "name": "Building Wands", "category": "Building", "projectID": 363392, "fileID": 10077990, "side": "both"},
     {"slug": "effortless-building", "name": "Effortless Building", "category": "Building", "projectID": 302113, "fileID": 9116962, "side": "both"},
+    {"slug": "simple-schematics", "name": "Simple Schematics", "category": "Building", "projectID": 1715746, "fileID": 10514435, "side": "both"},
 
     # --- Material Gathering & Anti-X-Ray ---
     {"slug": "natures-compass", "name": "Nature's Compass", "category": "Material Gathering", "projectID": 252848, "fileID": 9064133, "side": "both"},
@@ -208,7 +209,8 @@ def build_modlist_html(mod_jar_name: str) -> str:
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
         f"<li><strong>Horizon Pack Core ({mod_jar_name})</strong> — Custom bundled mod: "
-        "Prospector's Ore Lens + Kingdom Hearts Keyblades (Glide/Superglide &amp; Oathkeeper+Oblivion Dual-Wield) + "
+        "Twilight Town Temperate Spawn + Searchable Horizon Builders Codex + Prospector's Ore Lens + "
+        "Kingdom Hearts Keyblades (Glide/Superglide &amp; Oathkeeper+Oblivion Dual-Wield) + "
         "Super Monkey Balls &amp; Golden Banana + Max-Level Enchantment Visualizer &amp; Mastery Tome + "
         "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + "
         "Builder's QoL Recipes</li>"

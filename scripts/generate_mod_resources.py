@@ -703,11 +703,41 @@ def main() -> None:
         "................",
     ], lens_pal)
 
+    # Horizon Builders Codex (16x16 twilight-violet & gold-trimmed illustrated tome)
+    codex_pal = {
+        ".": T,
+        "O": (44, 24, 58, 255),
+        "G": (244, 198, 72, 255),
+        "V": (92, 46, 134, 255),
+        "H": (255, 232, 138, 255),
+        "C": (86, 232, 255, 255),
+        "P": (242, 232, 206, 255),
+    }
+    write_sprite("horizon_codex", [
+        "................",
+        "...OOOOOOOOOO...",
+        "..OGGGGGGGGGGO..",
+        "..OGVVVVVVVVGO..",
+        "..OGVVVVVVVVGO..",
+        "..OGVVVHHVVVGO..",
+        "..OGVVHGGHVVGO..",
+        "..OGVHGCCGHVGO..",
+        "..OGVVHGGHVVGO..",
+        "..OGVVVHHVVVGO..",
+        "..OGVVVVVVVVGO..",
+        "..OGGGGGGGGGGO..",
+        "..OPPPPPPPPPPO..",
+        "..OGPPPPPPPGGO..",
+        "...OOOOOOOOOO...",
+        "................",
+    ], codex_pal)
+
     # 4. Language file
     write_json(
         ASSETS / "lang" / "en_us.json",
         {
             "itemGroup.horizoncore": "Horizon Builders",
+            "item.horizoncore.horizon_codex": "Horizon Builders Codex",
             "item.horizoncore.material_compass": "Material Compass",
             "item.horizoncore.prospector_lens": "Prospector's Ore Lens",
             "item.horizoncore.trading_hall_charter": "Guild Trading Hall Charter",
@@ -734,11 +764,21 @@ def main() -> None:
             "horizoncore.configuration.ore_lens": "Prospector's Ore Lens",
             "horizoncore.configuration.hoverboards": "Extreme Gear Hoverboards",
             "horizoncore.configuration.monkey_balls": "Super Monkey Balls",
+            "horizoncore.configuration.twilight_town": "Twilight Town Spawn & Codex",
         },
     )
 
     # 5. Mod Item Crafting Recipes
     mod_recipes = {
+        "horizon_codex": {
+            "type": "minecraft:crafting_shapeless",
+            "category": "misc",
+            "ingredients": [
+                "minecraft:book",
+                "minecraft:amethyst_shard",
+            ],
+            "result": {"id": "horizoncore:horizon_codex", "count": 1},
+        },
         "material_compass": {
             "type": "minecraft:crafting_shaped",
             "category": "equipment",

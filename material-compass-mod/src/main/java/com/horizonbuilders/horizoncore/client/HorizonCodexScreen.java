@@ -1,0 +1,645 @@
+package com.horizonbuilders.horizoncore.client;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
+/**
+ * Illustrated, searchable in-game Codex Screen explaining every custom system and mod
+ * in the Horizon Builders modpack (Minecraft 26.3 / NeoForge).
+ */
+@OnlyIn(Dist.CLIENT)
+public class HorizonCodexScreen extends Screen {
+    private static final int COLOR_BACKDROP = 0xB8080A14;
+    private static final int COLOR_FRAME_OUTER = 0xFFD9A64A;
+    private static final int COLOR_FRAME_INNER = 0xFF3E2C1B;
+    private static final int COLOR_PANEL_LEFT = 0xFF1A1624;
+    private static final int COLOR_PANEL_RIGHT = 0xFF211B2E;
+    private static final int COLOR_HEADER_BG = 0xFF2C2038;
+    private static final int COLOR_TAB_IDLE = 0xFF261F34;
+    private static final int COLOR_TAB_HOVER = 0xFF382C4E;
+    private static final int COLOR_TAB_ACTIVE = 0xFF4D3868;
+    private static final int COLOR_GOLD = 0xFFFFD56B;
+    private static final int COLOR_SUNSET = 0xFFFF9B5E;
+    private static final int COLOR_CYAN = 0xFF6FE8FF;
+    private static final int COLOR_LILAC = 0xFFD9A6FF;
+    private static final int COLOR_MINT = 0xFF9DF2A8;
+    private static final int COLOR_TEXT = 0xFFF2ECE2;
+    private static final int COLOR_MUTED = 0xFFAFA6BC;
+    private static final int COLOR_RULE = 0x55D9A64A;
+
+    private record Entry(String heading, int headingColor, String badge, String body) {}
+    private record Chapter(String shortTitle, String fullTitle, String subtitle, List<Entry> entries) {}
+
+    private record DisplayLine(FormattedCharSequence text, int color, int extraPadBefore, boolean divider) {}
+
+    private static final List<Chapter> CHAPTERS = buildChapters();
+
+    private int selectedChapter = 0;
+    private double scrollOffset = 0.0D;
+    private int totalContentHeight = 0;
+    private String searchQuery = "";
+
+    private int bookLeft;
+    private int bookTop;
+    private int bookWidth;
+    private int bookHeight;
+    private int sidebarWidth;
+    private int contentLeft;
+    private int contentTop;
+    private int contentWidth;
+    private int contentHeight;
+
+    private EditBox searchBox;
+    private List<DisplayLine> cachedLines = List.of();
+
+    public HorizonCodexScreen() {
+        super(Component.literal("Horizon Builders Codex"));
+    }
+
+    public static void open() {
+        Minecraft.getInstance().gui.setScreen(new HorizonCodexScreen());
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    @Override
+    protected void init() {
+        this.bookWidth = Mth.clamp(this.width - 36, 360, 620);
+        this.bookHeight = Mth.clamp(this.height - 28, 220, 390);
+        this.bookLeft = (this.width - this.bookWidth) / 2;
+        this.bookTop = (this.height - this.bookHeight) / 2;
+
+        this.sidebarWidth = Mth.clamp((int) (this.bookWidth * 0.28F), 118, 162);
+        this.contentLeft = this.bookLeft + this.sidebarWidth + 10;
+        this.contentTop = this.bookTop + 42;
+        this.contentWidth = this.bookWidth - this.sidebarWidth - 24;
+        this.contentHeight = this.bookHeight - 74;
+
+        // Top-right Search Bar
+        int searchW = Mth.clamp(this.contentWidth - 88, 110, 210);
+        int searchX = this.bookLeft + this.bookWidth - searchW - 10;
+        int searchY = this.bookTop + 11;
+        this.searchBox = new EditBox(this.font, searchX, searchY, searchW, 18, Component.literal("Search Codex"));
+        this.searchBox.setMaxLength(48);
+        this.searchBox.setValue(this.searchQuery);
+        this.searchBox.setHint(Component.literal("Search mods, items, recipes..."));
+        this.searchBox.setResponder(q -> {
+            this.searchQuery = q;
+            this.scrollOffset = 0.0D;
+            rebuildLines();
+        });
+        this.addRenderableWidget(this.searchBox);
+
+        // Footer Navigation Buttons
+        int footerY = this.bookTop + this.bookHeight - 25;
+        this.addRenderableWidget(Button.builder(Component.literal("< Prev"), b -> switchChapter(-1))
+                .bounds(this.contentLeft, footerY, 64, 18)
+                .build());
+        this.addRenderableWidget(Button.builder(Component.literal("Next >"), b -> switchChapter(1))
+                .bounds(this.contentLeft + 70, footerY, 64, 18)
+                .build());
+        this.addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
+                .bounds(this.bookLeft + this.bookWidth - 68, footerY, 58, 18)
+                .build());
+
+        rebuildLines();
+    }
+
+    private void switchChapter(int delta) {
+        if (!searchQuery.isBlank()) {
+            searchBox.setValue("");
+            searchQuery = "";
+        }
+        selectedChapter = (selectedChapter + delta + CHAPTERS.size()) % CHAPTERS.size();
+        scrollOffset = 0.0D;
+        playClick();
+        rebuildLines();
+    }
+
+    private void selectChapter(int index) {
+        if (index < 0 || index >= CHAPTERS.size()) {
+            return;
+        }
+        if (!searchQuery.isBlank()) {
+            searchBox.setValue("");
+            searchQuery = "";
+        }
+        selectedChapter = index;
+        scrollOffset = 0.0D;
+        playClick();
+        rebuildLines();
+    }
+
+    private void playClick() {
+        if (this.minecraft != null && this.minecraft.player != null) {
+            this.minecraft.player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.7F, 1.1F);
+        }
+    }
+
+    private void rebuildLines() {
+        List<DisplayLine> out = new ArrayList<>();
+        int wrapW = Math.max(120, this.contentWidth - 14);
+        String q = this.searchQuery.trim().toLowerCase(Locale.ROOT);
+
+        if (!q.isEmpty()) {
+            addWrapped(out, "Search Results for \"" + this.searchQuery.trim() + "\"", COLOR_GOLD, wrapW, 0);
+            int matches = 0;
+            for (Chapter ch : CHAPTERS) {
+                for (Entry e : ch.entries()) {
+                    String hay = (ch.fullTitle() + " " + e.heading() + " " + e.badge() + " " + e.body()).toLowerCase(Locale.ROOT);
+                    if (hay.contains(q)) {
+                        matches++;
+                        out.add(new DisplayLine(FormattedCharSequence.EMPTY, 0, 4, true));
+                        addWrapped(out, "[" + ch.shortTitle() + "] " + e.heading(), e.headingColor(), wrapW, 4);
+                        if (!e.badge().isEmpty()) {
+                            addWrapped(out, e.badge(), COLOR_MUTED, wrapW, 1);
+                        }
+                        addWrapped(out, e.body(), COLOR_TEXT, wrapW, 2);
+                    }
+                }
+            }
+            if (matches == 0) {
+                out.add(new DisplayLine(FormattedCharSequence.EMPTY, 0, 8, true));
+                addWrapped(out, "No mods or features matched your search. Try terms like 'keyblade', 'schematic', 'ore', 'emc', 'boss', 'fish', or 'twilight'.", COLOR_MUTED, wrapW, 6);
+            }
+        } else {
+            Chapter ch = CHAPTERS.get(selectedChapter);
+            addWrapped(out, ch.fullTitle(), COLOR_GOLD, wrapW, 0);
+            addWrapped(out, ch.subtitle(), COLOR_SUNSET, wrapW, 2);
+
+            for (Entry e : ch.entries()) {
+                out.add(new DisplayLine(FormattedCharSequence.EMPTY, 0, 5, true));
+                addWrapped(out, e.heading(), e.headingColor(), wrapW, 5);
+                if (!e.badge().isEmpty()) {
+                    addWrapped(out, e.badge(), COLOR_MINT, wrapW, 1);
+                }
+                addWrapped(out, e.body(), COLOR_TEXT, wrapW, 2);
+            }
+        }
+
+        this.cachedLines = out;
+        int y = 0;
+        for (DisplayLine line : out) {
+            y += line.extraPadBefore();
+            y += line.divider() ? 4 : 11;
+        }
+        this.totalContentHeight = y + 10;
+        clampScroll();
+    }
+
+    private void addWrapped(List<DisplayLine> out, String text, int color, int wrapWidth, int firstPad) {
+        String[] paragraphs = text.split("\n");
+        boolean first = true;
+        for (String para : paragraphs) {
+            List<FormattedCharSequence> split = this.font.split(Component.literal(para), wrapWidth);
+            if (split.isEmpty()) {
+                out.add(new DisplayLine(FormattedCharSequence.EMPTY, color, first ? firstPad : 3, false));
+                first = false;
+                continue;
+            }
+            for (FormattedCharSequence seq : split) {
+                out.add(new DisplayLine(seq, color, first ? firstPad : 0, false));
+                first = false;
+            }
+        }
+    }
+
+    private void clampScroll() {
+        int maxScroll = Math.max(0, this.totalContentHeight - this.contentHeight);
+        this.scrollOffset = Mth.clamp(this.scrollOffset, 0.0D, maxScroll);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (mouseX >= this.contentLeft - 4 && mouseX <= this.bookLeft + this.bookWidth
+                && mouseY >= this.contentTop && mouseY <= this.contentTop + this.contentHeight) {
+            this.scrollOffset -= scrollY * 22.0D;
+            clampScroll();
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x();
+        double my = event.y();
+        if (event.button() == 0) {
+            int tabLeft = this.bookLeft + 6;
+            int tabRight = this.bookLeft + this.sidebarWidth - 4;
+            int tabTop = this.bookTop + 38;
+            int tabH = getTabHeight();
+            if (mx >= tabLeft && mx <= tabRight && my >= tabTop) {
+                int idx = (int) ((my - tabTop) / tabH);
+                if (idx >= 0 && idx < CHAPTERS.size()) {
+                    selectChapter(idx);
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    private int getTabHeight() {
+        int avail = this.bookHeight - 46;
+        return Mth.clamp(avail / CHAPTERS.size(), 15, 22);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        // Dim backdrop
+        graphics.fill(0, 0, this.width, this.height, COLOR_BACKDROP);
+
+        // Main Twilight Gold & Deep Violet Codex Frame
+        graphics.fill(bookLeft - 2, bookTop - 2, bookLeft + bookWidth + 2, bookTop + bookHeight + 2, COLOR_FRAME_OUTER);
+        graphics.fill(bookLeft - 1, bookTop - 1, bookLeft + bookWidth + 1, bookTop + bookHeight + 1, COLOR_FRAME_INNER);
+        graphics.fill(bookLeft, bookTop, bookLeft + bookWidth, bookTop + bookHeight, COLOR_PANEL_RIGHT);
+
+        // Header bar
+        graphics.fill(bookLeft, bookTop, bookLeft + bookWidth, bookTop + 34, COLOR_HEADER_BG);
+        graphics.fill(bookLeft, bookTop + 34, bookLeft + bookWidth, bookTop + 35, COLOR_FRAME_OUTER);
+
+        // Header title
+        graphics.text(
+                this.font,
+                Component.literal("✦ HORIZON BUILDERS CODEX"),
+                bookLeft + 10,
+                bookTop + 8,
+                COLOR_GOLD,
+                true
+        );
+        graphics.text(
+                this.font,
+                Component.literal("v1.10.0 • MC 26.3 • 118 Mods"),
+                bookLeft + 10,
+                bookTop + 20,
+                COLOR_SUNSET,
+                false
+        );
+
+        // Left Sidebar background & divider
+        graphics.fill(bookLeft, bookTop + 35, bookLeft + sidebarWidth, bookTop + bookHeight, COLOR_PANEL_LEFT);
+        graphics.fill(bookLeft + sidebarWidth, bookTop + 35, bookLeft + sidebarWidth + 1, bookTop + bookHeight, COLOR_RULE);
+
+        // Render Chapter Tabs
+        int tabLeft = bookLeft + 6;
+        int tabRight = bookLeft + sidebarWidth - 4;
+        int tabTop = bookTop + 38;
+        int tabH = getTabHeight();
+        boolean searching = !this.searchQuery.isBlank();
+
+        for (int i = 0; i < CHAPTERS.size(); i++) {
+            int ty = tabTop + i * tabH;
+            boolean active = !searching && i == selectedChapter;
+            boolean hovered = mouseX >= tabLeft && mouseX <= tabRight && mouseY >= ty && mouseY < ty + tabH - 1;
+            int bg = active ? COLOR_TAB_ACTIVE : (hovered ? COLOR_TAB_HOVER : COLOR_TAB_IDLE);
+            graphics.fill(tabLeft, ty, tabRight, ty + tabH - 2, bg);
+            if (active) {
+                graphics.fill(tabLeft, ty, tabLeft + 3, ty + tabH - 2, COLOR_GOLD);
+            }
+            int textColor = active ? COLOR_GOLD : (hovered ? COLOR_TEXT : COLOR_MUTED);
+            String label = this.font.plainSubstrByWidth(CHAPTERS.get(i).shortTitle(), (tabRight - tabLeft) - 10);
+            int textY = ty + Math.max(2, (tabH - 2 - 8) / 2);
+            graphics.text(this.font, label, tabLeft + 6, textY, textColor, active);
+        }
+
+        // Render Scrollable Content Panel
+        graphics.enableScissor(contentLeft - 2, contentTop, contentLeft + contentWidth + 8, contentTop + contentHeight);
+        int drawY = contentTop - (int) Math.round(scrollOffset);
+        for (DisplayLine line : cachedLines) {
+            drawY += line.extraPadBefore();
+            if (line.divider()) {
+                if (drawY >= contentTop - 6 && drawY <= contentTop + contentHeight + 6) {
+                    graphics.fill(contentLeft, drawY + 1, contentLeft + contentWidth - 8, drawY + 2, COLOR_RULE);
+                }
+                drawY += 4;
+            } else {
+                if (drawY >= contentTop - 12 && drawY <= contentTop + contentHeight + 12) {
+                    graphics.text(this.font, line.text(), contentLeft, drawY, line.color(), false);
+                }
+                drawY += 11;
+            }
+        }
+        graphics.disableScissor();
+
+        // Scrollbar indicator
+        int maxScroll = Math.max(0, totalContentHeight - contentHeight);
+        if (maxScroll > 0) {
+            int trackX = contentLeft + contentWidth + 1;
+            int trackTop = contentTop + 2;
+            int trackH = contentHeight - 4;
+            graphics.fill(trackX, trackTop, trackX + 4, trackTop + trackH, 0x44000000);
+            int thumbH = Mth.clamp((int) ((float) contentHeight * trackH / totalContentHeight), 18, trackH);
+            int thumbY = trackTop + (int) ((scrollOffset / maxScroll) * (trackH - thumbH));
+            graphics.fill(trackX, thumbY, trackX + 4, thumbY + thumbH, COLOR_FRAME_OUTER);
+        }
+
+        // Footer chapter counter
+        int footerY = bookTop + bookHeight - 20;
+        String pageLabel = searching
+                ? "Search Mode — clear box for chapters"
+                : "Chapter " + (selectedChapter + 1) + " / " + CHAPTERS.size() + " • Scroll to read";
+        graphics.text(this.font, pageLabel, contentLeft + 142, footerY, COLOR_MUTED, false);
+
+        // Render child widgets (Search EditBox + Prev/Next/Close Buttons)
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    }
+
+    private static List<Chapter> buildChapters() {
+        List<Chapter> list = new ArrayList<>();
+
+        // 1. Welcome & Quick Start
+        list.add(new Chapter(
+                "Welcome & Start",
+                "Welcome to Horizon Builders!",
+                "118 Mods • Minecraft 26.3 (NeoForge) • Exploration, Bosses, Building, Tech & Kingdom Hearts",
+                List.of(
+                        new Entry("How to Use This Codex", COLOR_CYAN, "Always Craftable: 1 Book + 1 Amethyst Shard",
+                                "Click any chapter tab on the left or type any mod, item, or mechanic into the Search box at the top-right.\n"
+                                + "This pack blends epic bosses, Kingdom Hearts Keyblades, Super Monkey Balls, Extreme Gear Hoverboards, schematics & building tools, ProjectE (Covalence), Mekanism, AE2, cooking & fishing, and cozy multiplayer."),
+                        new Entry("Essential Keybinds & Controls", COLOR_GOLD, "Customize anytime in Options -> Controls",
+                                "• V — Open Simple Schematics browser / settings\n"
+                                + "• G — Switch Simple Schematics placement tool (Move/Rotate/Mirror)\n"
+                                + "• M / J — Xaero's World Map / Waypoints (shared server map sync!)\n"
+                                + "• B — Open Curios-equipped Sophisticated Backpack\n"
+                                + "• Hold Sneak + Mine Ore — Ore Vein Miner (mines whole vein)\n"
+                                + "• Hold Space Mid-Air (Oathkeeper / Ultima / Dual-Wield) — KH Glide!\n"
+                                + "• Shift + Right-Click (empty hands) — Carry On chests & mobs"),
+                        new Entry("Day 1 Quick-Start Checklist", COLOR_LILAC, "Start right in Twilight Town!",
+                                "1. Explore Twilight Town's Moogle Smithy & Usual Spot Inn — grab starter supplies from the barrel and set your spawn in a bed.\n"
+                                + "2. Climb the iconic Clock Tower to the sunset perch for a hidden welcome chest (including a Paopu Fruit!).\n"
+                                + "3. Craft a Material Compass + Prospector's Ore Lens to find diamonds & modded ores fast.\n"
+                                + "4. Forge the Kingdom Key, build an AE2/Storage Drawers hub, or roll downhill in a Super Monkey Ball!")
+                )
+        ));
+
+        // 2. Twilight Town Spawn
+        list.add(new Chapter(
+                "Twilight Town",
+                "Twilight Town — Temperate Starting Town",
+                "Inspired by Kingdom Hearts • Guaranteed Sunny / Temperate Spawn (No Arctic Spawns!)",
+                List.of(
+                        new Entry("No More Freezing / Arctic Spawns", COLOR_SUNSET, "Automatic World-Gen Spawn Finder",
+                                "Whenever a brand-new world is created, Horizon Pack Core searches outward from (0, 0) for a lush, temperate, snow-free Overworld biome (Plains, Meadow, Cherry Grove, Forest, or Savanna) and moves world spawn right into Twilight Town's central plaza."),
+                        new Entry("Landmarks of Twilight Town", COLOR_GOLD, "Fully Lit, Mob-Proof & Starter-Friendly",
+                                "• Station Heights Clock Tower (North): Iconic brick & sandstone tower with 4 glowing clock faces, spiral stairs to the sunset balcony, and a welcome chest on the perch.\n"
+                                + "• Moogle Synthesis & Smithy (East): Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, and a starter supply barrel.\n"
+                                + "• The Usual Spot Inn (West): Warm hangout with Beds to set your spawn, Smoker, Bookshelves, and cozy lanterns.\n"
+                                + "• Central Sandlot Plaza & Fountain: Paved gathering plaza with 4 cardinal gateways leading out into the world."),
+                        new Entry("Commands & Config", COLOR_CYAN, "Configurable in horizoncore-local.toml",
+                                "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town.\n"
+                                + "• /twilighttown build (OP) — Builds Twilight Town at a temperate spot near you in an existing world.\n"
+                                + "• Toggle automatic generation anytime via [twilight_town] in config/horizoncore-local.toml.")
+                )
+        ));
+
+        // 3. Keyblades, Glide & Dual-Wield
+        list.add(new Chapter(
+                "Keyblades & Glide",
+                "Kingdom Hearts Keyblades, Glide & Dual-Wield",
+                "Horizon Pack Core • Enchantable Swords + Magic Skills + KH Glide + 'Two Become One'",
+                List.of(
+                        new Entry("Kingdom Key & Paopu Fruit", COLOR_GOLD, "Starter Keyblade • Right-Click: Curaga & Aero Guard",
+                                "• Kingdom Key (Iron Sword + Gold Block + 3 Iron + Amethyst + Lapis): 7.5 dmg, 1.7 speed. Right-Click heals 3 hearts, extinguishes fire, and knocks back mobs (10s CD).\n"
+                                + "• Paopu Fruit (Golden Apple + 4 Glow Berries + 4 Sugar): Grants Regen II, Absorption II & Luck II — also used to forge Oathkeeper."),
+                        new Entry("Oathkeeper (Light) & KH Glide", COLOR_CYAN, "Hold Space Mid-Air: KH Glide (Zero Fall Damage!)",
+                                "• Recipe: Kingdom Key + Paopu Fruit + 2 Quartz Blocks + 2 Sea Lanterns + 2 Diamonds + 2 Amethyst Blocks.\n"
+                                + "• 9.0 dmg, 1.8 speed. Right-Click: Light Firaga & Flowmotion (16-block piercing beam + Speed II / Haste II, 7s CD).\n"
+                                + "• Hold Space while airborne to smoothly glide forward with glowing golden-cyan trails and zero fall damage!"),
+                        new Entry("Oblivion (Dark)", COLOR_LILAC, "Fire-Resistant • Right-Click: Dark Warp Strike",
+                                "• Recipe: Kingdom Key + 2 Crying Obsidian + Echo Shard + 2 Netherite Scrap + 2 Amethyst Blocks + Ender Pearl.\n"
+                                + "• 10.5 dmg, 1.55 speed. Right-Click: 10-block shadow blink + 10-dmg AOE slash + Weakness II + Absorption (8s CD)."),
+                        new Entry("Dual-Wield: Oathkeeper + Oblivion", COLOR_SUNSET, "Hold One in Main Hand & One in Offhand!",
+                                "Unlocks 'Two Become One' synergy abilities:\n"
+                                + "• Passive Synch Blade Aura: Speed I, Haste I & Jump Boost I + orbiting Light/Dark sparkles.\n"
+                                + "• Passive Twin-Slash: Melee hits trigger +4 bonus magic dmg, 3s ignite & Weakness I.\n"
+                                + "• Upgraded Twilight Superglide: Fastest glide with twin Light & Dark spiral trails.\n"
+                                + "• Right-Click ★ Twilight Finale ★ (12s CD): 12-block warp dash + departure/arrival cross-slashes + 3 fanning Firaga bolts + heal/buffs.\n"
+                                + "• Sneak + Right-Click ★ Final Form: Keyblade Storm ★ (15s CD): 5-second 4-arm orbiting Light & Dark vortex shredding nearby enemies!"),
+                        new Entry("Ultima Weapon & Orichalcum+", COLOR_GOLD, "Endgame Keyblade • Hold Space: KH Superglide",
+                                "• Orichalcum+: Netherite Ingot + 4 Diamonds + 2 Gold Blocks + 2 Amethyst Blocks.\n"
+                                + "• Ultima Weapon: Oathkeeper + Oblivion + Nether Star + 4 Orichalcum+ + 2 Diamond Blocks (13.0 dmg, 4096 durability, fire-resistant).\n"
+                                + "• Right-Click ★ Trinity Limit ★ (14s CD): 10-block radiant shockwave (16 AOE dmg), +4 hearts heal, Resistance/Strength/Speed II.")
+                )
+        ));
+
+        // 4. Ore Lens & Compass
+        list.add(new Chapter(
+                "Ore Lens & Mining",
+                "Prospector's Ore Lens, Material Compass & Mining",
+                "Find Any Vanilla or Modded Ore, Biome, or Structure Effortlessly",
+                List.of(
+                        new Entry("Prospector's Ore Lens (See-Through Highlighter)", COLOR_CYAN, "Recipe: Spyglass + 4 Gold + 2 Amethyst Shards + 2 Glowstone Dust",
+                                "• Right-Click: Pulses a 24-block scan highlighting up to 256 nearby ores directly through walls for 12s with color-coded 3D glowing outlines (Cyan = Diamond, Crimson = Ancient Debris, Green = Emerald, Gold = Gold, Purple = Modded Ores).\n"
+                                + "• Outlines vanish immediately when you mine the block.\n"
+                                + "• Default = All Ores (vanilla + modded via #c:ores). Sneak + Right-Click any block to filter to that block/ore family, or Sneak + Right-Click air to cycle 11 presets!"),
+                        new Entry("Material Compass (Long-Range 64-Block Finder)", COLOR_GOLD, "Recipe: Compass + 4 Copper Ingots + 4 Amethyst Shards",
+                                "• Sneak + Right-Click any block (vanilla OR modded) to attune, or Sneak + Right-Click air to cycle 16 presets.\n"
+                                + "• Right-Click to scan a 64-block radius: the 32-frame needle locks onto the nearest vein with distance, heading, elevation & guide particles."),
+                        new Entry("Nature's Compass, Explorer's Compass, Vein Miner & FallingTree", COLOR_MINT, "Fast Gathering & World Exploration",
+                                "• Nature's Compass: Locate any vanilla, Terralith, or Biomes O' Plenty biome.\n"
+                                + "• Explorer's Compass: Locate any vanilla or modded structure (villages, temples, dungeons, taverns).\n"
+                                + "• Ore Vein Miner: Hold Sneak while mining with a pickaxe to mine entire connected ore veins.\n"
+                                + "• FallingTree: Chop a whole tree from a single log block with rapid leaf decay.")
+                )
+        ));
+
+        // 5. Schematics & Building
+        list.add(new Chapter(
+                "Schematics & Build",
+                "Simple Schematics & Master Builder's Toolkit",
+                "Load .litematic / .schem / .nbt Blueprints & Build Faster in Survival or Creative",
+                List.of(
+                        new Entry("Simple Schematics (NEW!)", COLOR_CYAN, "Keys: [V] Browser / Settings • [G] Move / Rotate / Mirror",
+                                "• Supports Litematica (.litematic v1-v7), WorldEdit/Sponge (.schem), Vanilla (.nbt), and legacy (.schematic) files — including modded blocks!\n"
+                                + "• Drop schematic files into your schematics/ folder, press V to pick one, and position the holographic in-world preview using G + Ctrl-Scroll.\n"
+                                + "• Survival Schematic Printer (4 Iron + 4 Redstone + Crafting Table): Bind a schematic and let it build block-by-block from nearby chests & your inventory with a full Materials List!\n"
+                                + "• Creative Mode: Paste whole builds instantly with 10-step Undo."),
+                        new Entry("Building Wands & Effortless Building", COLOR_GOLD, "Fast Survival Construction",
+                                "• Building Wands: Extend walls/floors/columns in one click + craftable Blueprints to copy, replace, and paste structures.\n"
+                                + "• Effortless Building: Real-time mirrors, arrays, circles, diagonal lines, Undo/Redo, and Randomizer Bags for textured walls."),
+                        new Entry("Macaw's Suite, Rechiseled & Chisels & Bits", COLOR_LILAC, "Thousands of Architectural & Micro-Blocks",
+                                "• Macaw's Suite: Roofs, Furniture, Doors, Windows, Bridges, and Fences & Walls (including 26.3 Poplar).\n"
+                                + "• Rechiseled + Fusion Connected Textures: Hundreds of carved stone, brick, tile & pillar variants.\n"
+                                + "• Chisels & Bits: Carve and assemble 1/16th-scale custom micro-blocks for fine details."),
+                        new Entry("61 Builder's QoL Recipes (Auto-Loaded)", COLOR_MINT, "Built into Horizon Pack Core",
+                                "• 2 Vertical Slabs -> 1 Full Block (all woods including Poplar, stones, copper, bricks, etc.).\n"
+                                + "• Bulk Craft: 2 Diorite + 2 Bone Meal -> 4 Calcite; 2 Andesite + 2 Cobbled Deepslate -> 4 Tuff; 2 Basalt + 2 Cobble -> 4 Blackstone; 2 Mud + 2 Sand -> 4 Clay.\n"
+                                + "• Stonecutter: Cobblestone -> Gravel -> Sand. Reversible Quartz/Amethyst/Wool -> String. 8 Logs -> 4 Chests; 2 Logs -> 16 Sticks; Smelt Rotten Flesh -> Leather.")
+                )
+        ));
+
+        // 6. Monkey Balls & Hoverboards
+        list.add(new Chapter(
+                "Monkey Balls & Gear",
+                "Super Monkey Balls, Hoverboards & Travel",
+                "Arcade Rolling Physics, Sonic Riders Extreme Gear, Paragliders & Waystones",
+                List.of(
+                        new Entry("Super Monkey Balls & Golden Banana", COLOR_SUNSET, "4 Rideable Translucent Spheres • Zero Fall Damage!",
+                                "• AiAi (Red - Balanced), MeeMee (Pink - High Bounce & Agile), Baby (Light Blue - Fastest Speedster), GonGon (Green - Heavy Ramming & Knockback).\n"
+                                + "• Controls: Right-Click to hop in, WASD to roll with downhill momentum, Space to Bounce Hop, Ctrl+W for Spin Dash & ★ MONKEY BOWLING! ★, Shift to pack back up.\n"
+                                + "• Golden Banana (2 Gold Nuggets + 2 Glow Berries + 2 Sugar + Apple -> 2): Right-Click while rolling for ★ BANANA TURBO ★!"),
+                        new Entry("Extreme Gear Hoverboards (3 Tiers)", COLOR_CYAN, "Sonic Riders Standing Surfer Stance + Air Gauge",
+                                "• Blue Star (Water-Skim, 100 Air) -> Amethyst Surge (150 Air) -> Hyper Nova (Water + Lava Skim + Fire Res, 220 Air).\n"
+                                + "• Controls: WASD to carve, Ctrl+W for Air Boost Dash, Space to Air Jump & land ★ EXTREME TRICK! +AIR ★ refills, Shift to scoop up.\n"
+                                + "• Compressed Air Cells (3 Copper + Wind Charge + Amethyst -> 4): Restore +65 Air mid-ride."),
+                        new Entry("Paragliders & Waystones", COLOR_MINT, "Soaring & Fast Travel",
+                                "• Paragliders: Breath of the Wild-style Paraglider & Deku Leaf for mountain glides and campfire updrafts.\n"
+                                + "• Waystones: Discoverable & craftable teleportation stones, Warp Scrolls, and Warp Stones across dimensions.")
+                )
+        ));
+
+        // 7. Enchanting & Trading
+        list.add(new Chapter(
+                "Enchanting & Trade",
+                "Enchanting Mastery & Villager Trading Hall",
+                "Zero-RNG Enchanting, Gold [MAX] Badges & Instant 8-Stall Trading Hall",
+                List.of(
+                        new Entry("Max-Level Enchantment Visualizer & Mastery Tome", COLOR_GOLD, "Horizon Pack Core",
+                                "• Every MAX-LEVEL enchant glows gold (★ Sharpness V [MAX]); over-max glows purple; partial enchants show (3/5); maxed gear gets ★ FULLY MAXED ★ + golden fanfare!\n"
+                                + "• Tome of Enchantment Mastery (Book + 4 Lapis + 2 Amethyst + 2 Gold): Combine in an Anvil or Offhand + Right-Click to upgrade EVERY non-max enchant by +1 level (capped XP cost)."),
+                        new Entry("Enchanting Infuser, Easy Magic, Easy Anvils & More", COLOR_LILAC, "No More RNG Roulette or 'Too Expensive!'",
+                                "• Enchanting Infuser: Pick the exact enchantments you want directly for fair XP.\n"
+                                + "• Easy Magic: Reroll table choices & keep items/lapis inside.\n"
+                                + "• Easy Anvils: Removes 'Too Expensive!' cap & prior-work penalties; repair anvils with Iron Blocks.\n"
+                                + "• Dis-Enchanting Table: Strip enchants off looted gear onto books.\n"
+                                + "• Expanded Enchantments + Enchantment Descriptions: Adds Lifesteal, Auto-Smelt, Tank, Elytra upgrades & full tooltips."),
+                        new Entry("Guild Trading Hall Charter & Villager Suite", COLOR_CYAN, "Instant 8-Stall Hall + 1-Click Rerolls",
+                                "• Guild Trading Hall Charter (2 Logs + Paper + 2 Bookshelves + Emerald Block + 3 Stone Bricks): Sneak+Right-Click to preview 11x15, Right-Click to build a covered 8-stall trading hall with workstations & emerald pedestal!\n"
+                                + "• Easy Villagers: Pick up villagers as items & craft 1-block Traders/Breeders/Iron Farms.\n"
+                                + "• Trade Cycling: 1-click reroll button inside villager trade UI.\n"
+                                + "• Trading Post: Place in your hall center to trade with every nearby villager from one UI.")
+                )
+        ));
+
+        // 8. Bosses & Dimensions
+        list.add(new Chapter(
+                "Bosses & Worlds",
+                "Bosses, Adventure Dimensions & Overhauls",
+                "Antarchy, World Bosses, Twilight Forest, Incendium, Nullscape & End Remastered",
+                List.of(
+                        new Entry("Antarchy (3 Dimensions + 8 Bosses)", COLOR_SUNSET, "Includes AntOS Computer Quests & Guidebook",
+                                "Adds 3 massive ant-portal dimensions (Elythia, inverted-gravity Thoraxis, and Cavaryn), 50+ mobs, 8 epic bosses (King, Queen, Kraken, Brutalfly & more), absurd gear, and Big Bertha. Craft the AntOS Computer for full Antarchy quests!"),
+                        new Entry("World Bosses, BoMD Reforged & Mutant Monsters", COLOR_GOLD, "Epic Encounters Across Every Dimension",
+                                "• World Bosses: Custom shrines, ritual summons, raid rewards, trophies, and a final Primordial Boss.\n"
+                                + "• Bosses of Mass Destruction Reforged: 4 iconic arena bosses — Night Lich, Obsidilith, Nether Gauntlet, and Void Blossom.\n"
+                                + "• Mutant Monsters: Overworld mutant bosses (Creeper, Zombie, Skeleton, Enderman, Snow Golem, Spider Pig) & Chemical X."),
+                        new Entry("The Twilight Forest & Boss Resurrection", COLOR_MINT, "Classic Progression Dimension",
+                                "Build a 2x2 water pool surrounded by flowers and toss in a Diamond to enter The Twilight Forest: Naga, Lich, Hydra, Ur-Ghast, Snow Queen & more — plus Boss Resurrection pedestals so friends can refight bosses anytime!"),
+                        new Entry("Worldgen, Nether & End Overhauls", COLOR_CYAN, "Terralith • Tectonic • Biomes O' Plenty • Incendium • Nullscape",
+                                "• Overworld: Terralith (90+ biomes), Tectonic (epic mountains & deep rivers), Biomes O' Plenty, Dungeons and Taverns, Towns and Towers, Structory.\n"
+                                + "• Incendium: Massive Nether overhaul (height 192, 8 biomes, 9 castles/structures, mini-bosses).\n"
+                                + "• Nullscape + End Remastered + True Ending: Collect 12 unique Eyes to enter an overhauled floating-island End and face a multi-phase Ender Dragon!")
+                )
+        ));
+
+        // 9. Weapons, Armor & Trims
+        list.add(new Chapter(
+                "Weapons & Armor",
+                "Weapons, Armor Sets & Custom Armor Trims",
+                "Crisp Vanilla Combat + Rich Progression Tiers & 3D Animated Armor",
+                List.of(
+                        new Entry("More Gears, Immersive Armors & Armor of the Ages", COLOR_GOLD, "Huge Variety of Playstyles & Set Perks",
+                                "• More Gears: Bronze, Steel, Ruby, Echoite (Deep Dark), Titanium & unbreakable Enderite gear, Enderite Trident & Unbreakable Enderite Elytra.\n"
+                                + "• Immersive Armors: Craftable armor sets with unique abilities (Steampunk, Warrior, Heavy, Robe, Slime, Divine, Prismarine, Wither, Bone).\n"
+                                + "• Armor of the Ages: Rich 3D animated historical sets (Samurai, Medieval, Mayan & more)."),
+                        new Entry("Advanced Netherite, Mythic Upgrades & Forbidden & Arcanus", COLOR_LILAC, "Endgame Forging & Unbreakable Gear",
+                                "• Advanced Netherite: Upgrade Netherite with Iron, Gold, Emerald & Diamond tiers.\n"
+                                + "• Mythic Upgrades: Rare gems (Ruby, Sapphire, Jade, Topaz, Ametrine, Aquamarine) with combat perks.\n"
+                                + "• Forbidden & Arcanus: Multiblock Hephaestus Forge rituals, Draco Arcanus armor & Eternal Stellas (make any item unbreakable!)."),
+                        new Entry("Full Armor & Elytra Trims Suite", COLOR_CYAN, "Stackable & Custom Trims",
+                                "• Elytra Trims: Apply trims, banners, dyes & glow ink to Elytras.\n"
+                                + "• Stackable Trims + Stackable Elytra Trims: Layer multiple trim patterns/colors on one piece.\n"
+                                + "• Distracting Trims: Gold-trimmed armor pacifies Piglins.\n"
+                                + "• Armor Trim Template: Design and save your own custom trim patterns in-game!")
+                )
+        ));
+
+        // 10. ProjectE & Magic
+        list.add(new Chapter(
+                "ProjectE & Magic",
+                "Covalence (ProjectE+EX), Occultism & Skill Trees",
+                "Equivalent Exchange, Spirit Rituals & Long-Term RPG Progression",
+                List.of(
+                        new Entry("Covalence (ProjectE + ProjectEX for MC 26.3)", COLOR_LILAC, "Equivalent Exchange & EMC Automation",
+                                "Craft the Philosopher's Stone & Transmutation Table/Tablet to learn items and convert EMC freely! Progress into Energy Collectors, Relays, Condensers, Power Flowers, Team EMC Vaults, Dark/Red Matter tools, and Gem Armor — with full JEI, Jade & Curios support."),
+                        new Entry("Occultism (Ritual Spirit Magic)", COLOR_SUNSET, "Up to 6x Ore Crushing & Dimensional Miners",
+                                "Open the Dictionary of Spirits (Modonomicon) to draw chalk pentacles and summon Foliot, Djinni, Afrit & Marid spirits for massive ore multiplication, dimensional quarry miners, spirit storage, and loyal familiars."),
+                        new Entry("Pufferfish's Skills + Stronger Skill Tree", COLOR_GOLD, "Long-Term RPG Grinding",
+                                "Earn skill points through combat, mining, and exploration to unlock permanent passive upgrades across Melee, Ranged, Strength, Health, Luck & Mobility trees.")
+                )
+        ));
+
+        // 11. Tech: AE2, Mekanism & Powah
+        list.add(new Chapter(
+                "Tech & Automation",
+                "Mekanism 26.3, Applied Energistics 2 & Powah!",
+                "Digital Storage, Autocrafting, 5x Ore Processing & Nuclear Power",
+                List.of(
+                        new Entry("Mekanism Suite (Core, Generators, Tools, Additions)", COLOR_CYAN, "Endgame Industry & MekaSuit",
+                                "Build factories, cables/pipes, 2x-5x ore processing, the Digital Miner, QIO wireless storage, Jetpacks, Free Runners, Atomic Disassembler, Wind/Solar/Fission/Fusion power, and the modular MekaSuit."),
+                        new Entry("Applied Energistics 2 + AE2 Objects + AEInfinityBooster", COLOR_LILAC, "Digital ME Networks & Unlimited Wireless",
+                                "• AE2: ME storage networks, Crafting CPUs & full molecular autocrafting (use GuideME in-game docs).\n"
+                                + "• AE2 Objects: Deep Storage DISK cells with NO 63-item-type limit!\n"
+                                + "• AEInfinityBooster: Craft the Infinity Range Card & Dimension Card for cross-dimension wireless ME terminals."),
+                        new Entry("Powah! (Rearchitected)", COLOR_GOLD, "Starter -> Nitro Energy Progression",
+                                "Energizing Orb crafting, Thermoelectric/Magmator/Solar/Reactor power, wireless Ender Gates & Ender Cells, and Player Transmitters to keep your gear charged anywhere.")
+                )
+        ));
+
+        // 12. Cooking, Farming & Fishing
+        list.add(new Chapter(
+                "Cook, Farm & Fish",
+                "Aquaculture 2, Farmer's Delight & Kitchens",
+                "Cozy Culinary Buffs, Biome Fishing & Modular Kitchens",
+                List.of(
+                        new Entry("Aquaculture 2 (Overhauled Fishing)", COLOR_CYAN, "30+ Biome Fish & Neptunium Gear",
+                                "Fish up 30+ biome-specific fish across vanilla and modded biomes, customize Iron/Gold/Diamond/Neptunium rods with hooks & bobbers in a Tackle Box, open Lockboxes & Treasure Chests, and forge Neptunium armor & tools!"),
+                        new Entry("Farmer's Delight Neoforged", COLOR_SUNSET, "Cooking Pot, Skillet, Crops & Placeable Feasts",
+                                "Grow tomatoes, onions, cabbages & rice on Rich Soil; cook hearty meals in a Cooking Pot or Skillet for Nourishment & Comfort buffs; and place multi-serving Feasts for friends!"),
+                        new Entry("Cooking & Farming for Blockheads", COLOR_MINT, "Multiblock Kitchens & Seed Market",
+                                "• Cooking for Blockheads: Connect a Cooking Table, Fridge, Oven, Sink & Spice Rack to craft any meal in 1 click using ingredients from your whole kitchen.\n"
+                                + "• Farming for Blockheads: Place a Market merchant to buy any vanilla or modded seed/sapling right at your base.")
+                )
+        ));
+
+        // 13. Storage, Maps & Co-op
+        list.add(new Chapter(
+                "Storage & Co-op",
+                "Storage, Death Recovery, Maps & Multiplayer",
+                "Backpacks, Gravestones, Shared World Map, Teams & Proximity Voice",
+                List.of(
+                        new Entry("Gravestone Mod & Storage Suite", COLOR_GOLD, "Never Lose Gear • Massive Organization",
+                                "• Gravestone Mod: Death creates an engraved tombstone storing all items + gives an Obituary with exact coordinates.\n"
+                                + "• Sophisticated Backpacks & Storage: Wearable Curios backpacks with magnet, auto-feed, smelting, crafting & stack upgrades + huge chests/barrels.\n"
+                                + "• Storage Drawers: Clean visual wall storage for bulk building materials."),
+                        new Entry("JEI, Jade & Inventory Quality of Life", COLOR_CYAN, "Smooth Everyday Crafting",
+                                "• JEI: Search every item, recipe & Mekanism/AE2 machine.\n"
+                                + "• Jade: Top-center HUD tooltip showing blocks, crops, machines, EMC & mobs.\n"
+                                + "• Carry On (Sneak+Right-Click empty hands to pick up chests/mobs), Mouse Tweaks, Crafting Tweaks, Inventory Essentials & AppleSkin."),
+                        new Entry("Multiplayer: Teams, Shared Map & Voice Chat", COLOR_LILAC, "Built for Playing With Friends",
+                                "• Open Parties and Claims: Create/join teams (/openpac-parties), ally friends, and claim chunks directly on Xaero's World Map.\n"
+                                + "• Unified Xaero Worldmap: Automatically shares explored map regions across everyone on the server!\n"
+                                + "• Simple Voice Chat: In-game proximity voice chat & groups (UDP port 24454).")
+                )
+        ));
+
+        return list;
+    }
+}

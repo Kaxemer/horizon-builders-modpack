@@ -4,6 +4,7 @@ import com.horizonbuilders.horizoncore.HorizonCoreMod;
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import com.horizonbuilders.horizoncore.event.KeybladeEvents;
+import com.horizonbuilders.horizoncore.item.HorizonCodexItem;
 import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,6 +27,7 @@ public class HorizonCoreClient {
         MonkeyBallRiderClient monkeyBallRiderClient = new MonkeyBallRiderClient();
         OreHighlightClient oreHighlightClient = new OreHighlightClient();
         OreScannerItem.setClientHighlightHandler(oreHighlightClient::startHighlight);
+        HorizonCodexItem.setClientOpenHandler(HorizonCodexScreen::open);
         modEventBus.addListener(this::registerRenderers);
         modEventBus.addListener(hoverboardRiderClient::onRegisterRenderStateModifiers);
         modEventBus.addListener(monkeyBallRiderClient::onRegisterRenderStateModifiers);

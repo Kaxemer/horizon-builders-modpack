@@ -6,6 +6,7 @@ import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.event.KeybladeEvents;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
 import com.horizonbuilders.horizoncore.item.GoldenBananaItem;
+import com.horizonbuilders.horizoncore.item.HorizonCodexItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
 import com.horizonbuilders.horizoncore.item.KeybladeItem;
@@ -17,6 +18,7 @@ import com.horizonbuilders.horizoncore.item.MonkeyBallVariant;
 import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
+import com.horizonbuilders.horizoncore.world.TwilightTownEvents;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -51,6 +53,12 @@ public class HorizonCoreMod {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    public static final DeferredItem<HorizonCodexItem> HORIZON_CODEX = ITEMS.registerItem(
+            "horizon_codex",
+            HorizonCodexItem::new,
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
+    );
 
     public static final DeferredItem<MaterialCompassItem> MATERIAL_COMPASS = ITEMS.registerItem(
             "material_compass",
@@ -206,6 +214,7 @@ public class HorizonCoreMod {
                     .withTabsBefore(CreativeModeTabs.TOOLS_AND_UTILITIES)
                     .icon(() -> MATERIAL_COMPASS.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
+                        output.accept(HORIZON_CODEX.get());
                         output.accept(MATERIAL_COMPASS.get());
                         output.accept(PROSPECTOR_LENS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
@@ -237,8 +246,9 @@ public class HorizonCoreMod {
         modEventBus.addListener(this::onAddPackFinders);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         NeoForge.EVENT_BUS.register(new KeybladeEvents());
+        NeoForge.EVENT_BUS.register(new TwilightTownEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Material Compass + Prospector's Ore Lens + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {

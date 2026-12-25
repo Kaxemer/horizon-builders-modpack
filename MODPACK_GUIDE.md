@@ -1,10 +1,22 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.9.0`), a 117-mod exploration, bosses & dimensions, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, building, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.10.0`), a 118-mod Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.6.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.7.0.jar`)
+
+### Twilight Town Starting Hub (Temperate Non-Arctic Spawn!)
+Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds a warm Kingdom Hearts–inspired **Twilight Town**:
+- **Station Heights Clock Tower (North)**: Soaring sandstone & brick tower with 4 glowing clock faces, climbable interior spiral stairs, and a sunset overlook balcony with a **Welcome Chest** (including a **Paopu Fruit**, **Golden Bananas**, and a spare Codex).
+- **Moogle Synthesis & Smithy Shop (East)**: Full Day-1 workstations (Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, Grindstone) plus a **Starter Supply Barrel** (stone tools, food, torches, Compass & Spyglass).
+- **"The Usual Spot" Bakery & Inn (West)**: Cozy hangout with **Beds** ready to set your spawn, Smoker, Campfire hearth, Bookshelves, and food barrel.
+- **Central Sandlot Plaza & Fountain**: Fully lit, mob-proof terraced stone courtyard with 4 cardinal gateways leading out into the wild.
+- **Commands**: `/twilighttown locate` shows coordinates anytime; operators can run `/twilighttown build` in existing worlds.
+
+### Horizon Builders Codex (Searchable In-Game Modpack Guide!)
+- **Auto-Delivered** to every player on first login (and craftable anytime with **1 Book + 1 Amethyst Shard**, or via `/horizoncodex`).
+- **Right-Click** to open the **13-chapter illustrated Codex** with a **live Search bar** explaining Twilight Town, **Simple Schematics**, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and every major mod in the pack!
 
 ### Prospector's Ore Lens (See-Through 3D Ore Highlighter!)
 Companion to the Material Compass that pulses a resonant scrying wave to **highlight nearby ores directly through stone & deepslate walls** with glowing, color-coded 3D outlines!
@@ -100,7 +112,7 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 
 ---
 
-## 2. Full Mod Highlights (116 CurseForge Mods + Horizon Pack Core)
+## 2. Full Mod Highlights (117 CurseForge Mods + Horizon Pack Core)
 - **Bosses & Adventure Dimensions**: **Antarchy** (3 huge ant-portal dimensions — Elythia, inverted-gravity Thoraxis, and Cavaryn — 50+ mobs, 8 bosses including King, Queen & Kraken, plus Big Bertha & AntOS guidebook), **World Bosses** (summonable world bosses across every dimension with shrines, raid rewards, trophies & a final Primordial Boss), **Bosses of Mass Destruction Reforged** (Night Lich, Obsidilith, Nether Gauntlet & Void Blossom), **Mutant Monsters** (Mutant Creeper, Zombie, Skeleton, Enderman & more), **The Twilight Forest** + **Twilight Forest Bosses Resurrection**, **Incendium** (Nether overhaul with 8 biomes, 9 structures & mini-bosses), **Nullscape** (End dimension terrain overhaul), **True Ending** (multi-phase Ender Dragon overhaul), and **End Remastered** (12 unique Eyes quest to unlock the End).
 - **Weapons, Armor & Gear**: **Kingdom Hearts Keyblades** (custom Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon), **More Gears** (Bronze, Steel, Ruby, Echoite, Titanium & Enderite ores, armor, weapons, crossbows, Enderite Trident & Unbreakable Enderite Elytra), **Immersive Armors** (craftable perk armor sets — Steampunk, Warrior, Robe, Heavy, Slime, Divine, Prismarine, Wither, Bone), **Armor of the Ages** (3D animated Samurai, Medieval & Mayan armor sets), **Advanced Netherite**, **Mythic Upgrades**, and **Forbidden & Arcanus** (Hephaestus Forge + Eternal Stellas). *(Vanilla crisp combat — Better Combat & Silent Gear removed!)*
 - **Equivalent Exchange, Grindy Tech & Magic**: **Covalence (ProjectE + ProjectEX for 26.3)** (Philosopher's Stone, Transmutation Table/Tablet, Energy Collectors/Relays/Condensers, Dark/Red Matter & Gem Armor, Power Flowers, Team EMC Vaults & full JEI/Jade/Curios integration), **Applied Energistics 2 (AE2)** + **AE2 Objects** (typeless Deep Storage DISK cells) + **AEInfinityBooster** (unlimited/cross-dimension wireless range), **Powah!** (Starter→Nitro reactors & Energizing Orb), **Occultism** (ritual spirit crushers & dimensional miners), **Pufferfish's Skills + Stronger Skill Tree**, and the full **Mekanism 26.3 Suite** (5x ore processing, Digital Miner, Jetpacks, MekaSuit, Fission/Fusion Reactors).
@@ -112,6 +124,6 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 - **Enchanting & Additional Enchantments**: **Max-Level Enchantment Visualizer & Mastery Tome** (custom gold `[MAX]` badges, fanfare & +1 level upgrade tomes), **Easy Anvils** (no "Too Expensive!" cap, stored items, iron-block anvil repair), Enchanting Infuser (pick exact enchants for XP with zero RNG!), Easy Magic (reroll & keep items in table), Dis-Enchanting Table (strip enchants onto books), Enchantment Descriptions, and Expanded Enchantments (Lifesteal, Auto-Smelt, Tank, Elytra upgrades, XP boosts, boss books).
 - **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
 - **Transportation**: **Super Monkey Balls & Golden Banana** (custom), **Extreme Gear Hoverboards** (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
-- **Building**: Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
+- **Schematics & Building**: **Simple Schematics** (load `.litematic` / `.schem` / `.nbt` / `.schematic` blueprints, holographic preview with `V`/`G`, Creative paste + undo, and a **Survival Schematic Printer** building block-by-block from your chests!), Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
 - **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
 - **Performance**: Sodium, Iris Shaders, Lithium, FerriteCore, Entity Culling.

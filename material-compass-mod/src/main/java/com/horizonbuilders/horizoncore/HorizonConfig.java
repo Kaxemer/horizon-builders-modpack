@@ -29,10 +29,14 @@ public final class HorizonConfig {
     public static final ModConfigSpec.BooleanValue MONKEY_BALL_MOB_BOWLING;
     public static final ModConfigSpec.BooleanValue MONKEY_BALL_AUTO_RETURN_ON_DISMOUNT;
 
+    // --- Twilight Town Spawn & Horizon Codex ---
+    public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_ENABLED;
+    public static final ModConfigSpec.BooleanValue GIVE_CODEX_ON_JOIN;
+
     public static final ModConfigSpec SPEC;
 
     static {
-        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Prospector's Ore Lens, Extreme Gear Hoverboards & Super Monkey Balls)")
+        BUILDER.comment("Horizon Pack Core configuration (Material Compass, Prospector's Ore Lens, Extreme Gear Hoverboards, Super Monkey Balls & Twilight Town)")
                 .push("material_compass");
 
         COMPASS_SCAN_RADIUS = BUILDER
@@ -104,6 +108,16 @@ public final class HorizonConfig {
         MONKEY_BALL_AUTO_RETURN_ON_DISMOUNT = BUILDER
                 .comment("Automatically pack your Monkey Ball back into your inventory when dismounting.")
                 .define("autoReturnOnDismount", true);
+
+        BUILDER.pop().push("twilight_town");
+
+        TWILIGHT_TOWN_ENABLED = BUILDER
+                .comment("Automatically generate the Twilight Town starting hub in a temperate (non-arctic) Overworld biome on new worlds.")
+                .define("enabled", true);
+
+        GIVE_CODEX_ON_JOIN = BUILDER
+                .comment("Give every player a Horizon Builders Codex modpack guide book on their first login.")
+                .define("giveCodexOnJoin", true);
 
         BUILDER.pop();
         SPEC = BUILDER.build();
