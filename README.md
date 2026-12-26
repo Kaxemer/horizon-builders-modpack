@@ -6,12 +6,12 @@ A 120-mod **Soulslike Boss Weaponry, Twilight Town Temperate Spawn, Exploration,
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.14.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.14.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.14.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizon-builders-1.14.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.10.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizoncore-1.10.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.14.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizon-builders-1.14.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.14.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/builders-qol-datapack-1.14.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.10.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.14.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.1/horizon-builders-1.14.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.10.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.1/horizoncore-1.10.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.14.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.1/horizon-builders-1.14.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.14.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.1/builders-qol-datapack-1.14.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.10.0.jar`)*.
 
 ---
 
