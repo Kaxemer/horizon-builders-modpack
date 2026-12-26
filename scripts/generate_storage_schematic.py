@@ -452,7 +452,217 @@ def build_storage_vault() -> dict[tuple[int, int, int], BlockSpec]:
     return grid
 
 
-def grid_to_structure_nbt(grid: dict[tuple[int, int, int], BlockSpec]) -> bytes:
+def build_underground_vault() -> tuple[tuple[int, int, int], dict[tuple[int, int, int], BlockSpec]]:
+    """
+    Underground Twilight Town Grand Storage Vault (15x8x17).
+    Designed so y=6 sits FLUSH with Twilight Town's plaza floor (origin.Y):
+      - y=0..5 (z=0..12): Underground 15x6x13 vault (y=0 = origin.Y - 6, 100% inside Sanctuary Ward!)
+      - y=6..7 (z=12..16, x=5..9 ONLY): Compact 5x5 Twilight Town stairway railing & lantern bollards;
+        all other blocks at y=6..7 are omitted so Twilight Town's plaza above the vault is untouched!
+      - Interior room spaces include explicit minecraft:air so Creative paste carves cleanly.
+    """
+    sx, sy, sz = 15, 8, 17
+    grid: dict[tuple[int, int, int], BlockSpec] = {}
+
+    def put(x: int, y: int, z: int, spec: BlockSpec) -> None:
+        assert 0 <= x < sx and 0 <= y < sy and 0 <= z < sz, (x, y, z)
+        grid[(x, y, z)] = spec
+
+    air = blk("air")
+
+    # Pre-fill the underground vault box (z=0..12, y=0..5) with air so Creative paste carves out stone
+    for x in range(sx):
+        for y in range(6):
+            for z in range(13):
+                put(x, y, z, air)
+
+    # 1. FLOOR (y = 0, z = 0..12) — Twilight Town warm sandstone, stone brick rim & cross runners
+    for x in range(sx):
+        for z in range(13):
+            on_rim = x in (0, sx - 1) or z in (0, 12)
+            if on_rim:
+                mat = blk("cracked_stone_bricks") if (x + z) % 5 == 0 else blk("stone_bricks")
+            elif x in (6, 7, 8) and z >= 2:
+                if x == 7 and z % 2 == 0:
+                    mat = blk("chiseled_sandstone")
+                elif x == 7:
+                    mat = blk("smooth_sandstone")
+                else:
+                    mat = blk("bricks")
+            elif z == 6 and 2 <= x <= 12:
+                mat = blk("chiseled_sandstone") if x % 2 == 1 else blk("smooth_sandstone")
+            elif (x + z) % 2 == 0:
+                mat = blk("smooth_sandstone")
+            else:
+                mat = blk("sandstone")
+            put(x, 0, z, mat)
+
+    # Flush warm glowstone + carpet lighting in floor aisles
+    for lx, lz in [(4, 3), (10, 3), (4, 9), (10, 9)]:
+        put(lx, 0, lz, blk("glowstone"))
+        put(lx, 1, lz, blk("orange_carpet"))
+
+    # 2. UNDERGROUND ENCLOSURE WALLS (y = 1..5, z = 0..12)
+    for y in range(1, 5):
+        # West (x=0) & East (x=14)
+        for z in range(13):
+            for x in (0, sx - 1):
+                if z in (0, 4, 8, 12):
+                    mat = blk("chiseled_sandstone") if y == 4 else blk("bricks")
+                elif y == 1:
+                    mat = blk("stone_bricks")
+                else:
+                    mat = blk("smooth_sandstone") if (z + y) % 2 == 0 else blk("sandstone")
+                put(x, y, z, mat)
+
+        # North (z=0) & South (z=12)
+        for x in range(1, sx - 1):
+            for z in (0, 12):
+                if x in (5, 9):
+                    mat = blk("chiseled_sandstone") if y == 4 else blk("bricks")
+                elif y == 1:
+                    mat = blk("stone_bricks")
+                else:
+                    mat = blk("smooth_sandstone") if (x + y) % 2 == 0 else blk("sandstone")
+                put(x, y, z, mat)
+
+    # Interior oak framing pillars
+    for cx in (1, 13):
+        for cz in (1, 11):
+            for y in range(1, 5):
+                put(cx, y, cz, blk("stripped_oak_log", axis="y"))
+    for px in (5, 9):
+        for y in range(1, 5):
+            put(px, y, 1, blk("stripped_oak_log", axis="y"))
+            put(px, y, 11, blk("stripped_oak_log", axis="y"))
+    for x in (6, 7, 8):
+        put(x, 4, 1, blk("stripped_oak_log", axis="x"))
+    put(7, 4, 1, blk("shroomlight"))
+
+    # 3. UNDERGROUND CEILING (y = 5, z = 0..12) — Coffered oak beams, spruce planks & recessed shroomlights
+    for x in range(sx):
+        for z in range(13):
+            if x in (0, sx - 1) or z in (0, 12):
+                put(x, 5, z, blk("stone_bricks"))
+            elif x in (5, 9):
+                put(x, 5, z, blk("stripped_oak_log", axis="z"))
+            elif z in (4, 8):
+                put(x, 5, z, blk("stripped_oak_log", axis="x"))
+            elif (x, z) in {(3, 2), (11, 2), (3, 6), (11, 6), (3, 10), (11, 10), (7, 3), (7, 6), (7, 9)}:
+                put(x, 5, z, blk("shroomlight"))
+            else:
+                put(x, 5, z, blk("spruce_planks"))
+
+    # Warm hanging lanterns under center shroomlights (y = 4, leaving 3-block clearance below!)
+    for cz in (3, 6, 9):
+        put(7, 4, cz, blk("lantern", hanging="true", waterlogged="false"))
+
+    # 4. WEST WALL (x = 1, z = 2..10, y = 1..3) — BULK STORAGE DRAWERS BAY (25 Barrels + Controller Pedestal)
+    for z in range(2, 11):
+        for y in range(1, 4):
+            if z == 6 and y == 1:
+                put(1, y, z, blk("chiseled_sandstone"))
+            elif z == 6 and y == 2:
+                put(1, y, z, blk("lantern", hanging="false", waterlogged="false"))
+            else:
+                put(1, y, z, blk("barrel", facing="east", open="false"))
+
+    # 5. EAST WALL (x = 13, z = 2..10, y = 1..3) — SOPHISTICATED CHEST WALL (12 Double Chests + Pedestal)
+    for z_pair in (2, 4, 7, 9):
+        for y in range(1, 4):
+            put(13, y, z_pair, blk("chest", facing="west", type="right", waterlogged="false"))
+            put(13, y, z_pair + 1, blk("chest", facing="west", type="left", waterlogged="false"))
+    put(13, 1, 6, blk("chiseled_sandstone"))
+    put(13, 2, 6, blk("lantern", hanging="false", waterlogged="false"))
+    put(13, 3, 6, blk("barrel", facing="west", open="false"))
+
+    # 6. NORTH REAR WALL (z = 1, x = 2..12, y = 1..3) — SMELTING, CRAFTING / FUTURE AE2 & UTILITY
+    put(2, 1, 1, blk("blast_furnace", facing="south", lit="false"))
+    put(3, 1, 1, blk("furnace", facing="south", lit="false"))
+    put(4, 1, 1, blk("smoker", facing="south", lit="false"))
+    for x in (2, 3, 4):
+        for y in (2, 3):
+            put(x, y, 1, blk("barrel", facing="south", open="false"))
+
+    put(6, 1, 1, blk("smithing_table"))
+    put(7, 1, 1, blk("crafting_table"))
+    put(8, 1, 1, blk("barrel", facing="south", open="false"))
+    put(6, 2, 1, blk("anvil", facing="east"))
+    put(7, 2, 1, blk("ender_chest", facing="south", waterlogged="false"))
+    put(8, 2, 1, blk("stonecutter", facing="south"))
+    put(7, 3, 1, blk("lantern", hanging="true", waterlogged="false"))
+
+    for x in (10, 11, 12):
+        for y in (1, 2, 3):
+            put(x, y, 1, blk("barrel", facing="south", open="false"))
+
+    # 7. CENTER SORTING ISLAND (x = 6..8, z = 5..6) — shifted 1 block North for roomy stair landing
+    put(6, 1, 5, blk("barrel", facing="up", open="false"))
+    put(7, 1, 5, blk("crafting_table"))
+    put(8, 1, 5, blk("barrel", facing="up", open="false"))
+    for x in (6, 7, 8):
+        put(x, 1, 6, blk("smooth_sandstone_slab", type="bottom", waterlogged="false"))
+
+    # 8. BUILT-IN TWILIGHT GRAND STAIRCASE (x = 5..9, z = 11..16, climbs y = 1 -> y = 6 plaza!)
+    # Open the South vault archway & staircase ceiling cleanly
+    for x in (6, 7, 8):
+        # Clear stair flight steps with 3+ blocks of headroom at every step
+        # z=11: stair at y=1, air y=2..4 (ceiling y=5 stays intact!)
+        put(x, 1, 11, blk("smooth_sandstone_stairs", facing="south", half="bottom", shape="straight", waterlogged="false"))
+        for y in (2, 3, 4):
+            put(x, y, 11, air)
+
+        # z=12: stair at y=2, solid below, air y=3..5
+        put(x, 1, 12, blk("stone_bricks"))
+        put(x, 2, 12, blk("smooth_sandstone_stairs", facing="south", half="bottom", shape="straight", waterlogged="false"))
+        for y in (3, 4, 5):
+            put(x, y, 12, air)
+
+        # z=13..16: stair flight extending South up to plaza level (y=6)
+        for step_idx, z in enumerate((13, 14, 15, 16), start=3):
+            # step_idx = 3, 4, 5, 6
+            for y in range(0, step_idx):
+                put(x, y, z, blk("stone_bricks"))
+            put(x, step_idx, z, blk("smooth_sandstone_stairs", facing="south", half="bottom", shape="straight", waterlogged="false"))
+            for y in range(step_idx + 1, sy):
+                put(x, y, z, air)
+
+    # Stairwell side retaining walls (x = 5 and x = 9, z = 13..16, y = 0..6)
+    for z in range(13, 17):
+        for x in (5, 9):
+            for y in range(0, 7):
+                if y == 6:
+                    mat = blk("chiseled_sandstone") if z == 16 else blk("stone_bricks")
+                elif y == 5 and z == 14:
+                    mat = blk("shroomlight")
+                elif z in (13, 16):
+                    mat = blk("bricks")
+                else:
+                    mat = blk("smooth_sandstone") if (y + z) % 2 == 0 else blk("sandstone")
+                put(x, y, z, mat)
+
+    # Plaza-level safety curb & Twilight railing around the 3x4 open stairwell (z = 12..16)
+    # North edge of opening at z = 12, y = 6..7 (so players walking on the plaza never fall in!)
+    for x in range(5, 10):
+        put(x, 6, 12, blk("chiseled_sandstone") if x in (5, 9) else blk("stone_bricks"))
+    # Low stone brick wall railings at y = 7 along North (z=12) and West/East sides (x=5, 9, z=13..15)
+    for x in (6, 7, 8):
+        put(x, 7, 12, blk("stone_brick_wall", east="low", north="none", south="none", up="false", waterlogged="false", west="low"))
+    for z in (13, 14, 15):
+        put(5, 7, z, blk("stone_brick_wall", east="none", north="low", south="low", up="false", waterlogged="false", west="none"))
+        put(9, 7, z, blk("stone_brick_wall", east="none", north="low", south="low", up="false", waterlogged="false", west="none"))
+    # Four warm Twilight lantern bollards at the corners of the stairwell (y = 7)
+    for bx in (5, 9):
+        for bz in (12, 16):
+            put(bx, 7, bz, blk("lantern", hanging="false", waterlogged="false"))
+
+    return (sx, sy, sz), grid
+
+
+def grid_to_structure_nbt(
+    grid: dict[tuple[int, int, int], BlockSpec],
+    size: tuple[int, int, int] = (SIZE_X, SIZE_Y, SIZE_Z),
+) -> bytes:
     palette_map: dict[BlockSpec, int] = {}
     palette_list: list[dict[str, tuple[int, Any]]] = []
 
@@ -485,7 +695,7 @@ def grid_to_structure_nbt(grid: dict[tuple[int, int, int], BlockSpec]) -> bytes:
 
     root: dict[str, tuple[int, Any]] = {
         "DataVersion": (TAG_INT, MC_26_3_DATA_VERSION),
-        "size": (TAG_LIST, (TAG_INT, [SIZE_X, SIZE_Y, SIZE_Z])),
+        "size": (TAG_LIST, (TAG_INT, list(size))),
         "palette": (TAG_LIST, (TAG_COMPOUND, palette_list)),
         "blocks": (TAG_LIST, (TAG_COMPOUND, blocks_list)),
         "entities": (TAG_LIST, (TAG_COMPOUND, [])),
@@ -495,14 +705,16 @@ def grid_to_structure_nbt(grid: dict[tuple[int, int, int], BlockSpec]) -> bytes:
     return gzip.compress(raw_nbt, compresslevel=9)
 
 
-def main() -> None:
+def write_and_validate(
+    filename: str,
+    size: tuple[int, int, int],
+    grid: dict[tuple[int, int, int], BlockSpec],
+) -> None:
     root_dir = Path(__file__).resolve().parent.parent
-    out_main = root_dir / "schematics" / "twilight_town_storage_vault.nbt"
-    out_override = root_dir / "curseforge-pack" / "overrides" / "schematics" / "twilight_town_storage_vault.nbt"
+    out_main = root_dir / "schematics" / filename
+    out_override = root_dir / "curseforge-pack" / "overrides" / "schematics" / filename
 
-    grid = build_storage_vault()
-    gz_bytes = grid_to_structure_nbt(grid)
-
+    gz_bytes = grid_to_structure_nbt(grid, size)
     out_main.parent.mkdir(parents=True, exist_ok=True)
     out_override.parent.mkdir(parents=True, exist_ok=True)
     out_main.write_bytes(gz_bytes)
@@ -512,12 +724,16 @@ def main() -> None:
     root_name, parsed = decode_nbt_gzip(out_main.read_bytes())
     assert root_name == ""
     assert parsed["DataVersion"] == MC_26_3_DATA_VERSION
-    assert parsed["size"] == [SIZE_X, SIZE_Y, SIZE_Z]
+    assert parsed["size"] == list(size)
     assert len(parsed["blocks"]) == len(grid)
 
-    # Verify double-chest pairing, chest lid clearance, and lantern/carpet attachments
     pos_to_state = {tuple(b["pos"]): parsed["palette"][b["state"]] for b in parsed["blocks"]}
-    transparent_over_chest = {"minecraft:chest", "minecraft:lantern", "minecraft:iron_chain"}
+    transparent_over_chest = {"minecraft:air", "minecraft:chest", "minecraft:lantern", "minecraft:iron_chain"}
+
+    def is_solid(p: tuple[int, int, int]) -> bool:
+        s = pos_to_state.get(p)
+        return s is not None and s["Name"] != "minecraft:air"
+
     for (x, y, z), st in pos_to_state.items():
         name = st["Name"]
         props = st.get("Properties", {})
@@ -536,19 +752,30 @@ def main() -> None:
             assert above is None or above["Name"] in transparent_over_chest, f"Blocked ender chest at {(x,y,z)}"
         elif name == "minecraft:lantern":
             if props.get("hanging") == "true":
-                assert (x, y + 1, z) in pos_to_state, f"Floating hanging lantern at {(x,y,z)}"
+                assert is_solid((x, y + 1, z)), f"Floating hanging lantern at {(x,y,z)}"
             else:
-                assert (x, y - 1, z) in pos_to_state, f"Floating standing lantern at {(x,y,z)}"
+                assert is_solid((x, y - 1, z)), f"Floating standing lantern at {(x,y,z)}"
         elif name.endswith("_carpet") or name in ("minecraft:anvil", "minecraft:stonecutter"):
-            assert (x, y - 1, z) in pos_to_state, f"Unsupported {name} at {(x,y,z)}"
+            assert is_solid((x, y - 1, z)), f"Unsupported {name} at {(x,y,z)}"
 
-    counts = Counter(st["Name"].removeprefix("minecraft:") for st in pos_to_state.values())
-    print(f"Generated: {out_main} ({len(gz_bytes):,} bytes gzipped)")
-    print(f"Copied to: {out_override}")
-    print(f"Dimensions: {SIZE_X}x{SIZE_Y}x{SIZE_Z} | Non-air blocks: {len(grid)} | Palette states: {len(parsed['palette'])}")
+    counts = Counter(
+        st["Name"].removeprefix("minecraft:")
+        for st in pos_to_state.values()
+        if st["Name"] != "minecraft:air"
+    )
+    non_air = sum(counts.values())
+    print(f"\n=== {filename} ===")
+    print(f"Path: {out_main} ({len(gz_bytes):,} bytes gzipped)")
+    print(f"Dimensions: {size[0]}x{size[1]}x{size[2]} | Non-air blocks: {non_air} | Palette states: {len(parsed['palette'])}")
     print("Material list:")
     for item, cnt in counts.most_common():
         print(f"  {cnt:4d}x {item}")
+
+
+def main() -> None:
+    write_and_validate("twilight_town_storage_vault.nbt", (SIZE_X, SIZE_Y, SIZE_Z), build_storage_vault())
+    ug_size, ug_grid = build_underground_vault()
+    write_and_validate("twilight_town_underground_vault.nbt", ug_size, ug_grid)
 
 
 if __name__ == "__main__":
