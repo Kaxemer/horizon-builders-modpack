@@ -4,6 +4,7 @@ import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
 import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.event.KeybladeEvents;
+import com.horizonbuilders.horizoncore.event.SoulslikeWeaponEvents;
 import com.horizonbuilders.horizoncore.event.SuperWeaponEvents;
 import com.horizonbuilders.horizoncore.item.AetherCannonItem;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
@@ -13,6 +14,7 @@ import com.horizonbuilders.horizoncore.item.HoverboardItem;
 import com.horizonbuilders.horizoncore.item.HoverboardTier;
 import com.horizonbuilders.horizoncore.item.KeybladeItem;
 import com.horizonbuilders.horizoncore.item.KeybladeType;
+import com.horizonbuilders.horizoncore.item.LordSoulItem;
 import com.horizonbuilders.horizoncore.item.MasteryTomeItem;
 import com.horizonbuilders.horizoncore.item.MaterialCompassItem;
 import com.horizonbuilders.horizoncore.item.MonkeyBallItem;
@@ -21,6 +23,8 @@ import com.horizonbuilders.horizoncore.item.OrbitalStrikeCannonItem;
 import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
 import com.horizonbuilders.horizoncore.item.PearlCannonItem;
+import com.horizonbuilders.horizoncore.item.SoulslikeWeaponItem;
+import com.horizonbuilders.horizoncore.item.SoulslikeWeaponType;
 import com.horizonbuilders.horizoncore.item.TradingHallCharterItem;
 import com.horizonbuilders.horizoncore.item.WitherCannonItem;
 import com.horizonbuilders.horizoncore.world.SuperWeaponTrialEvents;
@@ -226,6 +230,46 @@ public class HorizonCoreMod {
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
     );
 
+    // Soulslike Boss Weapons & Lord Soul Catalyst (inspired by Marium's Soulslike Weaponry)
+    public static final DeferredItem<LordSoulItem> LORD_SOUL = ITEMS.registerItem(
+            "lord_soul",
+            LordSoulItem::new,
+            props -> props.stacksTo(16)
+                    .rarity(Rarity.EPIC)
+                    .fireResistant()
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+    );
+
+    public static final DeferredItem<SoulslikeWeaponItem> MOONLIGHT_GREATSWORD = ITEMS.registerItem(
+            "moonlight_greatsword",
+            props -> new SoulslikeWeaponItem(SoulslikeWeaponType.MOONLIGHT_GREATSWORD, props),
+            props -> props.rarity(Rarity.EPIC).fireResistant()
+    );
+
+    public static final DeferredItem<SoulslikeWeaponItem> CRUCIBLE_GREATSWORD = ITEMS.registerItem(
+            "crucible_greatsword",
+            props -> new SoulslikeWeaponItem(SoulslikeWeaponType.CRUCIBLE_GREATSWORD, props),
+            props -> props.rarity(Rarity.EPIC).fireResistant()
+    );
+
+    public static final DeferredItem<SoulslikeWeaponItem> BLOODLUST_KATANA = ITEMS.registerItem(
+            "bloodlust_katana",
+            props -> new SoulslikeWeaponItem(SoulslikeWeaponType.BLOODLUST_KATANA, props),
+            props -> props.rarity(Rarity.EPIC).fireResistant()
+    );
+
+    public static final DeferredItem<SoulslikeWeaponItem> DARKIN_SCYTHE = ITEMS.registerItem(
+            "darkin_scythe",
+            props -> new SoulslikeWeaponItem(SoulslikeWeaponType.DARKIN_SCYTHE, props),
+            props -> props.rarity(Rarity.EPIC).fireResistant()
+    );
+
+    public static final DeferredItem<SoulslikeWeaponItem> STORMBREAKER_HAMMER = ITEMS.registerItem(
+            "stormbreaker_hammer",
+            props -> new SoulslikeWeaponItem(SoulslikeWeaponType.STORMBREAKER_HAMMER, props),
+            props -> props.rarity(Rarity.EPIC).fireResistant()
+    );
+
     public static final DeferredHolder<EntityType<?>, EntityType<HoverboardEntity>> HOVERBOARD_ENTITY =
             ENTITIES.registerEntityType(
                     "hoverboard",
@@ -266,6 +310,12 @@ public class HorizonCoreMod {
                         output.accept(WITHER_CANNON.get());
                         output.accept(PEARL_CANNON.get());
                         output.accept(AETHER_CANNON.get());
+                        output.accept(LORD_SOUL.get());
+                        output.accept(MOONLIGHT_GREATSWORD.get());
+                        output.accept(CRUCIBLE_GREATSWORD.get());
+                        output.accept(BLOODLUST_KATANA.get());
+                        output.accept(DARKIN_SCYTHE.get());
+                        output.accept(STORMBREAKER_HAMMER.get());
                         output.accept(KINGDOM_KEY.get());
                         output.accept(OATHKEEPER.get());
                         output.accept(OBLIVION.get());
@@ -293,11 +343,12 @@ public class HorizonCoreMod {
         modEventBus.addListener(this::onAddPackFinders);
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         NeoForge.EVENT_BUS.register(new KeybladeEvents());
+        NeoForge.EVENT_BUS.register(new SoulslikeWeaponEvents());
         NeoForge.EVENT_BUS.register(new TwilightTownEvents());
         NeoForge.EVENT_BUS.register(new SuperWeaponEvents());
         NeoForge.EVENT_BUS.register(new SuperWeaponTrialEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Super Weapons + Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Super Weapons + Soulslike Boss Weapons + Twilight Town Spawn + Horizon Codex + Prospector's Ore Lens + Material Compass + Trading Hall Charter + Enchantment Mastery + Keyblades (Glide & Dual-Wield) + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {

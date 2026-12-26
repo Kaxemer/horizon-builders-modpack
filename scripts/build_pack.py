@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.13.0"
+PACK_VERSION = "1.14.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 118 verified CurseForge 26.3 NeoForge mods & libraries.
+# 119 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -60,6 +60,7 @@ MODS = [
     {"slug": "endremastered", "name": "End Remastered", "category": "Bosses & Adventure", "projectID": 404183, "fileID": 9183392, "side": "both"},
 
     # --- Weapons, Armor & Gear ---
+    {"slug": "greater-greatswords", "name": "Greater Greatswords", "category": "Weapons & Armor", "projectID": 1765479, "fileID": 9656800, "side": "both"},
     {"slug": "more-gears", "name": "More Gears", "category": "Weapons & Armor", "projectID": 1180717, "fileID": 9623371, "side": "both"},
     {"slug": "immersive-armors", "name": "Immersive Armors", "category": "Weapons & Armor", "projectID": 580681, "fileID": 9866043, "side": "both"},
     {"slug": "armor-of-the-ages", "name": "Armor of the Ages", "category": "Weapons & Armor", "projectID": 975288, "fileID": 9257820, "side": "both"},

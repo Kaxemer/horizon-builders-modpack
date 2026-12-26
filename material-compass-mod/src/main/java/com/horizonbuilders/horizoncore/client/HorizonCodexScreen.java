@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.13.0 • MC 26.3 • 119 Mods"),
+                Component.literal("v1.14.0 • MC 26.3 • 120 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -400,7 +400,7 @@ public class HorizonCodexScreen extends Screen {
         list.add(new Chapter(
                 "Welcome & Start",
                 "Welcome to Horizon Builders!",
-                "119 Mods • Minecraft 26.3 (NeoForge) • Exploration, Bosses, Building, Tech & Kingdom Hearts",
+                "120 Mods • Minecraft 26.3 (NeoForge) • Exploration, Bosses, Building, Tech & Kingdom Hearts",
                 List.of(
                         new Entry("How to Use This Codex", COLOR_CYAN, "Always Craftable: 1 Book + 1 Amethyst Shard",
                                 "Click any chapter tab on the left or type any mod, item, or mechanic into the Search box at the top-right.\n"
@@ -507,7 +507,28 @@ public class HorizonCodexScreen extends Screen {
                 )
         ));
 
-        // 5. Ore Lens & Compass
+        // 5. Soulslike Boss Weapons & Greater Greatswords
+        list.add(new Chapter(
+                "Soulslike Weapons",
+                "Soulslike Boss Weapons & Greater Greatswords",
+                "Lord Soul Boss Drops + 5 Custom Weapon-Art Relics + 20 Greater Greatswords (Crisp Vanilla Combat!)",
+                List.of(
+                        new Entry("Lord Souls (Boss Catalyst)", COLOR_GOLD, "Drops from Vanilla, Trial & Modded Bosses!",
+                                "• Defeat the Wither (1x), Ender Dragon (2x), Warden (1x), Elder Guardian (1x), Super Weapon Trial Guardians (1x), or ANY modded boss (Twilight Forest, Antarchy, World Bosses, BOMD, Mutant Monsters) to claim Lord Souls!\n"
+                                + "• Forge Lord Souls into the 5 Soulslike Boss Weapons below, or Sneak + Right-Click a spare Lord Soul to absorb it for +150 XP, +6 hearts heal, Regen II & Absorption II!"),
+                        new Entry("Moonlight Greatsword & Crucible Greatsword", COLOR_CYAN, "All 5 Weapons are Enchantable Swords (#minecraft:swords)",
+                                "• Moonlight Greatsword (Lord Soul + 3 Diamond Blocks + 2 Sea Lanterns + 2 Amethyst Blocks + Blaze Rod): 10.5 dmg. Chills foes (+2.5 magic dmg at night/End). Right-Click Moonlight Wave (6s CD): 20-block piercing arcane crescent arc (13 magic dmg + Slowness II)!\n"
+                                + "• Crucible Greatsword (Lord Soul + 2 Netherite Ingots + 2 Magma Blocks + 2 Crying Obsidian + 2 Blaze Rods): 11.5 dmg. Ignites targets & grants Fire Res. Right-Click Flame Pillar Eruption (7s CD — 3.5s in The Nether!): 7 erupting Hellfire Pillars (14 dmg + launch)!"),
+                        new Entry("Bloodlust Katana, Darkin Scythe & Stormbreaker Hammer", COLOR_SUNSET, "Bleed Hemorrhage, Soul Lifesteal & Triple Thunderbolts",
+                                "• Bloodlust Katana (Lord Soul + Netherite + 4 Redstone Blocks + 2 Echo Shards + Iron Sword): Ultra-fast 2.0 speed! Every 3rd hit triggers HEMORRHAGE (12% max HP burst + heal 1.5 hearts). Right-Click Crimson Flurry Dash: 9-block slicing shadow-crimson lunge!\n"
+                                + "• Darkin Scythe (Lord Soul + 2 Netherite + 2 Crying Obsidian + Soul Lantern + Blaze Rod): +1.5 HP lifesteal & Wither on hit. Right-Click Reaper's Whirlwind: 6.5-block pull cyclone (13 dmg + Wither II + heals 2 HP per target)!\n"
+                                + "• Mjolnir, Stormbreaker Hammer (Lord Soul + 2 Diamond Blocks + Gold Block + 2 Lightning Rods + Blaze Rod): 12.5 dmg, 25% chain lightning on hit. Right-Click Call of the Storm: 3 thunderbolts along a 16-block arc (16 AOE dmg + Speed II & Strength I)!"),
+                        new Entry("Greater Greatswords (20 Oversized Blades!)", COLOR_LILAC, "4 Upgrade Tiers • Craft & Loot Across the World",
+                                "Adds 20 oversized legendary greatswords across 4 progression tiers — discover rare blades in treasure chests, craft & upgrade them up to legendary tier, and pair them with crisp vanilla combat (no clunky stamina/HUD overhaul)!")
+                )
+        ));
+
+        // 6. Ore Lens & Compass
         list.add(new Chapter(
                 "Ore Lens & Mining",
                 "Prospector's Ore Lens, Material Compass & Mining",

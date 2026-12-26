@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SDS",
+    "ALA",
+    "DBD"
+  ],
+  "key": {
+    "S": "minecraft:sea_lantern",
+    "D": "minecraft:diamond_block",
+    "A": "minecraft:amethyst_block",
+    "L": "horizoncore:lord_soul",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "horizoncore:moonlight_greatsword",
+    "count": 1
+  }
+}

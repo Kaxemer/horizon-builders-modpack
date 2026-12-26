@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MNM",
+    "CLC",
+    "RBR"
+  ],
+  "key": {
+    "M": "minecraft:magma_block",
+    "N": "minecraft:netherite_ingot",
+    "C": "minecraft:crying_obsidian",
+    "L": "horizoncore:lord_soul",
+    "R": "minecraft:blaze_rod",
+    "B": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "horizoncore:crucible_greatsword",
+    "count": 1
+  }
+}

@@ -1,27 +1,28 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 119-mod **Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 120-mod **Soulslike Boss Weaponry, Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.13.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.14.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.13.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizon-builders-1.13.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.9.4.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizoncore-1.9.4.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.13.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/horizon-builders-1.13.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.13.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.13.0/builders-qol-datapack-1.13.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.9.4.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.14.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizon-builders-1.14.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.10.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizoncore-1.10.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.14.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/horizon-builders-1.14.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.14.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.14.0/builders-qol-datapack-1.14.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.10.0.jar`)*.
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.9.4.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.10.0.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
 | **Unique Super Weapons & 4 World Trials (1 Per World!)** | **Strictly ONE of each Super Weapon exists per world** (uncraftable — earned by conquering its Trial Boss across **Overworld, Nether & The End**! Run `/trials` to track coordinates & claim status): **Sky Spire of the Aether** *(Overworld → **Aether Nova Cannon**)*, **Obsidian Citadel of Ruin** *(The Nether → **Wither Railgun Cannon**)*, **Void Singularity Sanctum** *(The End → **Hyper-Velocity Pearl & Mob Cannon**)*, and **Orbital Command Spire** *(The End → **Orbital Strike Designator** with Nuke, classic OSC 5×5 Vertical Stab Bore & No-Grief Tactical modes)*! |
+| **Soulslike Boss Weapons & Lord Souls** | Defeat the **Wither, Ender Dragon, Warden, Elder Guardian, Trial Guardians, or ANY modded boss** to claim **Lord Souls** (Sneak + Right-Click spare souls for +150 XP & Regen II) and forge **5 oversized, fully enchantable Soulslike Boss Weapons** with passive perks & Right-Click Weapon Arts: **Moonlight Greatsword** (*20m piercing Moonlight Wave*), **Crucible Greatsword** (*7 erupting Hellfire Pillars, half CD in Nether*), **Bloodlust Katana** (*ultra-fast 3-hit Hemorrhage Bleed + 9m Crimson Flurry Dash*), **Darkin Scythe** (*Soul Siphon lifesteal + Reaper's Whirlwind pull cyclone*), and **Mjolnir, Stormbreaker Hammer** (*chain lightning + Call of the Storm triple thunderbolt slam*)! |
 | **Twilight Town Safe-Zone Spawn, Trading Hall & Max Enchanting** | Automatically searches for a **guaranteed sunny, temperate, snow-free Overworld biome** on every new world (no more arctic/frozen spawns!) and constructs a warm, **100% mob-proof** Kingdom Hearts–inspired **Twilight Town** protected by an automatic **Sanctuary Ward** (blocks all hostile spawns including roofs & Phantoms, defuses Creepers, and repels any hostile mob crossing the perimeter!): features the soaring **Station Heights Clock Tower** (4 glowing clock faces, spiral stairs & sunset balcony chest with a Paopu Fruit), **Moogle Synthesis & Smithy Shop** (Day-1 workstations + starter supply barrel), **"The Usual Spot" Bakery & Inn** (beds to set spawn + hearth), the themed **Twilight Market Trading Hall** (8 mob-proof stalls with striped wool canopies, workstations, 2 persistent starter villagers, central Emerald Pedestal for Trading Post, Village Bell & trade barrel), **Yen Sid's Arcane Enchanting Pavilion** (full **Max Level 30 Enchanting Table** surrounded by 28 Bookshelves, Lapis/Books/XP-bottle supply barrel, Anvil, Grindstone & Lectern), **The Sandlot Struggle Arena**, and a lantern-lit **Central Plaza & Fountain**! Also includes `/twilighttown locate`, `/twilighttown ward`, and `/twilighttown build` (OP). |
-| **Horizon Builders Codex (16 Chapters + Deep Mod Guides!)** | Illustrated, **searchable in-game guide book** (`horizoncore:horizon_codex`) automatically granted to every new player on first join (and craftable anytime with **1 Book + 1 Amethyst Shard**, or `/horizoncodex`). Features **16 scrollable chapters + live keyword search**, including full **step-by-step walkthroughs** for **Applied Energistics 2 (AE2)**, **Mekanism (2×–5× ore processing, Digital Miner, Fission, MekaSuit & Fusion)**, **Powah! & Covalence (ProjectE/EX)**, and **Occultism & Forbidden & Arcanus (Hephaestus Forge / Eternal Stellas)**, plus Twilight Town, Super Weapon Trials, Simple Schematics, Keyblades & all **119 mods**! |
+| **Horizon Builders Codex (17 Chapters + Deep Mod Guides!)** | Illustrated, **searchable in-game guide book** (`horizoncore:horizon_codex`) automatically granted to every new player on first join (and craftable anytime with **1 Book + 1 Amethyst Shard**, or `/horizoncodex`). Features **17 scrollable chapters + live keyword search**, including full **step-by-step walkthroughs** for **Applied Energistics 2 (AE2)**, **Mekanism (2×–5× ore processing, Digital Miner, Fission, MekaSuit & Fusion)**, **Powah! & Covalence (ProjectE/EX)**, and **Occultism & Forbidden & Arcanus (Hephaestus Forge / Eternal Stellas)**, plus Soulslike Weapons, Twilight Town, Super Weapon Trials, Simple Schematics, Keyblades & all **120 mods**! |
 | **Prospector's Ore Lens** | Companion to the Material Compass (Spyglass + 4 Gold Ingots + 2 Amethyst Shards + 2 Glowstone Dust). **Right-Click** to pulse a resonant 24-block scan that **highlights nearby vanilla & modded ores directly through walls** with color-coded 3D glowing outlines (12s duration, auto-clears blocks the moment you mine them). Defaults to **All Ores** (`#c:ores` + modded ore IDs); **Sneak + Right-Click any block** to lock onto that exact block/ore family, or **Sneak + Right-Click air** to cycle 11 presets! |
 | **Kingdom Hearts Keyblades, Glide & Dual-Wield** | 4 craftable, enchantable Keyblades with Right-Click KH Magic skills, **KH Glide / Superglide** (hold **Space** mid-air to glide smoothly with zero fall damage & light trails — **Oathkeeper** has *KH Glide*, **Ultima Weapon** has *Superglide*, and dual-wielding upgrades to *Twilight Superglide*), plus **Oathkeeper + Oblivion Dual-Wield ("Two Become One")**: passive **Synch Blade Aura** (Speed/Haste/Jump Boost I), melee **Synch Blade Twin-Slash** (+4 bonus magic dmg + ignite + Weakness), Right-Click **`★ Twilight Finale ★`** (12-block warp dash + dual cross-slashes + 3 fanning Light-Dark Firaga bolts), and **Sneak + Right-Click `★ Final Form: Keyblade Storm ★`** (5-second 4-arm orbiting Light & Dark Keyblade vortex)! |
 | **Super Monkey Balls & Golden Banana** | 4 craftable translucent 3D rolling spheres straight out of **Super Monkey Ball** (**AiAi's Red**, **MeeMee's Pink**, **Baby's Sky-Blue**, and **GonGon's Green**) with running-inside-the-ball rider animation, inertia & downhill slope momentum, elastic ground & wall bouncing with squash-and-stretch, water buoyancy, zero fall damage, **Ctrl+W Spin Dash**, high-speed **Monkey Bowling** mob knockback, and craftable **Golden Bananas** for instant **`★ BANANA TURBO ★`** speed surges! |
@@ -35,7 +36,7 @@ Direct one-click downloads for **`v1.13.0`** (Minecraft **26.3** • NeoForge **
 
 ---
 
-## Complete Mod List (119 Mods)
+## Complete Mod List (120 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -65,10 +66,11 @@ Direct one-click downloads for **`v1.13.0`** (Minecraft **26.3** • NeoForge **
 | [End Remastered](https://www.curseforge.com/minecraft/mc-mods/endremastered) | Both | Replaces standard Eyes of Ender with 12 unique Eyes found across dungeons, bosses, and structures for a true adventure quest to the End. |
 
 ### Weapons, Armor & Gear
-*(Also includes **Kingdom Hearts Keyblades — Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon** — in **Horizon Pack Core** above! Crisp vanilla combat — Better Combat & Silent Gear removed.)*
+*(Also includes **Soulslike Boss Weapons + Lord Souls** and **Kingdom Hearts Keyblades — Kingdom Key, Oathkeeper, Oblivion & Ultima Weapon** — in **Horizon Pack Core** above! Crisp vanilla combat — Better Combat & Silent Gear removed.)*
 
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Greater Greatswords](https://www.curseforge.com/minecraft/mc-mods/greater-greatswords) | Both | Adds **20 oversized legendary greatswords** across 4 progression tiers — each with unique styles and abilities, craftable/upgradeable and discoverable in treasure chests with crisp vanilla combat. |
 | [More Gears](https://www.curseforge.com/minecraft/mc-mods/more-gears) | Both | Adds Bronze, Steel, Ruby, Echoite (Deep Dark), Titanium, and unbreakable Enderite armor, tools, weapons, bows, crossbows, Enderite Trident, and unbreakable Enderite Elytra. |
 | [Immersive Armors](https://www.curseforge.com/minecraft/mc-mods/immersive-armors) | Both | Adds iconic craftable armor sets with unique abilities and perks (Steampunk, Warrior, Heavy, Robe, Slime, Divine, Prismarine, Wither, Bone, and Wooden). |
 | [Armor of the Ages](https://www.curseforge.com/minecraft/mc-mods/armor-of-the-ages) | Both | Equip richly detailed 3D animated historical armor sets (Japanese Samurai, Medieval, Mayan, and more) with configurable set effects. |

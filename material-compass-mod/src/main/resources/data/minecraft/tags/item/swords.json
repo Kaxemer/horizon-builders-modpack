@@ -4,6 +4,11 @@
     "horizoncore:kingdom_key",
     "horizoncore:oathkeeper",
     "horizoncore:oblivion",
-    "horizoncore:ultima_weapon"
+    "horizoncore:ultima_weapon",
+    "horizoncore:moonlight_greatsword",
+    "horizoncore:crucible_greatsword",
+    "horizoncore:bloodlust_katana",
+    "horizoncore:darkin_scythe",
+    "horizoncore:stormbreaker_hammer"
   ]
 }
