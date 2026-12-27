@@ -157,16 +157,23 @@ def build_sakura_estate() -> dict[tuple[int, int, int], BlockSpec]:
             if on_rim:
                 mat = blk("mossy_stone_bricks") if (x + z) % 4 == 0 else blk("stone_bricks")
             elif 15 <= x <= 17 and 15 <= z <= 28:
-                # Grand South-to-Cabin Zen Stone Walkway
+                # Grand South-to-Cabin Zen Stone Walkway (non-falling stone over underground Alchemy Sanctum!)
                 if x == 16 and z % 2 == 0:
                     mat = blk("chiseled_stone_bricks")
                 elif (x + z) % 2 == 0:
                     mat = blk("stone_bricks")
+                elif 15 <= z <= 21:
+                    mat = blk("polished_andesite")
                 else:
                     mat = blk("gravel")
             elif z == 16 and 1 <= x <= 31:
                 # East-West estate promenade connecting Zen Garden, Cabin Front & Livestock Pens
-                mat = blk("stone_bricks") if x % 2 == 0 else blk("gravel")
+                if x % 2 == 0:
+                    mat = blk("stone_bricks")
+                elif 12 <= x <= 20:
+                    mat = blk("polished_andesite")
+                else:
+                    mat = blk("gravel")
             elif 3 <= x <= 29 and 2 <= z <= 14:
                 # Cabin basement ceiling opening (filled/managed in Section 2 & 3)
                 continue
@@ -318,6 +325,78 @@ def build_sakura_estate() -> dict[tuple[int, int, int], BlockSpec]:
     put(24, 1, 13, blk("crafting_table"))
     put(26, 1, 13, blk("chest", facing="north", type="left", waterlogged="false"))
     put(27, 1, 13, blk("chest", facing="north", type="right", waterlogged="false"))
+
+    # --- 2C. SOUTH BASEMENT: COVALENCE (ProjectE + ProjectEX) ALCHEMY SANCTUM ---
+    #     Footprint: x = 12..20, z = 14..21, y = 0..4 (4 blocks clear height under Zen Walkway!)
+    #     3 steps from both Storage Vault (West) & AE2/Mekanism Tech Bay (East)!
+    # Open 3-wide x 4-tall South Archway from Basement Arrival Hall at z = 14, x = 15..17
+    for ax in (15, 16, 17):
+        for ay in range(1, 5):
+            clear(ax, ay, 14)
+    put(16, 4, 14, blk("lantern", hanging="true", waterlogged="false"))
+
+    # Sanctum Floor (y = 0) with inlaid Amethyst & Polished Deepslate Transmutation Circle!
+    for x in range(12, 21):
+        for z in range(15, 22):
+            on_wall = x in (12, 20) or z == 21
+            dist = abs(x - 16) + abs(z - 17)
+            if on_wall:
+                mat = blk("deepslate_tiles")
+            elif (x, z) == (16, 17):
+                mat = blk("gold_block")
+            elif dist == 2:
+                mat = blk("amethyst_block")
+            elif dist == 1:
+                mat = blk("glowstone") if (x == 16 or z == 17) else blk("polished_deepslate")
+            else:
+                mat = blk("polished_deepslate") if (x + z) % 2 == 0 else blk("deepslate_tiles")
+            put(x, 0, z, mat)
+    # Purple Alchemical Carpet Ring over the glowing heart around Center Altar (16, 1, 17)
+    for cx, cz in ((15, 17), (17, 17), (16, 16), (16, 18)):
+        put(cx, 1, cz, blk("purple_carpet"))
+
+    # Sealed Sanctum Outer Walls (x = 12, 20; z = 21; y = 1..4) — y = 5 surface stays untouched!
+    for y in range(1, 5):
+        for x in range(12, 21):
+            if x in (12, 16, 20):
+                mat = blk("dark_oak_log", axis="y")
+            elif y == 1:
+                mat = blk("deepslate_tiles")
+            elif y == 2 and x in (14, 18):
+                mat = blk("amethyst_block")
+            else:
+                mat = blk("calcite")
+            put(x, y, 21, mat)
+        for z in range(15, 21):
+            for x in (12, 20):
+                if z in (15, 18):
+                    mat = blk("dark_oak_log", axis="y")
+                elif y == 1:
+                    mat = blk("deepslate_tiles")
+                elif y == 2 and z in (16, 20):
+                    mat = blk("amethyst_block")
+                else:
+                    mat = blk("calcite")
+                put(x, y, z, mat)
+
+    # Center Transmutation Table / Personal EMC Link Altar at (16, 1, 17)
+    put(16, 1, 17, blk("chiseled_stone_bricks"))  # Place Transmutation Table or Personal EMC Link here!
+
+    # 6 Marked Power Flower / Energy Collector + Relay Bays (3 West x=13, 3 East x=19 at z=16, 18, 20)
+    # Each bay has permanent Light Level 15 Glowstone directly overhead at y = 4 for max 24/7 EMC!
+    for px in (13, 19):
+        for pz in (16, 18, 20):
+            put(px, 1, pz, blk("chiseled_stone_bricks"))  # Place Collector/Relay or Compact Power Flower here!
+            put(px, 4, pz, blk("glowstone"))              # Permanent Light 15 directly over Collector!
+
+    # South Energy Condenser & Alchemical Matter Crafting Wall (x = 14..18, z = 20)
+    put(14, 1, 20, blk("gold_block"))  # Swap/place Energy Condenser Mk I/II or EMC Link #1!
+    put(18, 1, 20, blk("gold_block"))  # Swap/place Energy Condenser Mk I/II or EMC Link #2!
+    put(16, 1, 20, blk("crafting_table"))
+    for bx in (15, 17):
+        put(bx, 1, 20, blk("barrel", facing="north", open="false"))  # Klein Stars, Matter & Alchemical Fuel!
+        put(bx, 2, 20, blk("barrel", facing="north", open="false"))
+        put(bx, 3, 20, blk("lantern", hanging="false", waterlogged="false"))
 
     # ==================================================================
     # 3. CABIN GROUND FLOOR (1F: Floor y = 6, Walls y = 7..10)
@@ -982,13 +1061,30 @@ def validate_estate(grid: dict[tuple[int, int, int], BlockSpec]) -> None:
         assert len(seen) == 20, f"{label} pen expected 5x4=20 interior tiles, got {len(seen)}"
     print("Verified all 4 livestock pens (Cows, Sheep, Pigs, Chickens) are 100% enclosed (5x4 each)!")
 
-    # 4. Verify zero basement blocks below y = 4 under South Grounds (z >= 16)
+    # 4. Verify zero basement blocks below y = 4 under South Grounds outside the Alchemy Sanctum (x=12..20, z=15..21)
     for (x, y, z) in grid:
         if z >= 16:
-            assert y >= 4, f"Unexpected deep block under South grounds at {(x, y, z)}"
-    print("Verified zero basement excavation under South Zen Garden & Farmstead!")
+            in_sanctum = (12 <= x <= 20) and (15 <= z <= 21)
+            if not in_sanctum:
+                assert y >= 4, f"Unexpected deep block under South grounds at {(x, y, z)}"
+    print("Verified zero basement excavation outside Cabin & Covalence Alchemy Sanctum!")
 
-    # 5. Verify Deepslate Waystone (lower + upper halves + clear warp-in landing tile!)
+    # 5. Verify zero falling blocks (gravel/sand) over air anywhere in the estate!
+    for (x, y, z), (bname, _) in grid.items():
+        if bname in ("minecraft:gravel", "minecraft:sand") and y > 0:
+            # Ground-level blocks at y=5 over natural earth (outside underground chambers) are fine;
+            # anything above an excavated underground chamber MUST have support at y-1!
+            over_cabin_basement = (3 <= x <= 29) and (2 <= z <= 14)
+            over_alchemy_sanctum = (12 <= x <= 20) and (15 <= z <= 21)
+            if (over_cabin_basement or over_alchemy_sanctum) and y == 5:
+                assert (x, y - 1, z) in grid, f"Gravity block {bname} at {(x, y, z)} would fall into basement!"
+    # Verify Covalence Alchemy Sanctum entrance archway is clear & walkable
+    for ax in (15, 16, 17):
+        for ay in (1, 2, 3):
+            assert (ax, ay, 14) not in grid, f"Alchemy Sanctum archway blocked at {(ax, ay, 14)}"
+    print("Verified Covalence Alchemy Sanctum archway clear & zero unsupported gravity blocks!")
+
+    # 6. Verify Deepslate Waystone (lower + upper halves + clear warp-in landing tile!)
     ws_low = grid[(13, 6, 25)]
     ws_top = grid[(13, 7, 25)]
     assert ws_low[0] == "waystones:deepslate_waystone" and dict(ws_low[1])["half"] == "lower"
