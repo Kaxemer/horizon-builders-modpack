@@ -70,6 +70,10 @@ def build_sakura_estate() -> dict[tuple[int, int, int], BlockSpec]:
         assert 0 <= x < SIZE_X and 0 <= y < SIZE_Y and 0 <= z < SIZE_Z, (x, y, z)
         grid[(x, y, z)] = spec
 
+    def mod_blk(full_id: str, **props: str) -> BlockSpec:
+        assert ":" in full_id, f"Expected namespaced block id, got {full_id}"
+        return (full_id, tuple(sorted(props.items())))
+
     def clear(x: int, y: int, z: int) -> None:
         grid.pop((x, y, z), None)
 
@@ -805,6 +809,38 @@ def build_sakura_estate() -> dict[tuple[int, int, int], BlockSpec]:
     put(8, 6, 26, blk("barrel", facing="up", open="false"))
     put(6, 6, 26, blk("lantern", hanging="false", waterlogged="false"))
 
+    # --- 7D. Sakura Waystone Shrine (x = 13..14, z = 24..26) ---
+    # Sits right inside the Grand Torii Gate off the main Zen Walkway with clear warp-in landing!
+    for wx in (13, 14):
+        for wz in (24, 25, 26):
+            put(wx, 5, wz, blk("chiseled_stone_bricks") if (wx, wz) == (13, 25) else blk("polished_deepslate"))
+    put(
+        13, 6, 25,
+        mod_blk(
+            "waystones:deepslate_waystone",
+            facing="east",
+            half="lower",
+            origin="player",
+            seen="false",
+            waterlogged="false",
+        ),
+    )
+    put(
+        13, 7, 25,
+        mod_blk(
+            "waystones:deepslate_waystone",
+            facing="east",
+            half="upper",
+            origin="player",
+            seen="false",
+            waterlogged="false",
+        ),
+    )
+    # Flanking Zen stone lantern posts framing the Waystone
+    for wz in (24, 26):
+        put(13, 6, wz, blk("stone_brick_wall"))
+        put(13, 7, wz, blk("lantern", hanging="false", waterlogged="false"))
+
     # ==================================================================
     # 8. SOUTH-EAST GROUNDS (x = 18..31, z = 17..27):
     #    4 ENCLOSED MOB-PROOF SAKURA LIVESTOCK PENS (Cows, Sheep, Pigs, Chickens)
@@ -951,6 +987,14 @@ def validate_estate(grid: dict[tuple[int, int, int], BlockSpec]) -> None:
         if z >= 16:
             assert y >= 4, f"Unexpected deep block under South grounds at {(x, y, z)}"
     print("Verified zero basement excavation under South Zen Garden & Farmstead!")
+
+    # 5. Verify Deepslate Waystone (lower + upper halves + clear warp-in landing tile!)
+    ws_low = grid[(13, 6, 25)]
+    ws_top = grid[(13, 7, 25)]
+    assert ws_low[0] == "waystones:deepslate_waystone" and dict(ws_low[1])["half"] == "lower"
+    assert ws_top[0] == "waystones:deepslate_waystone" and dict(ws_top[1])["half"] == "upper"
+    assert (14, 6, 25) not in grid and (14, 7, 25) not in grid, "Waystone front landing tile blocked!"
+    print("Verified waystones:deepslate_waystone at (13, 6..7, 25) with clear landing pad!")
 
 
 def main() -> None:
