@@ -1,10 +1,12 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.14.1`), a 120-mod Soulslike Boss Weaponry, Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.14.2`), a 120-mod Soulslike Boss Weaponry, Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+
+> **Keybinds:** Horizon Builders ships a pre-audited **conflict-free keybind preset** (`config/horizon-keybinds.json`, auto-applied once by `Horizon Pack Core` without touching your video/audio settings). See [`KEYBINDS.md`](./KEYBINDS.md) for the full keybind reference and use `/horizonkeys audit` or `/horizonkeys apply` in-game anytime.
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.10.0.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.10.1.jar`)
 
 ### Soulslike Boss Weapons & Lord Souls (Inspired by Marium's Soulslike Weaponry!)
 Defeat the **Wither** (`1×`), **Ender Dragon** (`2×`), **Warden** (`1×`), **Elder Guardian** (`1×`), **Super Weapon Trial Guardians** (`1×`), or **any modded boss** (*Twilight Forest, Antarchy, World Bosses, Bosses of Mass Destruction, Mutant Monsters*) to claim **Lord Souls** *(Sneak + Right-Click a spare Lord Soul to absorb it for +150 XP & Regeneration II)* and forge **5 oversized, fire-resistant, fully enchantable (`#minecraft:swords`) Boss Weapons** with crisp vanilla combat & Right-Click Weapon Arts:
@@ -156,6 +158,6 @@ Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing su
 - **Enchanting & Additional Enchantments**: **Max-Level Enchantment Visualizer & Mastery Tome** (custom gold `[MAX]` badges, fanfare & +1 level upgrade tomes), **Easy Anvils** (no "Too Expensive!" cap, stored items, iron-block anvil repair), Enchanting Infuser (pick exact enchants for XP with zero RNG!), Easy Magic (reroll & keep items in table), Dis-Enchanting Table (strip enchants onto books), Enchantment Descriptions, and Expanded Enchantments (Lifesteal, Auto-Smelt, Tank, Elytra upgrades, XP boosts, boss books).
 - **Armor & Elytra Trims**: Elytra Trims, Stackable Trims, Stackable Elytra Trims, Distracting Trims, Armor Trim Template (design custom trims in-game!).
 - **Transportation**: **Super Monkey Balls & Golden Banana** (custom), **Extreme Gear Hoverboards** (custom), Paragliders (BotW gliding), Waystones, Mekanism Jetpacks & Free Runners.
-- **Schematics & Building**: **Simple Schematics** (load `.litematic` / `.schem` / `.nbt` / `.schematic` blueprints, holographic preview with `V`/`G`, Creative paste + undo, and a **Survival Schematic Printer** building block-by-block from your chests!), Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
+- **Schematics & Building**: **Simple Schematics** (load `.litematic` / `.schem` / `.nbt` / `.schematic` blueprints, holographic preview with `Home`/`End`, Creative paste + undo, and a **Survival Schematic Printer** building block-by-block from your chests!), Macaw's Suite (Roofs, Furniture, Doors, Windows, Bridges, Fences & Walls), Rechiseled + Fusion Connected Textures, Chisels & Bits, Building Wands 3.3 (with survival Blueprints), Effortless Building.
 - **Death Recovery, Storage & QoL**: Gravestone Mod (engraved tombstones + death Obituary with coordinates), Ore Vein Miner, FallingTree, Sophisticated Backpacks (Curios back slot) & Storage, Storage Drawers, JEI, Jade, **Inventory Sorter** (Middle-Click any inventory, chest, or modded container to sort), Mouse Tweaks, Crafting Tweaks, Inventory Essentials, AppleSkin, Carry On, Simple Voice Chat.
 - **Performance**: Sodium, Iris Shaders, Lithium, FerriteCore, Entity Culling.

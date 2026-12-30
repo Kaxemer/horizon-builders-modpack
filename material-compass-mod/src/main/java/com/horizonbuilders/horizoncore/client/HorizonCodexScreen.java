@@ -405,14 +405,19 @@ public class HorizonCodexScreen extends Screen {
                         new Entry("How to Use This Codex", COLOR_CYAN, "Always Craftable: 1 Book + 1 Amethyst Shard",
                                 "Click any chapter tab on the left or type any mod, item, or mechanic into the Search box at the top-right.\n"
                                 + "This pack blends epic bosses, Kingdom Hearts Keyblades, Super Monkey Balls, Extreme Gear Hoverboards, schematics & building tools, ProjectE (Covalence), Mekanism, AE2, cooking & fishing, and cozy multiplayer."),
-                        new Entry("Essential Keybinds & Controls", COLOR_GOLD, "Customize anytime in Options -> Controls",
-                                "• V — Open Simple Schematics browser / settings\n"
-                                + "• G — Switch Simple Schematics placement tool (Move/Rotate/Mirror)\n"
-                                + "• M / J — Xaero's World Map / Waypoints (shared server map sync!)\n"
-                                + "• B — Open Curios-equipped Sophisticated Backpack\n"
-                                + "• Hold Sneak + Mine Ore — Ore Vein Miner (mines whole vein)\n"
-                                + "• Hold Space Mid-Air (Oathkeeper / Ultima / Dual-Wield) — KH Glide!\n"
-                                + "• Shift + Right-Click (empty hands) — Carry On chests & mobs"),
+                        new Entry("Essential Keybinds & Controls", COLOR_GOLD, "Conflict-Free Preset Auto-Applied • /horizonkeys audit | apply",
+                                "• M / J / N / Z / Y — Xaero's World Map / Waypoints / New Waypoint / Enlarge / Minimap Settings\n"
+                                + "• ' / ; — Open Parties & Claims Menu / Party Screen\n"
+                                + "• B / U / 0 — Open Sophisticated Backpack / Backpack Block Interaction / Open Curios\n"
+                                + "• V / F6 / F7 / F10 — Simple Voice Chat Menu / Mute / Disable / Hide Icons\n"
+                                + "• Home / End / Arrows — Simple Schematics Menu / Preview Tool / Step & Issues\n"
+                                + "• ` / Insert / - / Delete — Effortless Building Radial / Modifiers / Undo / Redo\n"
+                                + "• , / . / Num* / Num- — Building Wands Menu (all settings!) / Mode / Rotate / Undo\n"
+                                + "• K / C / I / F8 / F9 / F12 — Skill Tree / Cycle Trades / Shaders / Toggle / Reload / AntOS\n"
+                                + "• H / O / G / R / X / PgUp / PgDn / Backspace — Covalence Hub / Transmutation Tablet / Mode / Projectile / Boots / Charge / Extra / Helmet\n"
+                                + "• \\ / = / Num6 / Num7 / Num8 — Mekanism Module Tweaker / Item Mode / Chest / Feet / HUD\n"
+                                + "• Middle-Click (GUI) — Inventory Sorter (Alt+Middle-Click in Sophisticated Storage) | R / U / A (GUI) — JEI | G (GUI) — GuideME (Alt+G Covalence Guide)\n"
+                                + "• Hold Sneak + Mine Ore — Ore Vein Miner | Hold Space Mid-Air (Oathkeeper/Ultima) — KH Glide | Shift+Right-Click empty hands — Carry On"),
                         new Entry("Day 1 Quick-Start Checklist", COLOR_LILAC, "Start right in Twilight Town!",
                                 "1. Explore Twilight Town's Moogle Smithy & Usual Spot Inn — grab starter supplies from the barrel and set your spawn in a bed.\n"
                                 + "2. Climb the iconic Clock Tower to the sunset perch for a hidden welcome chest (including a Paopu Fruit!).\n"
@@ -555,9 +560,9 @@ public class HorizonCodexScreen extends Screen {
                 "Simple Schematics & Master Builder's Toolkit",
                 "Load .litematic / .schem / .nbt Blueprints & Build Faster in Survival or Creative",
                 List.of(
-                        new Entry("Simple Schematics (NEW!)", COLOR_CYAN, "Keys: [V] Browser / Settings • [G] Move / Rotate / Mirror",
+                        new Entry("Simple Schematics (NEW!)", COLOR_CYAN, "Keys: [Home] Browser / Settings • [End] Move / Rotate / Mirror",
                                 "• Supports Litematica (.litematic v1-v7), WorldEdit/Sponge (.schem), Vanilla (.nbt), and legacy (.schematic) files — including modded blocks!\n"
-                                + "• Drop schematic files into your schematics/ folder, press V to pick one, and position the holographic in-world preview using G + Ctrl-Scroll.\n"
+                                + "• Drop schematic files into your schematics/ folder, press Home to pick one, and position the holographic in-world preview using End + Ctrl-Scroll (Up/Down to step, Left/Right for issues).\n"
                                 + "• Survival Schematic Printer (4 Iron + 4 Redstone + Crafting Table): Bind a schematic and let it build block-by-block from nearby chests & your inventory with a full Materials List!\n"
                                 + "• Creative Mode: Paste whole builds instantly with 10-step Undo."),
                         new Entry("Building Wands & Effortless Building", COLOR_GOLD, "Fast Survival Construction",

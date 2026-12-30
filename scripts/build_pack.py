@@ -17,7 +17,7 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.14.1"
+PACK_VERSION = "1.14.2"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
@@ -216,7 +216,7 @@ def build_modlist_html(mod_jar_name: str) -> str:
         "Kingdom Hearts Keyblades (Glide/Superglide &amp; Oathkeeper+Oblivion Dual-Wield) + "
         "Super Monkey Balls &amp; Golden Banana + Max-Level Enchantment Visualizer &amp; Mastery Tome + "
         "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + "
-        "Builder's QoL Recipes</li>"
+        "Conflict-Free Keybind Preset Manager (/horizonkeys) + Builder's QoL Recipes</li>"
     )
     return "<ul>\n" + "\n".join(items) + "\n</ul>\n"
 
@@ -307,7 +307,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    for doc_name in ("SERVER_SETUP.md", "MODPACK_GUIDE.md"):
+    for doc_name in ("SERVER_SETUP.md", "MODPACK_GUIDE.md", "KEYBINDS.md"):
         src_doc = ROOT / doc_name
         if src_doc.exists():
             shutil.copy2(src_doc, server_dir / doc_name)

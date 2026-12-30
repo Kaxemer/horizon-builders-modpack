@@ -40,6 +40,9 @@ public final class HorizonConfig {
     public static final ModConfigSpec.DoubleValue SUPER_WEAPONS_COOLDOWN_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue SUPER_WEAPONS_DAMAGE_MULTIPLIER;
 
+    // --- Keybind Preset ---
+    public static final ModConfigSpec.BooleanValue AUTO_APPLY_KEYBIND_PRESET;
+
     public static final ModConfigSpec SPEC;
 
     static {
@@ -147,6 +150,12 @@ public final class HorizonConfig {
         SUPER_WEAPONS_DAMAGE_MULTIPLIER = BUILDER
                 .comment("Global damage multiplier for all Super Weapons.")
                 .defineInRange("damageMultiplier", 1.0, 0.25, 3.0);
+
+        BUILDER.pop().push("keybinds");
+
+        AUTO_APPLY_KEYBIND_PRESET = BUILDER
+                .comment("Automatically apply the Horizon Builders conflict-free keybind preset once per presetVersion (preserves video/audio settings and later manual rebinds).")
+                .define("autoApplyKeybindPreset", true);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

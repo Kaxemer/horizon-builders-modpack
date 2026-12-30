@@ -71,3 +71,7 @@
 	# Global damage multiplier for all Super Weapons.
 	# Default: 1.0 | Range: 0.25 ~ 3.0
 	damageMultiplier = 1.0
+
+[keybinds]
+	# Automatically apply the Horizon Builders conflict-free keybind preset once per presetVersion (preserves video/audio settings and later manual rebinds).
+	autoApplyKeybindPreset = true

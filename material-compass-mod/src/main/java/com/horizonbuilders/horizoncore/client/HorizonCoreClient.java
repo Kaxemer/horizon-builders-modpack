@@ -32,6 +32,7 @@ public class HorizonCoreClient {
         modEventBus.addListener(hoverboardRiderClient::onRegisterRenderStateModifiers);
         modEventBus.addListener(monkeyBallRiderClient::onRegisterRenderStateModifiers);
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(new KeybindPresetManager());
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryClient());
         NeoForge.EVENT_BUS.register(hoverboardRiderClient);
         NeoForge.EVENT_BUS.register(monkeyBallRiderClient);
@@ -45,6 +46,7 @@ public class HorizonCoreClient {
 
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Pre event) {
+        KeybindPresetManager.checkAndApplyOnStartup();
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player != null) {
