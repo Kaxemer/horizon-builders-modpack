@@ -17,12 +17,12 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.15.0"
+PACK_VERSION = "1.15.1"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
 
-# 119 verified CurseForge 26.3 NeoForge mods & libraries.
+# 120 verified CurseForge 26.3 NeoForge mods & libraries.
 # side: "both" | "client" | "server"
 MODS = [
     # --- Exploration & Worldgen ---
@@ -84,8 +84,9 @@ MODS = [
     {"slug": "puffish-attributes", "name": "Pufferfish's Attributes", "category": "Libraries", "projectID": 991341, "fileID": 9780069, "side": "both"},
     {"slug": "stronger-skill-tree-for-pufferfishs-skills", "name": "Stronger Skill Tree (Pufferfish's Skills)", "category": "Tech & Progression", "projectID": 1262113, "fileID": 9255134, "side": "both"},
 
-    # --- Teams, Parties & Chunk Claims ---
+    # --- Teams, Parties, Claims & Instanced Loot ---
     {"slug": "open-parties-and-claims", "name": "Open Parties and Claims", "category": "Multiplayer & Teams", "projectID": 636608, "fileID": 9927861, "side": "both"},
+    {"slug": "lootr", "name": "Lootr", "category": "Multiplayer & Teams", "projectID": 361276, "fileID": 8987243, "side": "both"},
 
     # --- Villager Trading ---
     {"slug": "easy-villagers", "name": "Easy Villagers", "category": "Villager Trading", "projectID": 400514, "fileID": 9289518, "side": "both"},

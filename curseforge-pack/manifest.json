@@ -11,7 +11,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Horizon Builders",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "author": "Horizon Builders Team",
   "overrides": "overrides",
   "files": [
@@ -273,6 +273,11 @@
     {
       "projectID": 636608,
       "fileID": 9927861,
+      "required": true
+    },
+    {
+      "projectID": 361276,
+      "fileID": 8987243,
       "required": true
     },
     {

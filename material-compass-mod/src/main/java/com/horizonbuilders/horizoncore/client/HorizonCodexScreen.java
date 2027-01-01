@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.15.0 • MC 26.3 • 120 Mods"),
+                Component.literal("v1.15.1 • MC 26.3 • 121 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -400,7 +400,7 @@ public class HorizonCodexScreen extends Screen {
         list.add(new Chapter(
                 "Welcome & Start",
                 "Welcome to Horizon Builders!",
-                "120 Mods • Minecraft 26.3 (NeoForge) • Exploration, Bosses, Building, Tech & Kingdom Hearts",
+                "121 Mods • Minecraft 26.3 (NeoForge) • Exploration, Bosses, Building, Tech & Kingdom Hearts",
                 List.of(
                         new Entry("How to Use This Codex", COLOR_CYAN, "Always Craftable: 1 Book + 1 Amethyst Shard",
                                 "Click any chapter tab on the left or type any mod, item, or mechanic into the Search box at the top-right.\n"
@@ -890,8 +890,9 @@ public class HorizonCodexScreen extends Screen {
                                 "• JEI: Search every item, recipe & Mekanism/AE2 machine.\n"
                                 + "• Jade: Top-center HUD tooltip showing blocks, crops, machines, EMC & mobs.\n"
                                 + "• Inventory Sorter (Middle-Click any inventory, chest, or modded container to sort cleanly!), Carry On (Sneak+Right-Click empty hands to pick up chests/mobs), Mouse Tweaks, Crafting Tweaks, Inventory Essentials & AppleSkin."),
-                        new Entry("Multiplayer: Teams, Shared Map & Voice Chat", COLOR_LILAC, "Built for Playing With Friends",
-                                "• Open Parties and Claims: Create/join teams (/openpac-parties), ally friends, and claim chunks directly on Xaero's World Map.\n"
+                        new Entry("Multiplayer: Lootr, Teams, Shared Map & Voice Chat", COLOR_LILAC, "Built for Playing With Friends",
+                                "• Lootr: Every dungeon, structure, village, End City & modded loot chest/barrel is instanced per player — nobody ever misses out on loot!\n"
+                                + "• Open Parties and Claims: Create/join teams (/openpac-parties), ally friends, and claim chunks directly on Xaero's World Map.\n"
                                 + "• Unified Xaero Worldmap: Automatically shares explored map regions across everyone on the server!\n"
                                 + "• Simple Voice Chat: In-game proximity voice chat & groups (UDP port 24454).")
                 )

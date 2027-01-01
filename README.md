@@ -1,23 +1,23 @@
 # Horizon Builders — Minecraft 26.3 (NeoForge) Modpack
 
-A 120-mod **Soulslike Boss Weaponry, Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
+A 121-mod **Soulslike Boss Weaponry, Twilight Town Temperate Spawn, Exploration, Bosses & Dimensions, Schematics & Building, Super Monkey Ball, Kingdom Hearts Keyblades, Armor & Gear, Equivalent Exchange (Covalence/ProjectE), Grindy Tech & Magic, Cooking, Farming & Fishing, Enchanting Mastery, Villager Trading, Teams & Lootr, Armor Trims & Sonic Riders–Style Hoverboard** modpack for **Minecraft Java 26.3** (`NeoForge 26.3.0.119`), built for the **CurseForge App** and multiplayer servers.
 
 ---
 
 ## Quick Download & Install
 
-Direct one-click downloads for **`v1.15.0`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
+Direct one-click downloads for **`v1.15.1`** (Minecraft **26.3** • NeoForge **`26.3.0.119`**):
 
-1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.15.0-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.0/horizon-builders-1.15.0-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
-2. **Test Custom Mod Standalone**: Download [`horizoncore-1.11.0.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.0/horizoncore-1.11.0.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
-3. **Multiplayer Server Kit**: Download [`horizon-builders-1.15.0-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.0/horizon-builders-1.15.0-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
-4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.15.0-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.0/builders-qol-datapack-1.15.0-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.11.0.jar`)*.
+1. **Full Modpack (CurseForge App)**: Download [`horizon-builders-1.15.1-mc26.3-curseforge.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.1/horizon-builders-1.15.1-mc26.3-curseforge.zip) → open CurseForge App → **Minecraft** → **Create Custom Profile** → **Import** → select the `.zip`.
+2. **Test Custom Mod Standalone**: Download [`horizoncore-1.11.1.jar`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.1/horizoncore-1.11.1.jar) and drop it directly into any **Minecraft 26.3 (NeoForge `26.3.0.119`)** `mods/` folder.
+3. **Multiplayer Server Kit**: Download [`horizon-builders-1.15.1-mc26.3-server-kit.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.1/horizon-builders-1.15.1-mc26.3-server-kit.zip) and follow [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+4. **Standalone Builder's QoL Datapack**: Download [`builders-qol-datapack-1.15.1-mc26.3.zip`](https://github.com/Kaxemer/horizon-builders-modpack/raw/main/releases/v1.15.1/builders-qol-datapack-1.15.1-mc26.3.zip) *(already embedded automatically inside `horizoncore-1.11.1.jar`)*.
 5. **Mekanism Chemical Reactions Guide**: See [`MEKANISM_CHEMISTRY_GUIDE.md`](./MEKANISM_CHEMISTRY_GUIDE.md) *(also built right into the in-game Horizon Builders Codex under **`★ Mekanism Chem`**!)*.
 6. **Conflict-Free Keybind Reference**: See [`KEYBINDS.md`](./KEYBINDS.md) for the full 120-mod keybind audit & unique keybind map (`/horizonkeys audit` & `/horizonkeys apply` in-game).
 
 ---
 
-## Custom Mod: Horizon Pack Core (`horizoncore-1.11.0.jar`)
+## Custom Mod: Horizon Pack Core (`horizoncore-1.11.1.jar`)
 
 | Feature | What It Does |
 | :--- | :--- |
@@ -41,7 +41,7 @@ Direct one-click downloads for **`v1.15.0`** (Minecraft **26.3** • NeoForge **
 
 ---
 
-## Complete Mod List (120 Mods)
+## Complete Mod List (121 Mods)
 
 ### Exploration, Worldgen & Maps
 | Mod | Side | What It Does |
@@ -111,9 +111,10 @@ Direct one-click downloads for **`v1.15.0`** (Minecraft **26.3** • NeoForge **
 | [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycling) | Both | Adds a 1-click button right inside the villager trade UI to reroll offers without breaking and replacing workstations. |
 | [Trading Post](https://www.curseforge.com/minecraft/mc-mods/trading-post) | Both | Place one Trading Post block in the center of your Trading Hall to browse, search, and trade with **every nearby villager at once**. |
 
-### Multiplayer, Teams & Voice
+### Multiplayer, Teams, Instanced Loot & Voice
 | Mod | Side | What It Does |
 | :--- | :---: | :--- |
+| [Lootr](https://www.curseforge.com/minecraft/mc-mods/lootr) | Both | Makes every dungeon, structure, village, End City, and modded loot chest/barrel **instanced per player** so nobody on your server ever misses out on loot! |
 | [Open Parties and Claims](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims) | Both | Create and join player teams/parties, invite friends, ally with other teams, and claim/protect chunks directly on Xaero's World Map. |
 | [Unified Xaero Worldmap](https://www.curseforge.com/minecraft/mc-mods/unified-xaero-worldmap) | Both | Automatically syncs explored Xaero's World Map regions (surface, caves, and dimensions) across everyone on the server. |
 | [Simple Voice Chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat) | Both | In-game proximity voice chat with group channels, push-to-talk, and whisper/volume controls *(uses UDP port `24454`)*. |
