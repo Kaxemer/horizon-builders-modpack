@@ -2,6 +2,7 @@ package com.horizonbuilders.horizoncore;
 
 import com.horizonbuilders.horizoncore.entity.HoverboardEntity;
 import com.horizonbuilders.horizoncore.entity.MonkeyBallEntity;
+import com.horizonbuilders.horizoncore.event.AnimalLassoEvents;
 import com.horizonbuilders.horizoncore.event.ClericTradeEvents;
 import com.horizonbuilders.horizoncore.event.EnchantmentMasteryEvents;
 import com.horizonbuilders.horizoncore.event.KeybladeEvents;
@@ -10,6 +11,7 @@ import com.horizonbuilders.horizoncore.event.SuperWeaponEvents;
 import com.horizonbuilders.horizoncore.event.TerraformerEvents;
 import com.horizonbuilders.horizoncore.item.AetherCannonItem;
 import com.horizonbuilders.horizoncore.item.AirCellItem;
+import com.horizonbuilders.horizoncore.item.AnimalLassoItem;
 import com.horizonbuilders.horizoncore.item.GoldenBananaItem;
 import com.horizonbuilders.horizoncore.item.HorizonCodexItem;
 import com.horizonbuilders.horizoncore.item.HoverboardItem;
@@ -24,6 +26,7 @@ import com.horizonbuilders.horizoncore.item.MonkeyBallVariant;
 import com.horizonbuilders.horizoncore.item.OrbitalStrikeCannonItem;
 import com.horizonbuilders.horizoncore.item.OreScannerItem;
 import com.horizonbuilders.horizoncore.item.PaopuFruitItem;
+import com.horizonbuilders.horizoncore.item.PastureHornItem;
 import com.horizonbuilders.horizoncore.item.PearlCannonItem;
 import com.horizonbuilders.horizoncore.item.SoulslikeWeaponItem;
 import com.horizonbuilders.horizoncore.item.SoulslikeWeaponType;
@@ -149,6 +152,18 @@ public class HorizonCoreMod {
     public static final DeferredItem<TerraformerStaffItem> TERRAFORMER_STAFF = ITEMS.registerItem(
             "terraformer_staff",
             TerraformerStaffItem::new,
+            props -> props.stacksTo(1).rarity(Rarity.RARE)
+    );
+
+    public static final DeferredItem<AnimalLassoItem> ANIMAL_LASSO = ITEMS.registerItem(
+            "animal_lasso",
+            AnimalLassoItem::new,
+            props -> props.stacksTo(1).rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<PastureHornItem> PASTURE_HORN = ITEMS.registerItem(
+            "pasture_horn",
+            PastureHornItem::new,
             props -> props.stacksTo(1).rarity(Rarity.RARE)
     );
 
@@ -315,6 +330,8 @@ public class HorizonCoreMod {
                         output.accept(PROSPECTOR_LENS.get());
                         output.accept(TRADING_HALL_CHARTER.get());
                         output.accept(TERRAFORMER_STAFF.get());
+                        output.accept(ANIMAL_LASSO.get());
+                        output.accept(PASTURE_HORN.get());
                         output.accept(MASTERY_TOME.get());
                         output.accept(ORBITAL_STRIKE_CANNON.get());
                         output.accept(WITHER_CANNON.get());
@@ -351,6 +368,7 @@ public class HorizonCoreMod {
         CREATIVE_TABS.register(modEventBus);
 
         modEventBus.addListener(this::onAddPackFinders);
+        NeoForge.EVENT_BUS.register(new AnimalLassoEvents());
         NeoForge.EVENT_BUS.register(new ClericTradeEvents());
         NeoForge.EVENT_BUS.register(new EnchantmentMasteryEvents());
         NeoForge.EVENT_BUS.register(new KeybladeEvents());
@@ -360,7 +378,7 @@ public class HorizonCoreMod {
         NeoForge.EVENT_BUS.register(new SuperWeaponTrialEvents());
         NeoForge.EVENT_BUS.register(new TerraformerEvents());
         modContainer.registerConfig(ModConfig.Type.LOCAL, HorizonConfig.SPEC);
-        LOGGER.info("Horizon Pack Core loaded: Expanded Twilight Town + Full Trading Halls + Guaranteed Cleric XP Bottles + Gaia's Terraformer Staff + Mekanism Chemistry Codex + Super Weapons + Soulslike Boss Weapons + Keyblades + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
+        LOGGER.info("Horizon Pack Core loaded: Expanded Twilight Town (Animals & Crops) + Full Trading Halls + Guaranteed Cleric XP Bottles + Golden Animal Lasso & Pasture Horn + Gaia's Terraformer Staff + Mekanism Chemistry Codex + Super Weapons + Soulslike Boss Weapons + Keyblades + Extreme Gear Hoverboards + Super Monkey Balls + Compat Fixes");
     }
 
     private void onAddPackFinders(AddPackFindersEvent event) {

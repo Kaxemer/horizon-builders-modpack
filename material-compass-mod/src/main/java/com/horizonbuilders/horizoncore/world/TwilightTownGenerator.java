@@ -11,20 +11,25 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.BeetrootBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -33,6 +38,7 @@ import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -926,11 +932,19 @@ public final class TwilightTownGenerator {
     }
 
     /**
-     * Irrigated Starter Crop Garden (NE-North: 13x9) — Wheat, Carrots, Potatoes, Berries & Harvest Barrel!
+     * Rich Irrigated Starter Crop & Berry Garden (NE-North: 13x9) — mature ready-to-harvest Wheat, Carrots,
+     * Potatoes, Beetroots, Sugar Cane, Pumpkins, Melons, Sweet Berries & stocked Harvest Barrel!
      */
     private static void buildStarterCropGarden(ServerLevel level, int cx, int baseY, int cz) {
         int halfX = 6;
         int halfZ = 4;
+        BlockState wetFarm = Blocks.FARMLAND.defaultBlockState().setValue(BlockStateProperties.MOISTURE, 7);
+        BlockState matureWheat = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
+        BlockState matureCarrots = Blocks.CARROTS.defaultBlockState().setValue(CropBlock.AGE, 7);
+        BlockState maturePotatoes = Blocks.POTATOES.defaultBlockState().setValue(CropBlock.AGE, 7);
+        BlockState matureBeetroots = Blocks.BEETROOTS.defaultBlockState().setValue(BeetrootBlock.AGE, 3);
+        BlockState matureBerries = Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3);
+
         for (int dx = -halfX; dx <= halfX; dx++) {
             for (int dz = -halfZ; dz <= halfZ; dz++) {
                 boolean border = Math.abs(dx) == halfX || Math.abs(dz) == halfZ;
@@ -951,29 +965,52 @@ public final class TwilightTownGenerator {
                         setBlock(level, cx, baseY + 1, cz, Blocks.OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM));
                     }
                 } else if (Math.abs(dx) <= 4 && Math.abs(dz) <= 3) {
-                    setBlock(level, cx + dx, baseY, cz + dz, Blocks.FARMLAND.defaultBlockState());
-                    BlockState crop;
-                    if (dz < 0) {
-                        crop = (dx < 0 ? Blocks.WHEAT : Blocks.CARROTS).defaultBlockState();
+                    // 4 quadrants of mature starter crops!
+                    if (dx == 4 && Math.abs(dz) == 1) {
+                        // Sugar cane stalks along east end of the water canal
+                        setBlock(level, cx + dx, baseY, cz + dz, Blocks.GRASS_BLOCK.defaultBlockState());
+                        setBlock(level, cx + dx, baseY + 1, cz + dz, Blocks.SUGAR_CANE.defaultBlockState());
+                        setBlock(level, cx + dx, baseY + 2, cz + dz, Blocks.SUGAR_CANE.defaultBlockState());
                     } else {
-                        crop = (dx < 0 ? Blocks.POTATOES : Blocks.WHEAT).defaultBlockState();
+                        setBlock(level, cx + dx, baseY, cz + dz, wetFarm);
+                        BlockState crop;
+                        if (dz < 0) {
+                            crop = (dx <= 0 ? matureWheat : matureCarrots);
+                        } else {
+                            crop = (dx <= 0 ? maturePotatoes : matureBeetroots);
+                        }
+                        setBlock(level, cx + dx, baseY + 1, cz + dz, crop);
                     }
-                    setBlock(level, cx + dx, baseY + 1, cz + dz, crop);
                 } else {
                     setBlock(level, cx + dx, baseY, cz + dz, Blocks.GRASS_BLOCK.defaultBlockState());
                 }
             }
         }
+        // Pumpkins, Melons & Mature Sweet Berry Bushes along the West & East garden beds
+        setBlock(level, cx - 5, baseY + 1, cz - 3, Blocks.PUMPKIN.defaultBlockState());
+        setBlock(level, cx - 5, baseY + 1, cz - 2, Blocks.MELON.defaultBlockState());
+        setBlock(level, cx - 5, baseY + 1, cz + 2, Blocks.MELON.defaultBlockState());
+        setBlock(level, cx - 5, baseY + 1, cz + 3, Blocks.PUMPKIN.defaultBlockState());
+        setBlock(level, cx + 5, baseY + 1, cz - 3, matureBerries);
+        setBlock(level, cx + 5, baseY + 1, cz - 1, matureBerries);
+        setBlock(level, cx + 5, baseY + 1, cz + 1, matureBerries);
+        setBlock(level, cx + 5, baseY + 1, cz + 3, matureBerries);
         setBlock(level, cx + 5, baseY + 1, cz - 2, Blocks.COMPOSTER.defaultBlockState());
+
         BlockPos harvestBarrel = new BlockPos(cx + 5, baseY + 1, cz + 2);
         setBlock(level, harvestBarrel.getX(), harvestBarrel.getY(), harvestBarrel.getZ(),
                 Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         if (level.getBlockEntity(harvestBarrel) instanceof BarrelBlockEntity barrel) {
             barrel.setItem(0, new ItemStack(Items.BONE_MEAL, 32));
             barrel.setItem(1, new ItemStack(Items.WHEAT_SEEDS, 16));
-            barrel.setItem(2, new ItemStack(Items.CARROT, 8));
-            barrel.setItem(3, new ItemStack(Items.POTATO, 8));
-            barrel.setItem(4, new ItemStack(Items.IRON_HOE, 1));
+            barrel.setItem(2, new ItemStack(Items.BEETROOT_SEEDS, 12));
+            barrel.setItem(3, new ItemStack(Items.PUMPKIN_SEEDS, 8));
+            barrel.setItem(4, new ItemStack(Items.MELON_SEEDS, 8));
+            barrel.setItem(5, new ItemStack(Items.CARROT, 12));
+            barrel.setItem(6, new ItemStack(Items.POTATO, 12));
+            barrel.setItem(7, new ItemStack(Items.SUGAR_CANE, 8));
+            barrel.setItem(8, new ItemStack(Items.SWEET_BERRIES, 12));
+            barrel.setItem(9, new ItemStack(Items.IRON_HOE, 1));
             barrel.setChanged();
         }
         placeSign(
@@ -981,9 +1018,9 @@ public final class TwilightTownGenerator {
                 new BlockPos(cx - 2, baseY + 1, cz + halfZ + 1),
                 0,
                 "★ CROP GARDEN ★",
-                "Starter Wheat,",
-                "Carrots & Potatoes",
-                "+ Harvest Barrel!"
+                "Wheat, Carrots,",
+                "Potatoes, Beets,",
+                "Melons & Berries!"
         );
     }
 
@@ -1303,10 +1340,11 @@ public final class TwilightTownGenerator {
     }
 
     /**
-     * South-East Courtyard Stables & Pet Paddock (SE-South: 21x6) — hitching posts, hay bales & water trough!
+     * South-East Courtyard 4-Pen Animal Farm & Stables (SE-South: 21x5) — populated with breeding pairs of
+     * Cows, Sheep, Pigs & Chickens (all persistent!) + Pasture Supply Barrel with feed, Leads & a Golden Animal Lasso!
      */
     private static void buildCourtyardStables(ServerLevel level, int cx, int baseY, int cz) {
-        int halfX = 9;
+        int halfX = 10;
         int halfZ = 2;
         for (int dx = -halfX; dx <= halfX; dx++) {
             for (int dz = -halfZ; dz <= halfZ; dz++) {
@@ -1314,7 +1352,7 @@ public final class TwilightTownGenerator {
                 setBlock(level, cx + dx, baseY, cz + dz,
                         border ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState());
                 if (border) {
-                    boolean gate = (dz == -halfZ && (dx == -4 || dx == 4));
+                    boolean gate = (dz == -halfZ && (dx == -7 || dx == -2 || dx == 2 || dx == 7));
                     if (gate) {
                         setBlock(level, cx + dx, baseY + 1, cz + dz, Blocks.OAK_FENCE_GATE.defaultBlockState());
                     } else if (Math.abs(dx) == halfX && Math.abs(dz) == halfZ) {
@@ -1326,27 +1364,67 @@ public final class TwilightTownGenerator {
                 }
             }
         }
-        // Center divider dividing paddock into 2 cozy pens + hay bales + water troughs
-        for (int dz = -halfZ + 1; dz <= halfZ - 1; dz++) {
-            setBlock(level, cx, baseY + 1, cz + dz, Blocks.OAK_FENCE.defaultBlockState());
+        // 3 interior dividers creating 4 spacious animal pens: [-9..-6], [-4..-1], [+1..+4], [+6..+9]
+        for (int divX : new int[]{-5, 0, 5}) {
+            for (int dz = -halfZ + 1; dz <= halfZ - 1; dz++) {
+                setBlock(level, cx + divX, baseY + 1, cz + dz, Blocks.OAK_FENCE.defaultBlockState());
+            }
+            setBlock(level, cx + divX, baseY + 1, cz - halfZ, Blocks.STRIPPED_OAK_LOG.defaultBlockState());
+            setBlock(level, cx + divX, baseY + 2, cz - halfZ, Blocks.LANTERN.defaultBlockState());
         }
-        setBlock(level, cx - 7, baseY + 1, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
-        setBlock(level, cx - 6, baseY + 1, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
-        setBlock(level, cx - 7, baseY + 2, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
-        setBlock(level, cx + 7, baseY + 1, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
-        setBlock(level, cx + 6, baseY + 1, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
-        setBlock(level, cx - 2, baseY, cz + 1, Blocks.WATER.defaultBlockState());
-        setBlock(level, cx + 2, baseY, cz + 1, Blocks.WATER.defaultBlockState());
+        // Flush hay bedding & water troughs inside each pen (flush at baseY so animals can never hop over fences!)
+        setBlock(level, cx - 9, baseY, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
+        setBlock(level, cx - 4, baseY, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
+        setBlock(level, cx + 4, baseY, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
+        setBlock(level, cx + 9, baseY, cz + 1, Blocks.HAY_BLOCK.defaultBlockState());
+        setBlock(level, cx - 6, baseY, cz + 1, Blocks.WATER.defaultBlockState());
+        setBlock(level, cx - 1, baseY, cz + 1, Blocks.WATER.defaultBlockState());
+        setBlock(level, cx + 1, baseY, cz + 1, Blocks.WATER.defaultBlockState());
+        setBlock(level, cx + 6, baseY, cz + 1, Blocks.WATER.defaultBlockState());
+
+        // Spawn persistent breeding pairs in all 4 pens (safe inside Twilight Town's Sanctuary Ward!)
+        // Pen 1: 2 Cows | Pen 2: 2 Sheep | Pen 3: 2 Pigs | Pen 4: 3 Chickens
+        spawnPenAnimal(level, EntityTypes.COW, cx - 8 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.COW, cx - 7 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.SHEEP, cx - 3 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.SHEEP, cx - 2 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.PIG, cx + 2 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.PIG, cx + 3 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.CHICKEN, cx + 7 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.CHICKEN, cx + 8 + 0.5D, baseY + 1.0D, cz + 0.5D);
+        spawnPenAnimal(level, EntityTypes.CHICKEN, cx + 8 + 0.5D, baseY + 1.0D, cz - 1 + 0.5D);
+
+        // Pasture Supply Barrel right outside the pens (feed, leads & starter Golden Animal Lasso!)
+        BlockPos pastureBarrel = new BlockPos(cx + 1, baseY + 1, cz - halfZ - 1);
+        setBlock(level, pastureBarrel.getX(), pastureBarrel.getY(), pastureBarrel.getZ(),
+                Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+        if (level.getBlockEntity(pastureBarrel) instanceof BarrelBlockEntity barrel) {
+            barrel.setItem(0, new ItemStack(HorizonCoreMod.ANIMAL_LASSO.get(), 1));
+            barrel.setItem(1, new ItemStack(Items.WHEAT, 32));
+            barrel.setItem(2, new ItemStack(Items.CARROT, 24));
+            barrel.setItem(3, new ItemStack(Items.WHEAT_SEEDS, 32));
+            barrel.setItem(4, new ItemStack(Items.LEAD, 4));
+            barrel.setChanged();
+        }
 
         placeSign(
                 level,
-                new BlockPos(cx, baseY + 1, cz - halfZ - 1),
+                new BlockPos(cx - 1, baseY + 1, cz - halfZ - 1),
                 8,
-                "★ TOWN STABLES ★",
-                "Mount & Pet Pens",
-                "Safe Inside",
-                "Sanctuary Ward!"
+                "★ ANIMAL PENS ★",
+                "Cows, Sheep,",
+                "Pigs & Chickens!",
+                "Lasso in Barrel!"
         );
+    }
+
+    private static void spawnPenAnimal(ServerLevel level, EntityType<? extends Mob> type, double x, double y, double z) {
+        Mob animal = type.create(level, EntitySpawnReason.STRUCTURE);
+        if (animal != null) {
+            animal.snapTo(x, y, z, 180.0F, 0.0F);
+            animal.setPersistenceRequired();
+            level.addFreshEntity(animal);
+        }
     }
 
     /**

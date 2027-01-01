@@ -17,7 +17,7 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.15.1"
+PACK_VERSION = "1.16.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
@@ -212,7 +212,8 @@ def build_modlist_html(mod_jar_name: str) -> str:
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
         f"<li><strong>Horizon Pack Core ({mod_jar_name})</strong> — Custom bundled mod: "
-        "Expanded 69&times;69 Twilight Town Temperate Spawn &amp; Full 12-Stall Populated Trading Hall + "
+        "Expanded 69&times;69 Twilight Town Temperate Spawn (Live Animal Pens, Mature Crop &amp; Berry Garden &amp; Full 12-Stall Populated Trading Hall) + "
+        "Golden Animal Lasso &amp; Shepherd's Pasture Horn (Summon &amp; Pocket-Transport Animals!) + "
         "Full 8-Stall Guild Trading Hall Charter + Guaranteed Master Cleric Bottles o' Enchanting + "
         "Gaia's Terraformer Staff (5 Brush Modes + 10-Step /terraundo) + "
         "Searchable 18-Chapter Horizon Builders Codex (incl. Mekanism Chemical Reactions Guide) + "

@@ -1,13 +1,13 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.15.1`), a 121-mod Soulslike Boss Weaponry, Super Weapon World Trials, expanded Twilight Town spawn, Gaia's Terraformer Staff, Lootr instanced multiplayer loot, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.16.0`), a 121-mod Soulslike Boss Weaponry, Super Weapon World Trials, expanded Twilight Town spawn (with live animal pens & mature crops), Easier Animals (Golden Lasso & Pasture Horn), Gaia's Terraformer Staff, Lootr instanced multiplayer loot, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 > **Keybinds:** Horizon Builders ships a pre-audited **conflict-free keybind preset** (`config/horizon-keybinds.json`, auto-applied once by `Horizon Pack Core` without touching your video/audio settings). See [`KEYBINDS.md`](./KEYBINDS.md) for the full keybind reference and use `/horizonkeys audit` or `/horizonkeys apply` in-game anytime.
 > **Mekanism Chemistry Guide:** See [`MEKANISM_CHEMISTRY_GUIDE.md`](./MEKANISM_CHEMISTRY_GUIDE.md) and the searchable **`★ Mekanism Chem`** chapter in your in-game Horizon Builders Codex!
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.11.1.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.12.0.jar`)
 
 ### Soulslike Boss Weapons & Lord Souls (Inspired by Marium's Soulslike Weaponry!)
 Defeat the **Wither** (`1×`), **Ender Dragon** (`2×`), **Warden** (`1×`), **Elder Guardian** (`1×`), **Super Weapon Trial Guardians** (`1×`), or **any modded boss** (*Twilight Forest, Antarchy, World Bosses, Bosses of Mass Destruction, Mutant Monsters*) to claim **Lord Souls** *(Sneak + Right-Click a spare Lord Soul to absorb it for +150 XP & Regeneration II)* and forge **5 oversized, fire-resistant, fully enchantable (`#minecraft:swords`) Boss Weapons** with crisp vanilla combat & Right-Click Weapon Arts:
@@ -46,9 +46,19 @@ Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, t
 - **Guaranteed Master Cleric Bottles o' Enchanting**: Every Master-level (Level 5) Cleric is guaranteed to offer **Bottles o' Enchanting** (`3 Emeralds → 1 Bottle o' Enchanting`) **in addition to** End Remastered's **Evil Eye** and Nether Wart trades — never overwritten by RNG!
 - **Expanded Moogle Synthesis & Smithy Guildhouse (North-East, 11×11)**: Multiplayer Day-1 workshop with double Furnaces, Blast Furnaces, Smokers, Anvils, Crafting Tables, Smithing Table, Stonecutter, Grindstone, Loom, Cartography & Fletching Tables plus **2 Starter Supply Barrels**.
 - **Expanded "The Usual Spot" Twilight Inn & Bakery (North-West, 11×11)**: Cozy hangout with **6 colorful Beds** ready for a whole multiplayer crew to set spawn on Night 1, Campfire hearth, 2 Smokers, Bookshelves, and **2 Pantry Barrels**.
-- **New Districts**: **Communal Town Storage Warehouse** (12 double chests + 8 barrels), **Irrigated Starter Crop Garden** (Wheat, Carrots, Potatoes & Harvest Barrel), **Covered Sunset Tram Stop & Waystone Plaza**, **Blossom Rest Park**, **South Courtyard Stables/Paddock**, **Sunset Koi Garden**, **4 Corner Watchtowers**, and an enlarged **`11×11` Sandlot Struggle Arena**!
+- **Populated 4-Pen Animal Farm & Mature Starter Crop Garden**: South-East Courtyard **4-Pen Animal Farm** stocked with persistent breeding pairs of **2 Cows, 2 Sheep, 2 Pigs & 3 Chickens** plus a **Pasture Supply Barrel** (32 Wheat, 24 Carrots, 32 Seeds, 4 Leads & a starter **Golden Animal Lasso**!), paired with a North-East **Mature Crop & Berry Garden** growing ready-to-harvest **Wheat, Carrots, Potatoes, Beetroots, Sugar Cane, Pumpkins, Melons & Sweet Berries** plus a stocked Harvest Barrel!
+- **More Districts**: **Communal Town Storage Warehouse** (12 double chests + 8 barrels), **Covered Sunset Tram Stop & Waystone Plaza**, **Blossom Rest Park**, **Sunset Koi Garden**, **4 Corner Watchtowers**, and an enlarged **`11×11` Sandlot Struggle Arena**!
 - **Yen Sid's Arcane Enchanting Pavilion (South-West Plaza)**: Open-arch amethyst-and-brick Twilight gazebo featuring a ready-to-use **Max Level 30 Enchanting Table** surrounded by **28 Bookshelves** (clear 3×3 air ring — works for both Vanilla & **Enchanting Infuser**!), plus a starter **Arcane Supply Barrel** (64 Lapis Lazuli, 12 Books, 24 Bottles o' Enchanting, 8 Amethyst Shards), **Brewing Stand**, **Anvil**, **Grindstone**, and **Lectern**!
 - **Commands**: `/twilighttown locate` shows coordinates & ward status; `/twilighttown ward` inspects Sanctuary Ward bounds; operators can run `/twilighttown build` in existing worlds.
+
+### Easier Animals: Shepherd's Pasture Horn & Golden Animal Lasso
+Never spend hours dragging cows or horses across mountains again:
+- **Shepherd's Pasture Horn** *(Recipe: Top `Copper` · Middle `Wheat + Amethyst Shard + Emerald` · Bottom `Copper + (empty) + Copper`)*:
+  - **Sneak + Right-Click**: Cycle **10 farm & companion animals** (`Cow`, `Sheep`, `Pig`, `Chicken`, `Rabbit`, `Horse`, `Bee`, `Wolf`, `Cat`, `Mooshroom`).
+  - **Right-Click Ground**: Consumes **4× matching feed** from your inventory (*Wheat, Carrots, Wheat Seeds, Apples, Flowers, Bones, Raw Fish, or Red Mushrooms*) and summons a friendly persistent adult animal right at your base!
+- **Golden Animal Lasso** *(Recipe: 4 String corners + 4 Gold Ingots sides + Amethyst Shard center — plus 1 free starter Lasso inside Twilight Town's Animal Pen barrel!)*:
+  - **Right-Click any passive/tamed animal** (vanilla OR modded — Cows, Sheep, Pigs, Chickens, Horses, Wolves, Cats, Bees, Axolotls, etc.) to pocket it with **full data preserved** (wool color, horse stats/saddle, collar, custom name, age!).
+  - **Right-Click any block** to release it anywhere — carry animals cleanly across Waystones, Hoverboards & dimensions! Reusable forever.
 
 ### Gaia's Terraformer Staff (Easier Survival Terraforming + 10-Step `/terraundo`!)
 Shape hills, clear building pads, smooth cliffs, and re-turf scarred ground in seconds without Creative commands:
