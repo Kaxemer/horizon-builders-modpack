@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.16.3 • MC 26.3 • 121 Mods"),
+                Component.literal("v1.16.4 • MC 26.3 • 121 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -439,7 +439,7 @@ public class HorizonCodexScreen extends Screen {
                                 + "• Grand Twilight Market Trading Hall (South-East): Expanded 23×15 covered market arcade with 12 FULL villager stalls (2 Librarians, Cleric, Fletcher, Cartographer, Farmer, Armorer, Toolsmith, Weaponsmith, Mason, Butcher & Shepherd — all 12 populated with persistent villagers!), Central Emerald Pedestal for a Trading Post, Village Bell, chests & starter Emeralds barrel!\n"
                                 + "• Expanded Moogle Synthesis & Smithy Guildhouse (North-East): Full multiplayer workshop (double Furnaces, Blast Furnaces, Smokers, Anvils, Crafting Tables, Smithing, Stonecutter, Grindstone, Loom, Cartography) + 2 starter barrels & chests.\n"
                                 + "• Expanded 'The Usual Spot' Twilight Inn (North-West): Cozy inn with 6 colorful Beds for multiplayer Night-1 spawn, Campfire hearth, Smokers, Bookshelves & bakery pantry barrels.\n"
-                                + "• Town Warehouse, Mature Crop Garden, Animal Pens & Tram Stop: Communal Storage House (12 double chests + barrels), irrigated mature Crop & Berry Garden (Wheat, Carrots, Potatoes, Beetroots, Sugar Cane, Pumpkins, Melons & Sweet Berries + stocked Harvest Barrel), 4-Pen Animal Farm populated with Cows, Sheep, Pigs & Chickens (+ starter Golden Animal Lasso & feed barrel!), and Covered Sunset Tram Stop with Waystone Pedestal!\n"
+                                + "• Town Warehouse, Mature Crop Garden, Animal Pens & Tram Stop: Communal Storage House (12 double chests + barrels), irrigated mature Crop & Berry Garden (Wheat, Carrots, Potatoes, Beetroots, Sugar Cane, Pumpkins, Melons & Sweet Berries + stocked Harvest Barrel), 4-Pen Animal Farm populated with Cows, Sheep, Pigs & Chickens (+ starter Golden Animal Lasso & feed barrel!), and Covered Sunset Tram Common with a pre-placed live Waystone ready for instant fast travel!\n"
                                 + "• Yen Sid's Arcane Enchanting Pavilion & Grand Sandlot Arena (South-West): Max Level 30 Enchanting Table ringed by 28 Bookshelves + Lapis/XP barrel + Brewing Stand, plus an enlarged 11×11 Sandlot Struggle Arena, Sunset Koi Garden & 4 Corner Watchtowers!"),
                         new Entry("Indestructible Sanctuary Ward (Mob-Proof & Blast-Proof!)", COLOR_LILAC, "Automatic 73×73 Indestructible Safe Zone",
                                 "Twilight Town is shielded by an active 73×73 Indestructible Sanctuary Ward covering every plaza, district, wall, watchtower, roof & overhead airspace:\n"

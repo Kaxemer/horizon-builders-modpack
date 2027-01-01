@@ -8,7 +8,10 @@ import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -45,6 +48,7 @@ import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -1563,18 +1567,80 @@ public final class TwilightTownGenerator {
         setBlock(level, cx - 1, baseY + 4, cz - 2, hang);
         setBlock(level, cx - 1, baseY + 4, cz + 2, hang);
 
-        // Central Waystone Pedestal ready for your server's Waystone!
-        setBlock(level, cx - 1, baseY + 1, cz, Blocks.POLISHED_DEEPSLATE.defaultBlockState());
-        setBlock(level, cx - 1, baseY, cz, Blocks.GOLD_BLOCK.defaultBlockState());
+        // Live Waystone on Tram Common flush on an inlaid plinth with a completely clear 3x3 landing pad!
+        BlockPos waystonePos = new BlockPos(cx - 1, baseY + 1, cz);
+        setBlock(level, cx - 1, baseY, cz, Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+        boolean placedWaystone = placeTramWaystone(level, waystonePos, Direction.WEST);
+        if (!placedWaystone) {
+            // Fallback pedestal when testing HorizonCore standalone without the Waystones mod
+            setBlock(level, cx - 1, baseY + 1, cz, Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+            setBlock(level, cx - 1, baseY, cz, Blocks.GOLD_BLOCK.defaultBlockState());
+        }
         placeSign(
                 level,
-                new BlockPos(cx - 2, baseY + 1, cz),
+                new BlockPos(cx - 3, baseY + 1, cz - 1),
                 4,
                 "★ TRAM COMMON ★",
-                "Waystone Pedestal",
-                "Place a Waystone",
-                "for Fast Travel!"
+                placedWaystone ? "Twilight Town" : "Waystone Pedestal",
+                placedWaystone ? "Waystone Active!" : "Place a Waystone",
+                placedWaystone ? "Click to Activate" : "for Fast Travel!"
         );
+    }
+
+    /**
+     * Places a working Waystones mod Waystone (lower + upper halves + BlockEntity initialization)
+     * if the Waystones mod is installed, preferring the warm sandy_waystone to match Twilight Town.
+     */
+    private static boolean placeTramWaystone(ServerLevel level, BlockPos lowerPos, Direction facing) {
+        Block waystoneBlock = null;
+        for (String path : List.of("sandy_waystone", "waystone", "deepslate_waystone")) {
+            Identifier id = Identifier.fromNamespaceAndPath("waystones", path);
+            if (BuiltInRegistries.BLOCK.containsKey(id)) {
+                Block candidate = BuiltInRegistries.BLOCK.getValue(id);
+                if (candidate != null && candidate != Blocks.AIR) {
+                    waystoneBlock = candidate;
+                    break;
+                }
+            }
+        }
+        if (waystoneBlock == null) {
+            return false;
+        }
+
+        BlockState lower = waystoneBlock.defaultBlockState();
+        if (lower.hasProperty(HorizontalDirectionalBlock.FACING)) {
+            lower = lower.setValue(HorizontalDirectionalBlock.FACING, facing);
+        }
+        if (lower.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            lower = lower.setValue(BlockStateProperties.WATERLOGGED, false);
+        }
+        if (lower.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            lower = lower.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER);
+        }
+
+        BlockState upper = lower;
+        if (upper.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            upper = upper.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER);
+        }
+
+        BlockPos upperPos = lowerPos.above();
+        level.setBlock(lowerPos, lower, Block.UPDATE_ALL);
+        level.setBlock(upperPos, upper, Block.UPDATE_ALL);
+
+        ItemStack stack = new ItemStack(waystoneBlock);
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal("Twilight Town"));
+        try {
+            waystoneBlock.setPlacedBy(level, lowerPos, lower, null, stack);
+        } catch (Throwable t) {
+            HorizonCoreMod.LOGGER.debug("Tram Common Waystone setPlacedBy skipped ({}): keeping placed halves", t.getMessage());
+            if (!level.getBlockState(lowerPos).is(waystoneBlock)) {
+                level.setBlock(lowerPos, lower, Block.UPDATE_ALL);
+            }
+            if (!level.getBlockState(upperPos).is(waystoneBlock)) {
+                level.setBlock(upperPos, upper, Block.UPDATE_ALL);
+            }
+        }
+        return true;
     }
 
     /**

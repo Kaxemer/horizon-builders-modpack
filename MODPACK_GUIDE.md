@@ -1,13 +1,13 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.16.3`), a 121-mod Soulslike Boss Weaponry, Super Weapon World Trials, indestructible & 360°-terraformed expanded Twilight Town spawn (with live animal pens & mature crops), Easier Animals (Golden Lasso & Pasture Horn), Gaia's Terraformer Staff, Lootr instanced multiplayer loot, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.16.4`), a 121-mod Soulslike Boss Weaponry, Super Weapon World Trials, indestructible & 360°-terraformed expanded Twilight Town spawn (with live Tram Common Waystone, animal pens & mature crops), Easier Animals (Golden Lasso & Pasture Horn), Gaia's Terraformer Staff, Lootr instanced multiplayer loot, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 > **Keybinds:** Horizon Builders ships a pre-audited **conflict-free keybind preset** (`config/horizon-keybinds.json`, auto-applied once by `Horizon Pack Core` without touching your video/audio settings). See [`KEYBINDS.md`](./KEYBINDS.md) for the full keybind reference and use `/horizonkeys audit` or `/horizonkeys apply` in-game anytime.
 > **Mekanism Chemistry Guide:** See [`MEKANISM_CHEMISTRY_GUIDE.md`](./MEKANISM_CHEMISTRY_GUIDE.md) and the searchable **`★ Mekanism Chem`** chapter in your in-game Horizon Builders Codex!
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.12.3.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.12.4.jar`)
 
 ### Soulslike Boss Weapons & Lord Souls (Inspired by Marium's Soulslike Weaponry!)
 Defeat the **Wither** (`1×`), **Ender Dragon** (`2×`), **Warden** (`1×`), **Elder Guardian** (`1×`), **Super Weapon Trial Guardians** (`1×`), or **any modded boss** (*Twilight Forest, Antarchy, World Bosses, Bosses of Mass Destruction, Mutant Monsters*) to claim **Lord Souls** *(Sneak + Right-Click a spare Lord Soul to absorb it for +150 XP & Regeneration II)* and forge **5 oversized, fire-resistant, fully enchantable (`#minecraft:swords`) Boss Weapons** with crisp vanilla combat & Right-Click Weapon Arts:
