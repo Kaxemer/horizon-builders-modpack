@@ -3,32 +3,44 @@ package com.horizonbuilders.horizoncore.world;
 import com.horizonbuilders.horizoncore.HorizonConfig;
 import com.horizonbuilders.horizoncore.HorizonCoreMod;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
@@ -313,6 +325,164 @@ public class TwilightTownEvents {
         }
     }
 
+    /**
+     * Sanctuary Ward Indestructible Layer 1: Deflects ALL explosions (TNT, Creepers, Withers,
+     * End Crystals, Beds, Respawn Anchors, Wither Skulls, Fireballs, Modded Explosions) so zero
+     * blocks, villagers, animals, or players inside Twilight Town can ever be blown up!
+     */
+    @SubscribeEvent
+    public void onExplosionDetonate(ExplosionEvent.Detonate event) {
+        if (!(event.getLevel() instanceof ServerLevel sl)) {
+            return;
+        }
+        if (!HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.get() || !sl.dimension().equals(Level.OVERWORLD)) {
+            return;
+        }
+        TwilightTownData data = TwilightTownData.get(sl);
+        if (!data.isGenerated()) {
+            return;
+        }
+        BlockPos origin = data.getOrigin();
+
+        int beforeBlocks = event.getAffectedBlocks().size();
+        BlockPos samplePos = null;
+        var it = event.getAffectedBlocks().iterator();
+        while (it.hasNext()) {
+            BlockPos bp = it.next();
+            if (isInsideSanctuary(origin, bp.getX() + 0.5D, bp.getY(), bp.getZ() + 0.5D)) {
+                if (samplePos == null) {
+                    samplePos = bp;
+                }
+                it.remove();
+            }
+        }
+
+        // Also shield villagers, animals, players & non-hostile entities inside Twilight Town from blast damage
+        event.getAffectedEntities().removeIf(entity ->
+                !(entity instanceof Enemy)
+                        && entity.getType().getCategory() != MobCategory.MONSTER
+                        && isInsideSanctuary(origin, entity.getX(), entity.getY(), entity.getZ())
+        );
+
+        int saved = beforeBlocks - event.getAffectedBlocks().size();
+        if (saved > 0 && samplePos != null && sl.getGameTime() - lastWardChimeTick >= 10L) {
+            lastWardChimeTick = sl.getGameTime();
+            sl.sendParticles(
+                    ParticleTypes.END_ROD,
+                    samplePos.getX() + 0.5D, samplePos.getY() + 1.0D, samplePos.getZ() + 0.5D,
+                    16, 1.5D, 1.2D, 1.5D, 0.05D
+            );
+            sl.playSound(null, samplePos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.85F, 1.4F);
+        }
+    }
+
+    /**
+     * Sanctuary Ward Indestructible Layer 2: Stops accidental survival block breaking/vein-mining
+     * inside Twilight Town while still allowing crop harvesting, gravestones, player utilities & Creative OP edits.
+     */
+    @SubscribeEvent
+    public void onBreakBlock(BreakBlockEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel sl)) {
+            return;
+        }
+        BlockPos pos = event.getPos();
+        if (!isIndestructibleSanctuary(sl, pos)) {
+            return;
+        }
+        Player player = event.getPlayer();
+        if (player != null && player.getAbilities().instabuild) {
+            return;
+        }
+        BlockState state = event.getState();
+        if (isExemptFromBreakProtection(state)) {
+            return;
+        }
+        event.setCanceled(true);
+        if (player instanceof ServerPlayer sp) {
+            sp.sendOverlayMessage(
+                    Component.literal("✦ Twilight Town is indestructible! (Creative mode or /twilighttown protect off to edit)")
+                            .withStyle(ChatFormatting.LIGHT_PURPLE)
+            );
+        }
+    }
+
+    /**
+     * Sanctuary Ward Indestructible Layer 3: Blocks placing TNT, Fire, or Lava inside Twilight Town
+     * so wooden roofs, inns & stalls can never catch fire or be bombed accidentally.
+     */
+    @SubscribeEvent
+    public void onPlaceHazard(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel sl)) {
+            return;
+        }
+        if (!isIndestructibleSanctuary(sl, event.getPos())) {
+            return;
+        }
+        Entity placer = event.getEntity();
+        if (placer instanceof Player p && p.getAbilities().instabuild) {
+            return;
+        }
+        Block placed = event.getPlacedBlock().getBlock();
+        if (placed == Blocks.TNT
+                || placed == Blocks.FIRE
+                || placed == Blocks.SOUL_FIRE
+                || placed == Blocks.LAVA) {
+            event.setCanceled(true);
+            if (placer instanceof ServerPlayer sp) {
+                sp.sendOverlayMessage(
+                        Component.literal("✦ Explosives, fire & lava are blocked inside Twilight Town!")
+                                .withStyle(ChatFormatting.LIGHT_PURPLE)
+                );
+            }
+        }
+    }
+
+    /**
+     * Sanctuary Ward Indestructible Layer 4: Prevents farmland trampling inside Twilight Town's Crop Garden.
+     */
+    @SubscribeEvent
+    public void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {
+        if (event.getLevel() instanceof ServerLevel sl && isIndestructibleSanctuary(sl, event.getPos())) {
+            event.setCanceled(true);
+        }
+    }
+
+    /**
+     * Sanctuary Ward Indestructible Layer 5: Blocks all mob griefing (Endermen, Withers, Ravagers, Silverfish)
+     * inside Twilight Town.
+     */
+    @SubscribeEvent
+    public void onMobGriefing(EntityMobGriefingEvent event) {
+        Entity entity = event.getEntity();
+        if (entity != null && entity.level() instanceof ServerLevel sl && isIndestructibleSanctuary(sl, entity.blockPosition())) {
+            event.setCanGrief(false);
+        }
+    }
+
+    private static boolean isExemptFromBreakProtection(BlockState state) {
+        Block block = state.getBlock();
+        if (block instanceof CropBlock
+                || block == Blocks.SUGAR_CANE
+                || block == Blocks.PUMPKIN
+                || block == Blocks.MELON
+                || block == Blocks.CARVED_PUMPKIN
+                || block == Blocks.SWEET_BERRY_BUSH
+                || block == Blocks.TORCH
+                || block == Blocks.WALL_TORCH
+                || block == Blocks.SOUL_TORCH
+                || block == Blocks.SOUL_WALL_TORCH) {
+            return true;
+        }
+        String id = BuiltInRegistries.BLOCK.getKey(block).toString().toLowerCase(Locale.ROOT);
+        return id.contains("gravestone")
+                || id.contains("waystone")
+                || id.contains("trading_post")
+                || id.contains("tradingpost")
+                || id.contains("backpack")
+                || id.contains("shulker_box")
+                || id.contains("ender_chest");
+    }
+
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
@@ -326,13 +496,17 @@ public class TwilightTownEvents {
                             }
                             BlockPos s = data.getSpawnPos();
                             boolean wardOn = HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get();
+                            boolean indest = HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.get();
                             ctx.getSource().sendSuccess(
                                     () -> Component.literal("✦ Twilight Town Plaza is at ")
                                             .withStyle(ChatFormatting.GOLD)
                                             .append(Component.literal(s.getX() + ", " + s.getY() + ", " + s.getZ()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
                                             .append(Component.literal(" • Sanctuary Ward: ").withStyle(ChatFormatting.GRAY))
                                             .append(Component.literal(wardOn ? "ACTIVE" : "DISABLED")
-                                                    .withStyle(wardOn ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD)),
+                                                    .withStyle(wardOn ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD))
+                                            .append(Component.literal(" • Indestructible: ").withStyle(ChatFormatting.GRAY))
+                                            .append(Component.literal(indest ? "ON" : "OFF")
+                                                    .withStyle(indest ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD)),
                                     false
                             );
                             return 1;
@@ -341,6 +515,7 @@ public class TwilightTownEvents {
                             ServerLevel overworld = ctx.getSource().getServer().overworld();
                             TwilightTownData data = TwilightTownData.get(overworld);
                             boolean wardOn = HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get();
+                            boolean indest = HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.get();
                             int half = getWardHalfExtent();
                             int span = half * 2 + 1;
                             if (!data.isGenerated()) {
@@ -348,6 +523,8 @@ public class TwilightTownEvents {
                                         () -> Component.literal("✦ Twilight Town Sanctuary Ward is ")
                                                 .withStyle(ChatFormatting.GOLD)
                                                 .append(Component.literal(wardOn ? "ENABLED" : "DISABLED").withStyle(wardOn ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD))
+                                                .append(Component.literal(" • Indestructible: ").withStyle(ChatFormatting.GRAY))
+                                                .append(Component.literal(indest ? "ON" : "OFF").withStyle(indest ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD))
                                                 .append(Component.literal(" (waiting for Twilight Town generation).").withStyle(ChatFormatting.GRAY)),
                                         false
                                 );
@@ -358,14 +535,40 @@ public class TwilightTownEvents {
                                     () -> Component.literal("✦ Twilight Town Sanctuary Ward: ")
                                             .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                                             .append(Component.literal(wardOn ? "ACTIVE" : "DISABLED").withStyle(wardOn ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD))
+                                            .append(Component.literal(" • Indestructible: ").withStyle(ChatFormatting.GRAY))
+                                            .append(Component.literal(indest ? "ON" : "OFF").withStyle(indest ? ChatFormatting.GREEN : ChatFormatting.RED, ChatFormatting.BOLD))
                                             .append(Component.literal(" (" + span + "×" + span + " safe zone centered at "
                                                     + o.getX() + ", " + o.getY() + ", " + o.getZ()
-                                                    + "; blocks hostile spawns & repels intruders — configurable in horizoncore-local.toml).")
+                                                    + "; blocks explosions, Super Weapons, mob griefing & survival breaking — /twilighttown protect on|off).")
                                                     .withStyle(ChatFormatting.GRAY)),
                                     false
                             );
                             return 1;
                         }))
+                        .then(Commands.literal("protect")
+                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .then(Commands.literal("on").executes(ctx -> {
+                                    HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.set(true);
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.literal("✦ Twilight Town Indestructible Protection: ")
+                                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                                                    .append(Component.literal("ENABLED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD))
+                                                    .append(Component.literal(" (immune to explosions, Super Weapons, fire, mob griefing & survival breaking).").withStyle(ChatFormatting.GRAY)),
+                                            true
+                                    );
+                                    return 1;
+                                }))
+                                .then(Commands.literal("off").executes(ctx -> {
+                                    HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.set(false);
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.literal("✦ Twilight Town Indestructible Protection: ")
+                                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                                                    .append(Component.literal("DISABLED").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD))
+                                                    .append(Component.literal(" (run /twilighttown protect on when finished editing!).").withStyle(ChatFormatting.GRAY)),
+                                            true
+                                    );
+                                    return 1;
+                                })))
                         .then(Commands.literal("build")
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .executes(ctx -> {
@@ -379,7 +582,7 @@ public class TwilightTownEvents {
                                             () -> Component.literal("✦ Built Twilight Town at ")
                                                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                                                     .append(Component.literal(spawnPos.getX() + ", " + spawnPos.getY() + ", " + spawnPos.getZ()).withStyle(ChatFormatting.AQUA))
-                                                    .append(Component.literal(" with Sanctuary Ward active and updated World Spawn!").withStyle(ChatFormatting.GRAY)),
+                                                    .append(Component.literal(" with Indestructible Sanctuary Ward active and updated World Spawn!").withStyle(ChatFormatting.GRAY)),
                                             true
                                     );
                                     return 1;
@@ -413,6 +616,17 @@ public class TwilightTownEvents {
 
     public static boolean isInsideActiveSanctuary(ServerLevel level, BlockPos pos) {
         if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get() || !level.dimension().equals(Level.OVERWORLD)) {
+            return false;
+        }
+        TwilightTownData data = TwilightTownData.get(level);
+        if (!data.isGenerated()) {
+            return false;
+        }
+        return isInsideSanctuary(data.getOrigin(), pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+    }
+
+    public static boolean isIndestructibleSanctuary(ServerLevel level, BlockPos pos) {
+        if (!HorizonConfig.TWILIGHT_TOWN_INDESTRUCTIBLE.get() || !level.dimension().equals(Level.OVERWORLD)) {
             return false;
         }
         TwilightTownData data = TwilightTownData.get(level);

@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.16.0 • MC 26.3 • 121 Mods"),
+                Component.literal("v1.16.1 • MC 26.3 • 121 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -441,13 +441,16 @@ public class HorizonCodexScreen extends Screen {
                                 + "• Expanded 'The Usual Spot' Twilight Inn (North-West): Cozy inn with 6 colorful Beds for multiplayer Night-1 spawn, Campfire hearth, Smokers, Bookshelves & bakery pantry barrels.\n"
                                 + "• Town Warehouse, Mature Crop Garden, Animal Pens & Tram Stop: Communal Storage House (12 double chests + barrels), irrigated mature Crop & Berry Garden (Wheat, Carrots, Potatoes, Beetroots, Sugar Cane, Pumpkins, Melons & Sweet Berries + stocked Harvest Barrel), 4-Pen Animal Farm populated with Cows, Sheep, Pigs & Chickens (+ starter Golden Animal Lasso & feed barrel!), and Covered Sunset Tram Stop with Waystone Pedestal!\n"
                                 + "• Yen Sid's Arcane Enchanting Pavilion & Grand Sandlot Arena (South-West): Max Level 30 Enchanting Table ringed by 28 Bookshelves + Lapis/XP barrel + Brewing Stand, plus an enlarged 11×11 Sandlot Struggle Arena, Sunset Koi Garden & 4 Corner Watchtowers!"),
-                        new Entry("Sanctuary Ward (100% Mob-Proof Safe Zone)", COLOR_LILAC, "Automatic 73×73 Hostile-Mob Barrier",
-                                "Twilight Town is shielded by an active 73×73 Sanctuary Ward covering every plaza, district, wall, watchtower, roof & overhead airspace: all vanilla & modded hostile mob spawns (including Phantoms & patrols) are blocked, Creepers are defused, and any hostile mob that tries to enter is repelled outside with a golden-cyan barrier shimmer. Villagers, pets & animals roam freely!"),
+                        new Entry("Indestructible Sanctuary Ward (Mob-Proof & Blast-Proof!)", COLOR_LILAC, "Automatic 73×73 Indestructible Safe Zone",
+                                "Twilight Town is shielded by an active 73×73 Indestructible Sanctuary Ward covering every plaza, district, wall, watchtower, roof & overhead airspace:\n"
+                                + "• 100% Explosion & Super Weapon Proof: Deflects TNT, Creepers, Withers, End Crystals, Orbital Strike Cannons, Wither Railguns & Aether Cannons — protects both blocks AND villagers/animals inside town!\n"
+                                + "• 100% Grief-Proof: Blocks fire, lava, TNT placement, Enderman/mob griefing, farmland trampling, and accidental survival block breaking (you can still harvest crops & pick up Waystones/Trading Posts/Gravestones!).\n"
+                                + "• 100% Mob-Proof: Blocks all hostile spawns (including Phantoms & patrols) and repels hostile mobs at the perimeter."),
                         new Entry("Commands & Config", COLOR_CYAN, "Configurable in horizoncore-local.toml",
-                                "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town & Sanctuary Ward status.\n"
+                                "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town, Ward & Indestructible status.\n"
                                 + "• /twilighttown ward — Shows the Sanctuary Ward safe-zone bounds and active status.\n"
-                                + "• /twilighttown build (OP) — Builds the expanded Twilight Town at a temperate spot near you in an existing world.\n"
-                                + "• Configure generation & Sanctuary Ward anytime via [twilight_town] in config/horizoncore-local.toml.")
+                                + "• /twilighttown protect <on|off> (OP) — Toggle indestructible block/explosion protection live anytime (Creative mode always allows editing).\n"
+                                + "• /twilighttown build (OP) — Builds the expanded Twilight Town at a temperate spot near you in an existing world.")
                 )
         ));
 

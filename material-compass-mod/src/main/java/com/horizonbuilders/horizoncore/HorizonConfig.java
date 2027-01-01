@@ -33,6 +33,7 @@ public final class HorizonConfig {
     public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_ENABLED;
     public static final ModConfigSpec.BooleanValue GIVE_CODEX_ON_JOIN;
     public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_SANCTUARY_WARD;
+    public static final ModConfigSpec.BooleanValue TWILIGHT_TOWN_INDESTRUCTIBLE;
     public static final ModConfigSpec.IntValue TWILIGHT_TOWN_WARD_PADDING;
 
     // --- Endgame Super Weapons ---
@@ -136,6 +137,10 @@ public final class HorizonConfig {
         TWILIGHT_TOWN_SANCTUARY_WARD = BUILDER
                 .comment("Protect Twilight Town with a Sanctuary Ward that blocks hostile mob spawns and repels hostile mobs crossing the perimeter.")
                 .define("sanctuaryWard", true);
+
+        TWILIGHT_TOWN_INDESTRUCTIBLE = BUILDER
+                .comment("Make Twilight Town indestructible against explosions (TNT, Creepers, Withers, Super Weapons), fire, mob griefing, farmland trampling, and accidental survival block breaking (crops & Creative mode exempt; toggle anytime via /twilighttown protect on|off).")
+                .define("indestructibleWard", true);
 
         TWILIGHT_TOWN_WARD_PADDING = BUILDER
                 .comment("Extra buffer blocks outside Twilight Town's perimeter walls covered by the Sanctuary Ward.")

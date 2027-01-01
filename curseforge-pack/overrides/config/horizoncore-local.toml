@@ -58,6 +58,8 @@
 	giveCodexOnJoin = true
 	# Protect Twilight Town with a Sanctuary Ward that blocks hostile mob spawns and repels hostile mobs crossing the perimeter.
 	sanctuaryWard = true
+	# Make Twilight Town indestructible against explosions (TNT, Creepers, Withers, Super Weapons), fire, mob griefing, farmland trampling, and accidental survival block breaking (crops & Creative mode exempt; toggle via /twilighttown protect on|off).
+	indestructibleWard = true
 	# Extra buffer blocks outside Twilight Town's perimeter walls covered by the Sanctuary Ward.
 	# Default: 2 | Range: 0 ~ 16
 	wardPadding = 2

@@ -177,6 +177,9 @@ public class SuperWeaponEvents {
     }
 
     public static boolean isBreakableForSuperWeapon(ServerLevel level, BlockPos pos) {
+        if (com.horizonbuilders.horizoncore.world.TwilightTownEvents.isIndestructibleSanctuary(level, pos)) {
+            return false;
+        }
         BlockState state = level.getBlockState(pos);
         if (state.isAir()) {
             return false;

@@ -195,7 +195,7 @@ public class TerraformerStaffItem extends Item {
 
         // Protect Twilight Town Sanctuary Ward from accidental survival terraforming
         boolean creative = sp.getAbilities().instabuild;
-        if (!creative && TwilightTownEvents.isInsideActiveSanctuary(sl, center)) {
+        if (!creative && TwilightTownEvents.isIndestructibleSanctuary(sl, center)) {
             sp.sendOverlayMessage(
                     Component.literal("✦ Protected by Twilight Town's Sanctuary Ward!").withStyle(ChatFormatting.LIGHT_PURPLE)
             );
@@ -603,7 +603,7 @@ public class TerraformerStaffItem extends Item {
         if (!sl.isLoaded(pos)) {
             return false;
         }
-        if (!creative && TwilightTownEvents.isInsideActiveSanctuary(sl, pos)) {
+        if (!creative && TwilightTownEvents.isIndestructibleSanctuary(sl, pos)) {
             return false;
         }
         if (sl.getBlockEntity(pos) != null) {
