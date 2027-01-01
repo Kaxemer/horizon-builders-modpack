@@ -1,6 +1,7 @@
 package com.horizonbuilders.horizoncore.world;
 
 import com.horizonbuilders.horizoncore.HorizonCoreMod;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -8,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
@@ -46,8 +48,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructureSets;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -69,6 +74,9 @@ public final class TwilightTownGenerator {
     public static final int RADIUS = 34;
     public static final int TERRAFORM_APRON = 26;
     private static final int FRINGE_CLEANUP_RADIUS = 5;
+
+    /** Scoreboard tag applied to all Twilight Town stall villagers & pen farm animals so wild-mob sweeps never touch them. */
+    public static final String TOWN_RESIDENT_TAG = "horizoncore_twilight_resident";
 
     /**
      * Suppresses item drops, block-entity loot spills, and cascading neighbor updates
@@ -98,17 +106,38 @@ public final class TwilightTownGenerator {
             "forest", "birch", "savanna", "woodland", "oak", "shrubland", "steppe", "grove"
     );
 
+    private static final List<String> MAJOR_AVOID_STRUCTURE_KEYWORDS = List.of(
+            "village", "outpost", "pillager", "illager", "mansion", "town", "city",
+            "settlement", "camp", "fort", "castle", "tower", "keep", "boss", "arena",
+            "colosseum", "hive", "anthill", "colony", "lair", "bandit", "raider",
+            "dungeon", "monastery", "swamp_hut"
+    );
+
+    private static final List<String> MINOR_AVOID_STRUCTURE_KEYWORDS = List.of(
+            "ruin", "temple", "shrine", "portal", "church", "mill", "farm", "house", "cabin", "hut", "pyramid"
+    );
+
+    private static final List<String> IGNORE_STRUCTURE_KEYWORDS = List.of(
+            "mineshaft", "stronghold", "ancient_city", "trial_chamber", "buried_treasure",
+            "ocean", "shipwreck", "nether", "end_city"
+    );
+
     private TwilightTownGenerator() {}
 
     /**
-     * Searches outward from (startX, startZ) using fast zero-chunk-load biome AND
-     * noise heightmap flatness scoring to find a genuinely flat, dry, sunny,
-     * snow-free Overworld spot so Twilight Town never spawns in a hole or cliffside.
+     * Searches outward from (startX, startZ) using fast zero-chunk-load biome,
+     * noise heightmap flatness, and structure-set clearance scoring to find a genuinely
+     * flat, dry, sunny, snow-free Overworld spot well away from villages and mob structures.
      */
     public static BlockPos findTemperateSite(ServerLevel level, int startX, int startZ) {
         int bestX = startX;
         int bestZ = startZ;
         int bestScore = Integer.MIN_VALUE;
+
+        ChunkGeneratorStructureState structureState = level.getChunkSource().getGeneratorState();
+        List<Holder<StructureSet>> majorAvoidSets = new ArrayList<>();
+        List<Holder<StructureSet>> minorAvoidSets = new ArrayList<>();
+        collectAvoidedStructureSets(structureState, majorAvoidSets, minorAvoidSets);
 
         int maxRings = 25;
         int step = 96;
@@ -128,16 +157,17 @@ public final class TwilightTownGenerator {
                     if (biomeScore < 0) {
                         continue;
                     }
+                    int structureScore = scoreStructureClearance(structureState, majorAvoidSets, minorAvoidSets, x, z);
                     int flatnessScore = scoreTerrainFlatness(level, x, z);
                     int distPenalty = ring * 2;
-                    int total = biomeScore + flatnessScore - distPenalty;
+                    int total = biomeScore + flatnessScore + structureScore - distPenalty;
                     if (total > bestScore) {
                         bestScore = total;
                         bestX = x;
                         bestZ = z;
                     }
-                    // Early exit only when BOTH biome is ideal AND terrain is genuinely flat & dry
-                    if (biomeScore >= 90 && flatnessScore >= 85) {
+                    // Early exit only when biome is ideal, terrain is flat & dry, AND clear of villages/mob areas
+                    if (biomeScore >= 90 && flatnessScore >= 85 && structureScore == 0) {
                         return resolveSiteElevation(level, x, z);
                     }
                 }
@@ -148,6 +178,92 @@ public final class TwilightTownGenerator {
         }
 
         return resolveSiteElevation(level, bestX, bestZ);
+    }
+
+    private static void collectAvoidedStructureSets(
+            ChunkGeneratorStructureState structureState,
+            List<Holder<StructureSet>> majorOut,
+            List<Holder<StructureSet>> minorOut
+    ) {
+        for (Holder<StructureSet> holder : structureState.possibleStructureSets()) {
+            ResourceKey<StructureSet> key = holder.unwrapKey().orElse(null);
+            if (key == null) {
+                continue;
+            }
+            if (key.equals(BuiltinStructureSets.VILLAGES)
+                    || key.equals(BuiltinStructureSets.PILLAGER_OUTPOSTS)
+                    || key.equals(BuiltinStructureSets.WOODLAND_MANSIONS)
+                    || key.equals(BuiltinStructureSets.SWAMP_HUTS)
+                    || key.equals(BuiltinStructureSets.ABANDONED_CAMP)) {
+                majorOut.add(holder);
+                continue;
+            }
+            if (key.equals(BuiltinStructureSets.RUINED_PORTALS)
+                    || key.equals(BuiltinStructureSets.TRAIL_RUINS)
+                    || key.equals(BuiltinStructureSets.DESERT_PYRAMIDS)
+                    || key.equals(BuiltinStructureSets.JUNGLE_TEMPLES)) {
+                minorOut.add(holder);
+                continue;
+            }
+            String path = key.identifier().getPath().toLowerCase(Locale.ROOT);
+            boolean ignored = false;
+            for (String ign : IGNORE_STRUCTURE_KEYWORDS) {
+                if (path.contains(ign)) {
+                    ignored = true;
+                    break;
+                }
+            }
+            if (ignored) {
+                continue;
+            }
+            boolean addedMajor = false;
+            for (String kw : MAJOR_AVOID_STRUCTURE_KEYWORDS) {
+                if (path.contains(kw)) {
+                    majorOut.add(holder);
+                    addedMajor = true;
+                    break;
+                }
+            }
+            if (!addedMajor) {
+                for (String kw : MINOR_AVOID_STRUCTURE_KEYWORDS) {
+                    if (path.contains(kw)) {
+                        minorOut.add(holder);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Pure-math check (zero chunk generation) that penalizes sites near vanilla or modded
+     * villages, pillager outposts, mansions, boss arenas, anthills, or surface ruins.
+     */
+    private static int scoreStructureClearance(
+            ChunkGeneratorStructureState structureState,
+            List<Holder<StructureSet>> majorAvoidSets,
+            List<Holder<StructureSet>> minorAvoidSets,
+            int wx,
+            int wz
+    ) {
+        int chunkX = wx >> 4;
+        int chunkZ = wz >> 4;
+        int penalty = 0;
+        // Major settlements & mob structures: keep at least 7 chunks (~112 blocks) clear
+        for (Holder<StructureSet> set : majorAvoidSets) {
+            if (structureState.hasStructureChunkInRange(set, chunkX, chunkZ, 7)) {
+                penalty -= 550;
+                break;
+            }
+        }
+        // Minor surface ruins/portals: keep at least 5 chunks (~80 blocks) clear
+        for (Holder<StructureSet> set : minorAvoidSets) {
+            if (structureState.hasStructureChunkInRange(set, chunkX, chunkZ, 5)) {
+                penalty -= 200;
+                break;
+            }
+        }
+        return penalty;
     }
 
     /**
@@ -309,6 +425,10 @@ public final class TwilightTownGenerator {
         // 1. Full-height top-down silent clearing, solid foundation, paved plaza & 360° smooth terraforming apron
         terraformSite(level, ox, oy, oz, true);
 
+        // 1b. Clear any pre-existing wild mobs (horses, herds, stray villagers, hostiles, modded mobs)
+        // across the entire terraformed site BEFORE spawning Twilight Town's own villagers & farm animals
+        cleanupWildMobs(level, origin, false, false);
+
         // 2. Perimeter stone-brick courtyard wall, 4 corner watchtowers & 3 grand arched gateways
         buildPerimeterWallsAndGateways(level, ox, oy, oz);
         buildCornerWatchtowers(level, ox, oy, oz);
@@ -351,20 +471,24 @@ public final class TwilightTownGenerator {
         buildStreetlampsAndGreenery(level, ox, oy, oz);
         buildOuterAccessStairs(level, ox, oy, oz);
 
-        // 10. Sweep any dropped items (flowers, seeds, dirt, saplings) & falling blocks across the full site
+        // 10. Sweep dropped items/falling blocks & any stray wild mobs (never touching tagged TT villagers/animals)
         cleanupLooseEntities(level, origin, false);
+        cleanupWildMobs(level, origin, true, true);
 
         return new BlockPos(ox, oy + 1, oz + 7);
     }
 
     /**
      * Re-terraforms the 26-block outer meadow apron around an existing Twilight Town, rebuilds the
-     * 3 smooth gateway approach roads, and sweeps loose items/falling blocks without touching buildings.
+     * 3 smooth gateway approach roads, and sweeps loose items/falling blocks + wild non-resident mobs
+     * without touching town buildings, Twilight Town villagers/farm animals, or player pets.
      */
     public static int terraformApronAndClean(ServerLevel level, BlockPos origin) {
         terraformSite(level, origin.getX(), origin.getY(), origin.getZ(), false);
         buildOuterAccessStairs(level, origin.getX(), origin.getY(), origin.getZ());
-        return cleanupLooseEntities(level, origin, true);
+        int items = cleanupLooseEntities(level, origin, true);
+        int wildMobs = cleanupWildMobs(level, origin, true, true);
+        return items + wildMobs;
     }
 
     /**
@@ -623,6 +747,40 @@ public final class TwilightTownGenerator {
         }
         for (FallingBlockEntity falling : level.getEntitiesOfClass(FallingBlockEntity.class, box)) {
             falling.discard();
+            removed++;
+        }
+        return removed;
+    }
+
+    /**
+     * Clears pre-existing wild mobs (horses, herds, stray villagers, wandering traders,
+     * hostiles, modded critters) inside Twilight Town (or the full terraformed apron during
+     * initial generation), while strictly preserving Twilight Town's own tagged stall villagers
+     * and farm pen animals (plus any custom-named or persistent/player-tamed mobs).
+     */
+    public static int cleanupWildMobs(
+            ServerLevel level,
+            BlockPos origin,
+            boolean insideTownOnly,
+            boolean preservePersistent
+    ) {
+        int r = insideTownOnly ? (RADIUS + 2) : (RADIUS + TERRAFORM_APRON);
+        AABB box = new AABB(
+                origin.getX() - r, origin.getY() - 12, origin.getZ() - r,
+                origin.getX() + r + 1, Math.min(level.getMaxY(), origin.getY() + 64), origin.getZ() + r + 1
+        );
+        int removed = 0;
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, box)) {
+            if (mob.entityTags().contains(TOWN_RESIDENT_TAG)) {
+                continue;
+            }
+            if (mob.hasCustomName()) {
+                continue;
+            }
+            if (preservePersistent && mob.isPersistenceRequired()) {
+                continue;
+            }
+            mob.discard();
             removed++;
         }
         return removed;
@@ -1682,6 +1840,7 @@ public final class TwilightTownGenerator {
         if (villager != null) {
             villager.snapTo(x, y, z, yaw, 0.0F);
             villager.setPersistenceRequired();
+            villager.addTag(TOWN_RESIDENT_TAG);
             level.addFreshEntity(villager);
         }
     }
@@ -1770,6 +1929,7 @@ public final class TwilightTownGenerator {
         if (animal != null) {
             animal.snapTo(x, y, z, 180.0F, 0.0F);
             animal.setPersistenceRequired();
+            animal.addTag(TOWN_RESIDENT_TAG);
             level.addFreshEntity(animal);
         }
     }

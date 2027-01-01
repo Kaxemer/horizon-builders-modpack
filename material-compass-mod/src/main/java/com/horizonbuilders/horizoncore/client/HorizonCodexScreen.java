@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.16.2 • MC 26.3 • 121 Mods"),
+                Component.literal("v1.16.3 • MC 26.3 • 121 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,

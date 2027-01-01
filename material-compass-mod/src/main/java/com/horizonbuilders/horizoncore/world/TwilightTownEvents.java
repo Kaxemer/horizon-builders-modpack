@@ -154,15 +154,19 @@ public class TwilightTownEvents {
     }
 
     /**
-     * Sanctuary Ward Layer 1: Blocks natural & ambient hostile mob spawn placement checks
-     * anywhere inside Twilight Town (including roofs, walls & airspace).
+     * Sanctuary Ward Layer 1: Blocks ALL hostile mob spawn checks AND natural/chunk-gen wild
+     * animal/ambient spawns (such as wild horses/herds/bats) inside Twilight Town, while leaving
+     * breeding, Golden Animal Lasso, Pasture Horn, Spawn Eggs & Twilight Town's own residents untouched.
      */
     @SubscribeEvent
     public void onSpawnPlacementCheck(MobSpawnEvent.SpawnPlacementCheck event) {
         if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get()) {
             return;
         }
-        if (event.getEntityType().getCategory() != MobCategory.MONSTER) {
+        boolean isMonster = event.getEntityType().getCategory() == MobCategory.MONSTER;
+        EntitySpawnReason reason = event.getSpawnType();
+        boolean isWildNatural = reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION;
+        if (!isMonster && !isWildNatural) {
             return;
         }
         ServerLevel level = event.getLevel().getLevel();
@@ -181,17 +185,24 @@ public class TwilightTownEvents {
 
     /**
      * Sanctuary Ward Layer 2: Blocks special hostile spawns (Phantoms, Patrols, Sieges,
-     * Reinforcements, Modded Monsters) that bypass standard placement checks.
+     * Reinforcements, Modded Monsters) AND natural/chunk-gen wild passive mobs inside Twilight Town
+     * (never blocks STRUCTURE residents, BREEDING, Pasture Horn, Golden Lasso, or Spawn Eggs).
      */
     @SubscribeEvent
     public void onFinalizeSpawn(FinalizeSpawnEvent event) {
         if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get()) {
             return;
         }
-        if (event.getSpawnType() == EntitySpawnReason.COMMAND) {
+        EntitySpawnReason reason = event.getSpawnType();
+        if (reason == EntitySpawnReason.COMMAND || reason == EntitySpawnReason.STRUCTURE) {
             return;
         }
-        if (!isHostileMob(event.getEntity())) {
+        boolean isHostile = isHostileMob(event.getEntity());
+        boolean isWildNatural = reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION;
+        if (!isHostile && !isWildNatural) {
+            return;
+        }
+        if (event.getEntity().entityTags().contains(TwilightTownGenerator.TOWN_RESIDENT_TAG)) {
             return;
         }
         ServerLevel level = event.getLevel().getLevel();
@@ -228,12 +239,13 @@ public class TwilightTownEvents {
             return;
         }
 
-        // Delayed post-generation cleanup: sweeps any ownerless flowers/seeds/dirt/saplings
-        // or falling blocks spawned by first-tick chunk/leaf/water updates around Twilight Town.
+        // Delayed post-generation cleanup: sweeps any ownerless flowers/seeds/dirt/saplings,
+        // falling blocks, and stray wild non-resident mobs (like wild horses) inside Twilight Town.
         if (postGenCleanupTicks > 0) {
             postGenCleanupTicks--;
             if ((postGenCleanupTicks % 5) == 0) {
                 TwilightTownGenerator.cleanupLooseEntities(overworld, origin, true);
+                TwilightTownGenerator.cleanupWildMobs(overworld, origin, true, true);
             }
         }
 
