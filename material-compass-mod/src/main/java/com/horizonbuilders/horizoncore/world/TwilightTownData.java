@@ -63,7 +63,7 @@ public class TwilightTownData extends SavedData {
     }
 
     public BlockPos getSpawnPos() {
-        return new BlockPos(originX, originY + 1, originZ + 5);
+        return new BlockPos(originX, originY + 1, originZ + 7);
     }
 
     public void setGenerated(BlockPos origin) {

@@ -17,7 +17,7 @@ DATAPACK_DIR = ROOT / "builders-qol-datapack"
 
 PACK_NAME = "Horizon Builders"
 PACK_SLUG = "horizon-builders"
-PACK_VERSION = "1.14.2"
+PACK_VERSION = "1.15.0"
 PACK_AUTHOR = "Horizon Builders Team"
 MC_VERSION = "26.3"
 NEOFORGE_VERSION = "26.3.0.119"
@@ -211,11 +211,15 @@ def build_modlist_html(mod_jar_name: str) -> str:
         items.append(f'<li><a href="{url}">{m["name"]}</a> ({m["category"]})</li>')
     items.append(
         f"<li><strong>Horizon Pack Core ({mod_jar_name})</strong> — Custom bundled mod: "
+        "Expanded 69&times;69 Twilight Town Temperate Spawn &amp; Full 12-Stall Populated Trading Hall + "
+        "Full 8-Stall Guild Trading Hall Charter + Guaranteed Master Cleric Bottles o' Enchanting + "
+        "Gaia's Terraformer Staff (5 Brush Modes + 10-Step /terraundo) + "
+        "Searchable 18-Chapter Horizon Builders Codex (incl. Mekanism Chemical Reactions Guide) + "
         "4 Endgame Super Weapons (Orbital Strike, Wither Railgun, Pearl &amp; Mob Cannon, Aether Nova) + "
-        "Twilight Town Temperate Spawn &amp; Trading Hall + Searchable Horizon Builders Codex + Prospector's Ore Lens + "
+        "Soulslike Boss Weapons &amp; Lord Souls + Prospector's Ore Lens + "
         "Kingdom Hearts Keyblades (Glide/Superglide &amp; Oathkeeper+Oblivion Dual-Wield) + "
         "Super Monkey Balls &amp; Golden Banana + Max-Level Enchantment Visualizer &amp; Mastery Tome + "
-        "Material Compass + Guild Trading Hall Charter + 3-Tier Sonic Riders Extreme Gear Hoverboards + "
+        "Material Compass + 3-Tier Sonic Riders Extreme Gear Hoverboards + "
         "Conflict-Free Keybind Preset Manager (/horizonkeys) + Builder's QoL Recipes</li>"
     )
     return "<ul>\n" + "\n".join(items) + "\n</ul>\n"
@@ -307,7 +311,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    for doc_name in ("SERVER_SETUP.md", "MODPACK_GUIDE.md", "KEYBINDS.md"):
+    for doc_name in ("SERVER_SETUP.md", "MODPACK_GUIDE.md", "MEKANISM_CHEMISTRY_GUIDE.md", "KEYBINDS.md"):
         src_doc = ROOT / doc_name
         if src_doc.exists():
             shutil.copy2(src_doc, server_dir / doc_name)

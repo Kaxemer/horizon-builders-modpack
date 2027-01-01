@@ -75,3 +75,11 @@
 [keybinds]
 	# Automatically apply the Horizon Builders conflict-free keybind preset once per presetVersion (preserves video/audio settings and later manual rebinds).
 	autoApplyKeybindPreset = true
+
+[terraformer]
+	# Enable Gaia's Terraformer Staff (Flatten, Excavate, Raise, Smooth, Surface Paint) and /terraundo.
+	enabled = true
+	# Maximum horizontal brush radius in blocks allowed for Gaia's Terraformer Staff.
+	# Default: 9 | Range: 2 ~ 12
+	maxRadius = 9
+

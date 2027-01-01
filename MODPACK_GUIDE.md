@@ -1,12 +1,13 @@
 # Horizon Builders (Minecraft 26.3 • NeoForge) — Player & Pack Guide
 
-Welcome to **Horizon Builders** (`v1.14.2`), a 120-mod Soulslike Boss Weaponry, Super Weapon World Trials, Twilight Town spawn, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
+Welcome to **Horizon Builders** (`v1.15.0`), a 120-mod Soulslike Boss Weaponry, Super Weapon World Trials, expanded Twilight Town spawn, Gaia's Terraformer Staff, exploration, bosses & dimensions, schematics & building, Super Monkey Ball, Kingdom Hearts Keyblades, armor & gear, Equivalent Exchange (Covalence/ProjectE), grindy tech & magic, cooking, farming & fishing, teams, enchanting mastery, villager trading, and transportation modpack for **Minecraft Java 26.3 (NeoForge 26.3.0.119)**.
 
 > **Keybinds:** Horizon Builders ships a pre-audited **conflict-free keybind preset** (`config/horizon-keybinds.json`, auto-applied once by `Horizon Pack Core` without touching your video/audio settings). See [`KEYBINDS.md`](./KEYBINDS.md) for the full keybind reference and use `/horizonkeys audit` or `/horizonkeys apply` in-game anytime.
+> **Mekanism Chemistry Guide:** See [`MEKANISM_CHEMISTRY_GUIDE.md`](./MEKANISM_CHEMISTRY_GUIDE.md) and the searchable **`★ Mekanism Chem`** chapter in your in-game Horizon Builders Codex!
 
 ---
 
-## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.10.1.jar`)
+## 1. Custom Mod: Horizon Pack Core (`horizoncore-1.11.0.jar`)
 
 ### Soulslike Boss Weapons & Lord Souls (Inspired by Marium's Soulslike Weaponry!)
 Defeat the **Wither** (`1×`), **Ender Dragon** (`2×`), **Warden** (`1×`), **Elder Guardian** (`1×`), **Super Weapon Trial Guardians** (`1×`), or **any modded boss** (*Twilight Forest, Antarchy, World Bosses, Bosses of Mass Destruction, Mutant Monsters*) to claim **Lord Souls** *(Sneak + Right-Click a spare Lord Soul to absorb it for +150 XP & Regeneration II)* and forge **5 oversized, fire-resistant, fully enchantable (`#minecraft:swords`) Boss Weapons** with crisp vanilla combat & Right-Click Weapon Arts:
@@ -37,20 +38,32 @@ Super Weapons **cannot be crafted** — only **ONE of each** exists per world! R
   - **`Tactical Strike (No Grief)`**: Full orbital plasma beam & 90 AOE shockwave with **zero blocks broken**!
 - **Admin Command**: Operators can run `/trials reset <aether|wither|pearl|orbital>` if a server ever wants to re-open a Trial, and global No-Grief can be toggled under `[super_weapons]` in `horizoncore-local.toml`.
 
-### Twilight Town Safe-Zone Hub, Trading Hall & Max-Level Enchanting (Temperate Non-Arctic Spawn!)
-Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds a warm Kingdom Hearts–inspired **Twilight Town**:
-- **Sanctuary Ward (100% Mob-Proof Safe Zone!)**: Automatically protects the entire `49×49` town footprint (walls, gateways, roofs, and airspace) — cancels all vanilla & modded hostile mob spawns (including Phantoms & patrols), defuses Creepers, and smoothly repels any hostile mob attempting to cross the perimeter with a golden-cyan barrier shimmer! Friendly villagers, pets, and animals roam freely. Configurable under `[twilight_town]` (`sanctuaryWard`, `wardPadding`) in `config/horizoncore-local.toml`.
-- **Station Heights Clock Tower (North)**: Soaring sandstone & brick tower with 4 glowing clock faces, climbable interior spiral stairs, and a sunset overlook balcony with a **Welcome Chest** (including a **Paopu Fruit**, **Golden Bananas**, and a spare Codex).
-- **Moogle Synthesis & Smithy Shop (North-East)**: Full Day-1 workstations (Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, Grindstone) plus a **Starter Supply Barrel** (stone tools, food, torches, Compass & Spyglass).
-- **"The Usual Spot" Bakery & Inn (North-West)**: Cozy hangout with **Beds** ready to set your spawn, Smoker, Campfire hearth, Bookshelves, and food barrel.
-- **Twilight Market Trading Hall (South-East)**: Warm sandstone-and-brick **8-stall covered Kingdom Hearts Market Arcade** with striped wool stall canopies, stained-glass sunset skylights, Village Bell, 8 workstation-equipped mob-proof stalls (**2 Lecterns, Fletching Table, Cartography Table, Blast Furnace, Smithing Table, Stonecutter, Brewing Stand**), **2 persistent starter villagers** already ready to trade (+ 6 open stalls for **Easy Villagers**), a **Central Emerald Pedestal** ready for a **Trading Post**, and a trade barrel with starter Emeralds, Paper, Books & a Name Tag!
-- **Yen Sid's Arcane Enchanting Pavilion (South-West Plaza)**: Open-arch amethyst-and-brick Twilight gazebo featuring a ready-to-use **Max Level 30 Enchanting Table** surrounded by **28 Bookshelves** (clear 3×3 air ring — works for both Vanilla & **Enchanting Infuser**!), plus a starter **Arcane Supply Barrel** (32 Lapis Lazuli, 6 Books, 12 Bottles o' Enchanting, 4 Amethyst Shards), **Anvil**, **Grindstone**, and **Lectern**!
-- **The Sandlot Struggle Courtyard (South-West)**: Iconic raised oak-and-brick sparring ring with spectator benches & cherry blossom trees.
+### Expanded Twilight Town Safe-Zone City (69×69), Full 12-Stall Trading Hall & Max Enchanting
+Every brand-new world automatically scans outward from `(0, 0)` for a **sunny, temperate, snow-free Overworld biome** (Plains, Meadow, Cherry Grove, Forest, or Savanna — never an arctic/frozen biome or ocean!), sets world spawn there, and builds an expanded **`69×69`** Kingdom Hearts–inspired **Twilight Town**:
+- **Sanctuary Ward (73×73 Mob-Proof Safe Zone!)**: Automatically protects the entire expanded town footprint (walls, 4 corner watchtowers, gateways, roofs, and airspace up to `+52` blocks) — cancels all vanilla & modded hostile mob spawns (including Phantoms & patrols), defuses Creepers, and smoothly repels any hostile mob attempting to cross the perimeter with a golden-cyan barrier shimmer! Friendly villagers, pets, and animals roam freely. Configurable under `[twilight_town]` (`sanctuaryWard`, `wardPadding`) in `config/horizoncore-local.toml`.
+- **Grand Station Heights Clock Tower (North, 11×11, 38 blocks tall)**: Soaring sandstone & brick tower with **5×5 glowing clock dials** on all 4 faces, climbable interior spiral stairs, and a wide sunset overlook balcony with benches & a **Welcome Chest** (2× **Paopu Fruit**, 4× **Golden Bananas**, 2× Spyglasses, food, torches & a spare Codex).
+- **Grand Twilight Market Trading Hall (South-East, 23×15 — ALL 12 STANDS FULL!)**: Warm vaulted sandstone-and-brick covered Kingdom Hearts Market Arcade with **12 mob-proof villager stalls** (6 North + 6 South — **2 Librarians, Cleric, Fletcher, Cartographer, Farmer, Armorer, Toolsmith, Weaponsmith, Stone Mason, Butcher & Shepherd**), **ALL 12 pre-populated with persistent villagers** ready to trade on Minute 1, a **Central Emerald Pedestal** ready for a **Trading Post**, Village Bell, Crafting Table, Anvil, 4 chests & starter Emeralds/Paper/Books/Name Tags barrel!
+- **Guaranteed Master Cleric Bottles o' Enchanting**: Every Master-level (Level 5) Cleric is guaranteed to offer **Bottles o' Enchanting** (`3 Emeralds → 1 Bottle o' Enchanting`) **in addition to** End Remastered's **Evil Eye** and Nether Wart trades — never overwritten by RNG!
+- **Expanded Moogle Synthesis & Smithy Guildhouse (North-East, 11×11)**: Multiplayer Day-1 workshop with double Furnaces, Blast Furnaces, Smokers, Anvils, Crafting Tables, Smithing Table, Stonecutter, Grindstone, Loom, Cartography & Fletching Tables plus **2 Starter Supply Barrels**.
+- **Expanded "The Usual Spot" Twilight Inn & Bakery (North-West, 11×11)**: Cozy hangout with **6 colorful Beds** ready for a whole multiplayer crew to set spawn on Night 1, Campfire hearth, 2 Smokers, Bookshelves, and **2 Pantry Barrels**.
+- **New Districts**: **Communal Town Storage Warehouse** (12 double chests + 8 barrels), **Irrigated Starter Crop Garden** (Wheat, Carrots, Potatoes & Harvest Barrel), **Covered Sunset Tram Stop & Waystone Plaza**, **Blossom Rest Park**, **South Courtyard Stables/Paddock**, **Sunset Koi Garden**, **4 Corner Watchtowers**, and an enlarged **`11×11` Sandlot Struggle Arena**!
+- **Yen Sid's Arcane Enchanting Pavilion (South-West Plaza)**: Open-arch amethyst-and-brick Twilight gazebo featuring a ready-to-use **Max Level 30 Enchanting Table** surrounded by **28 Bookshelves** (clear 3×3 air ring — works for both Vanilla & **Enchanting Infuser**!), plus a starter **Arcane Supply Barrel** (64 Lapis Lazuli, 12 Books, 24 Bottles o' Enchanting, 8 Amethyst Shards), **Brewing Stand**, **Anvil**, **Grindstone**, and **Lectern**!
 - **Commands**: `/twilighttown locate` shows coordinates & ward status; `/twilighttown ward` inspects Sanctuary Ward bounds; operators can run `/twilighttown build` in existing worlds.
 
-### Horizon Builders Codex (Searchable 16-Chapter In-Game Guide & Deep-Dive Walkthroughs!)
+### Gaia's Terraformer Staff (Easier Survival Terraforming + 10-Step `/terraundo`!)
+Shape hills, clear building pads, smooth cliffs, and re-turf scarred ground in seconds without Creative commands:
+- **Recipe**: Top row: `Gold Ingot + Amethyst Shard + Gold Ingot` · Middle row: `Iron Pickaxe + Stick + Iron Shovel` · Bottom row: `Copper Ingot + Stick + Copper Ingot`.
+- **Controls**:
+  - **Right-Click Block**: Apply active brush at target block.
+  - **Sneak + Right-Click Air**: Cycle **5 Modes** (`Flatten / Level` → `Excavate / Clear` → `Raise / Mound` → `Smooth / Blend` → `Surface Paint / Turf`).
+  - **Sneak + Right-Click Block**: Cycle **Brush Radius** (`2 / 3 / 5 / 7 / 9` blocks — configurable under `[terraformer]` in `horizoncore-local.toml`).
+  - **Offhand Block**: Hold any solid block in your offhand to choose your fill/paint material (empty offhand uses inventory terrain blocks, or turns bare dirt/stone/gravel into lush **Grass Blocks** in Surface Paint mode!).
+  - **`/terraundo`**: Cleanly reverts up to **10 previous terraforming strokes** per player!
+- **Multiplayer Safe**: Auto-magnetizes excavated terrain drops straight into your inventory, never touches chests/machines/spawners/bedrock, and respects Twilight Town's Sanctuary Ward!
+
+### Horizon Builders Codex (Searchable 18-Chapter In-Game Guide & Mekanism Chemistry Reference!)
 - **Auto-Delivered** to every player on first login (and craftable anytime with **1 Book + 1 Amethyst Shard**, or via `/horizoncodex`).
-- **Right-Click** to open the **16-chapter illustrated Codex** with a **scrollable sidebar** and **live Search bar** covering **4 dedicated step-by-step deep-dive mod walkthroughs** (**`★ AE2 Guide`**, **`★ Mekanism Guide`**, **`★ Powah & ProjectE`**, **`★ Occultism & Forge`**) plus Twilight Town, Super Weapons & Trials, **Simple Schematics**, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and every major mod in the pack!
+- **Right-Click** to open the **18-chapter illustrated Codex** with a **scrollable sidebar** and **live Search bar** covering **5 dedicated step-by-step deep-dive mod walkthroughs** (**`★ AE2 Guide`**, **`★ Mekanism Guide`**, **`★ Mekanism Chem`** *(complete HCl, Sulfuric Acid, 4×/5× Slurries, Ethylene/HDPE, Fissile Fuel `UF6`, Polonium/Plutonium/Antimatter, Fusion Deuterium/Tritium/D-T & Sodium Cooling reference!)*, **`★ Powah & ProjectE`**, **`★ Occultism & Forge`**) plus Expanded Twilight Town, Gaia's Terraformer Staff, Super Weapons & Trials, **Simple Schematics**, Keyblades & Dual-Wield, Prospector's Ore Lens, Super Monkey Balls, Hoverboards, recipes, keybinds, and every major mod in the pack!
 
 ### Prospector's Ore Lens (See-Through 3D Ore Highlighter!)
 Companion to the Material Compass that pulses a resonant scrying wave to **highlight nearby ores directly through stone & deepslate walls** with glowing, color-coded 3D outlines!
@@ -111,14 +124,14 @@ Craft and hop inside translucent 3D rolling spheres straight out of **Super Monk
 - **Sneak + Right-Click in the air** to cycle **16 built-in presets**: *Diamond, Iron, Gold, Copper, Redstone, Lapis, Emerald, Coal, Ancient Debris, Nether Quartz, Calcite, Tuff, Clay, Terracotta, Amethyst Block, Budding Amethyst*.
 - **Right-Click** to scan loaded chunks (64-block horizontal radius by default). The animated copper-and-amethyst needle locks onto the nearest vein/deposit, displays distance + heading + elevation in your action bar, and pulses subtle directional guide particles. Pair it with the **Prospector's Ore Lens** once you get within 24 blocks to see every ore vein through the walls!
 
-### Guild Trading Hall Charter (Instant 8-Stall Trading Hall)
+### Guild Trading Hall Charter (Instant Full 8-Stall Trading Hall)
 - **Recipe**: Top row: Log + Paper + Log · Middle row: Bookshelf + Emerald Block + Bookshelf · Bottom row: 3 Stone Bricks.
 - **Sneak + Right-Click ground** → Previews the `11×15` footprint with glowing corner particle beacons so you can line it up cleanly.
 - **Right-Click ground** → Instantly builds a mob-proof, lantern-lit **8-Stall Covered Guild Trading Hall** facing your direction, complete with:
-  - 8 enclosed stalls with starter workstations (**2 Lecterns, Fletching Table, Cartography Table, Smithing Table, Blast Furnace, Stonecutter, Brewing Stand**) and top trapdoor locks to keep villagers safe.
+  - **8 enclosed stalls ALL pre-populated with persistent villagers** and starter workstations (**2 Lecterns, Fletching Table, Cartography Table, Smithing Table, Blast Furnace, Stonecutter, Brewing Stand**) plus top trapdoor locks to keep villagers safe.
   - A central **Emerald Pedestal** ready for a **Trading Post** block so you can trade with every stall from one spot.
   - Back-wall utility station with a **Village Bell**, **2 Storage Chests**, **Crafting Table**, and **Anvil**.
-  - Pairs directly with **Easy Villagers** (pick villagers up in your inventory and drop them straight into stalls!) and **Trade Cycling** (1-click trade reroll button in the trade UI).
+  - Pairs directly with **Easy Villagers** (pick villagers up in your inventory and swap stalls anytime!) and **Trade Cycling** (1-click trade reroll button in the trade UI).
 
 ### Sonic Riders–Style Extreme Gear Hoverboards (3 Tiers!)
 Craft and ride 3 tiers of glowing 3D hoverboards with **Sonic Riders standing surfer stance & Air Gauge physics**:

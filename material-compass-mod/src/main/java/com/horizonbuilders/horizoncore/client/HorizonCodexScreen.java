@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.14.0 • MC 26.3 • 120 Mods"),
+                Component.literal("v1.15.0 • MC 26.3 • 120 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -429,24 +429,24 @@ public class HorizonCodexScreen extends Screen {
         // 2. Twilight Town Spawn
         list.add(new Chapter(
                 "Twilight Town",
-                "Twilight Town — Temperate Starting Town",
-                "Inspired by Kingdom Hearts • Guaranteed Sunny / Temperate Spawn (No Arctic Spawns!)",
+                "Twilight Town — Expanded Starting City",
+                "Inspired by Kingdom Hearts • Expanded 69×69 Walled Town • Guaranteed Sunny / Temperate Spawn",
                 List.of(
                         new Entry("No More Freezing / Arctic Spawns", COLOR_SUNSET, "Automatic World-Gen Spawn Finder",
-                                "Whenever a brand-new world is created, Horizon Pack Core searches outward from (0, 0) for a lush, temperate, snow-free Overworld biome (Plains, Meadow, Cherry Grove, Forest, or Savanna) and moves world spawn right into Twilight Town's central plaza."),
-                        new Entry("Landmarks of Twilight Town", COLOR_GOLD, "Fully Lit, Mob-Proof & Starter-Friendly",
-                                "• Station Heights Clock Tower (North): Iconic brick & sandstone tower with 4 glowing clock faces, spiral stairs to the sunset balcony, and a welcome chest on the perch.\n"
-                                + "• Moogle Synthesis & Smithy (North-East): Crafting Table, Furnace, Blast Furnace, Anvil, Smithing Table, Stonecutter, Loom, and a starter supply barrel.\n"
-                                + "• The Usual Spot Inn (North-West): Warm hangout with Beds to set your spawn, Smoker, Bookshelves, and cozy lanterns.\n"
-                                + "• Twilight Market Trading Hall (South-East): Themed 8-stall covered market arcade with striped wool canopies, workstations, 2 starter villagers + 6 open stalls for Easy Villagers, a Central Emerald Pedestal ready for a Trading Post, Village Bell, and starter Emeralds barrel!\n"
-                                + "• Yen Sid's Arcane Enchanting Pavilion (South-West Plaza): Ready-to-use Max Level 30 Enchanting Table ringed by 28 Bookshelves (works with Vanilla & Enchanting Infuser!), plus a Lapis/Books/XP-Bottle supply barrel, Anvil, Grindstone & Lectern!\n"
-                                + "• The Sandlot Courtyard (South-West): Raised Struggle sparring ring, benches & cherry blossom trees."),
-                        new Entry("Sanctuary Ward (100% Mob-Proof Safe Zone)", COLOR_LILAC, "Automatic Hostile-Mob Barrier",
-                                "Twilight Town is shielded by an active 49x49 Sanctuary Ward covering the plaza, gateways, walls, roofs & overhead airspace: all vanilla & modded hostile mob spawns (including Phantoms & patrols) are blocked, Creepers are defused, and any hostile mob that tries to enter is repelled outside with a golden-cyan barrier shimmer. Villagers, pets & animals roam freely!"),
+                                "Whenever a brand-new world is created, Horizon Pack Core searches outward from (0, 0) for a lush, temperate, snow-free Overworld biome (Plains, Meadow, Cherry Grove, Forest, or Savanna) and moves world spawn right into Twilight Town's Grand Central Plaza."),
+                        new Entry("Grand Landmarks & Full-Stand Market", COLOR_GOLD, "69×69 Walled Hub • Multiplayer Day-1 Ready!",
+                                "• Grand Station Heights Clock Tower (North): Soaring 11×11, 38-block brick & sandstone tower with 5×5 glowing clock dials on all 4 sides, spiral stairs, sunset overlook balcony & Welcome Perch Chest (Paopu Fruit + Golden Bananas!).\n"
+                                + "• Grand Twilight Market Trading Hall (South-East): Expanded 23×15 covered market arcade with 12 FULL villager stalls (2 Librarians, Cleric, Fletcher, Cartographer, Farmer, Armorer, Toolsmith, Weaponsmith, Mason, Butcher & Shepherd — all 12 populated with persistent villagers!), Central Emerald Pedestal for a Trading Post, Village Bell, chests & starter Emeralds barrel!\n"
+                                + "• Expanded Moogle Synthesis & Smithy Guildhouse (North-East): Full multiplayer workshop (double Furnaces, Blast Furnaces, Smokers, Anvils, Crafting Tables, Smithing, Stonecutter, Grindstone, Loom, Cartography) + 2 starter barrels & chests.\n"
+                                + "• Expanded 'The Usual Spot' Twilight Inn (North-West): Cozy inn with 6 colorful Beds for multiplayer Night-1 spawn, Campfire hearth, Smokers, Bookshelves & bakery pantry barrels.\n"
+                                + "• Town Warehouse, Crop Garden, Tram Stop & Stables: Communal Storage House (12 double chests + barrels), irrigated starter crop garden, Covered Sunset Tram Stop with Waystone Pedestal, and South Courtyard Stables!\n"
+                                + "• Yen Sid's Arcane Enchanting Pavilion & Grand Sandlot Arena (South-West): Max Level 30 Enchanting Table ringed by 28 Bookshelves + Lapis/XP barrel + Brewing Stand, plus an enlarged 11×11 Sandlot Struggle Arena, Sunset Koi Garden & 4 Corner Watchtowers!"),
+                        new Entry("Sanctuary Ward (100% Mob-Proof Safe Zone)", COLOR_LILAC, "Automatic 73×73 Hostile-Mob Barrier",
+                                "Twilight Town is shielded by an active 73×73 Sanctuary Ward covering every plaza, district, wall, watchtower, roof & overhead airspace: all vanilla & modded hostile mob spawns (including Phantoms & patrols) are blocked, Creepers are defused, and any hostile mob that tries to enter is repelled outside with a golden-cyan barrier shimmer. Villagers, pets & animals roam freely!"),
                         new Entry("Commands & Config", COLOR_CYAN, "Configurable in horizoncore-local.toml",
                                 "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town & Sanctuary Ward status.\n"
                                 + "• /twilighttown ward — Shows the Sanctuary Ward safe-zone bounds and active status.\n"
-                                + "• /twilighttown build (OP) — Builds Twilight Town at a temperate spot near you in an existing world.\n"
+                                + "• /twilighttown build (OP) — Builds the expanded Twilight Town at a temperate spot near you in an existing world.\n"
                                 + "• Configure generation & Sanctuary Ward anytime via [twilight_town] in config/horizoncore-local.toml.")
                 )
         ));
@@ -557,10 +557,17 @@ public class HorizonCodexScreen extends Screen {
         // 5. Schematics & Building
         list.add(new Chapter(
                 "Schematics & Build",
-                "Simple Schematics & Master Builder's Toolkit",
-                "Load .litematic / .schem / .nbt Blueprints & Build Faster in Survival or Creative",
+                "Terraforming, Simple Schematics & Builder's Toolkit",
+                "Gaia's Terraformer Staff, .litematic/.schem/.nbt Blueprints & Fast Survival Construction",
                 List.of(
-                        new Entry("Simple Schematics (NEW!)", COLOR_CYAN, "Keys: [Home] Browser / Settings • [End] Move / Rotate / Mirror",
+                        new Entry("Gaia's Terraformer Staff (Easier Terraforming!)", COLOR_MINT, "Recipe: Amethyst + 2 Gold + Iron Shovel + Iron Pickaxe + 2 Copper + 2 Sticks",
+                                "Survival-friendly terraforming brush with 5 modes + 10-step Undo (/terraundo)!\n"
+                                + "• Right-Click Block: Apply active brush mode at target spot (radius 2 / 3 / 5 / 7 / 9 blocks).\n"
+                                + "• Sneak + Right-Click Air: Cycle Brush Mode (Flatten/Level -> Excavate/Clear -> Raise/Mound -> Smooth/Blend -> Surface Paint/Turf).\n"
+                                + "• Sneak + Right-Click Block: Cycle Brush Radius (2 -> 3 -> 5 -> 7 -> 9).\n"
+                                + "• Modes: FLATTEN shaves hills above clicked Y & fills gaps at Y from inventory/offhand; EXCAVATE clears natural terrain & magnetizes drops straight to inventory; RAISE sculpts smooth organic hills from offhand/inventory blocks; SMOOTH blends jagged cliffs & pits; SURFACE PAINT turns top exposed terrain into your offhand block (or lush Grass Block if empty!).\n"
+                                + "• Safety & Undo: Never breaks chests, machines, spawners, bedrock, or Twilight Town's Sanctuary Ward! Run /terraundo anytime to cleanly revert up to 10 brush strokes."),
+                        new Entry("Simple Schematics", COLOR_CYAN, "Keys: [Home] Browser / Settings • [End] Move / Rotate / Mirror",
                                 "• Supports Litematica (.litematic v1-v7), WorldEdit/Sponge (.schem), Vanilla (.nbt), and legacy (.schematic) files — including modded blocks!\n"
                                 + "• Drop schematic files into your schematics/ folder, press Home to pick one, and position the holographic in-world preview using End + Ctrl-Scroll (Up/Down to step, Left/Right for issues).\n"
                                 + "• Survival Schematic Printer (4 Iron + 4 Redstone + Crafting Table): Bind a schematic and let it build block-by-block from nearby chests & your inventory with a full Materials List!\n"
@@ -614,11 +621,11 @@ public class HorizonCodexScreen extends Screen {
                                 + "• Easy Anvils: Removes 'Too Expensive!' cap & prior-work penalties; repair anvils with Iron Blocks.\n"
                                 + "• Dis-Enchanting Table: Strip enchants off looted gear onto books.\n"
                                 + "• Expanded Enchantments + Enchantment Descriptions: Adds Lifesteal, Auto-Smelt, Tank, Elytra upgrades & full tooltips."),
-                        new Entry("Guild Trading Hall Charter & Villager Suite", COLOR_CYAN, "Instant 8-Stall Hall + 1-Click Rerolls",
-                                "• Guild Trading Hall Charter (2 Logs + Paper + 2 Bookshelves + Emerald Block + 3 Stone Bricks): Sneak+Right-Click to preview 11x15, Right-Click to build a covered 8-stall trading hall with workstations & emerald pedestal!\n"
-                                + "• Easy Villagers: Pick up villagers as items & craft 1-block Traders/Breeders/Iron Farms.\n"
-                                + "• Trade Cycling: 1-click reroll button inside villager trade UI.\n"
-                                + "• Trading Post: Place in your hall center to trade with every nearby villager from one UI.")
+                        new Entry("Full-Stand Trading Halls & Guaranteed Cleric XP Bottles", COLOR_CYAN, "12 Full Stands in Twilight Town • 8 Full Stands in Charter • Master Cleric Guarantee",
+                                "• Twilight Town's Grand Twilight Market now spawns with ALL 12 villager stalls populated (2 Librarians, Cleric, Fletcher, Cartographer, Farmer, Armorer, Toolsmith, Weaponsmith, Mason, Butcher & Shepherd) + Central Emerald Pedestal for a Trading Post!\n"
+                                + "• Guild Trading Hall Charter (2 Logs + Paper + 2 Bookshelves + Emerald Block + 3 Stone Bricks): Sneak+Right-Click to preview 11×15, Right-Click to build a covered 8-stall trading hall with ALL 8 stalls pre-populated with villagers!\n"
+                                + "• Guaranteed Master Cleric Bottles o' Enchanting: Every Master-level (Lvl 5) Cleric is guaranteed to offer Bottles o' Enchanting (3 Emeralds -> 1 Bottle o' Enchanting) IN ADDITION to End Remastered's Evil Eye / Ender Pearl trades — never overwritten by RNG!\n"
+                                + "• Easy Villagers + Trade Cycling + Trading Post: Pick up villagers as items, 1-click reroll trades (C), and trade with every stall from one Trading Post block.")
                 )
         ));
 
@@ -712,7 +719,7 @@ public class HorizonCodexScreen extends Screen {
                                 "• Right-click any Mekanism machine with Basic -> Advanced -> Elite -> Ultimate Tier Installers to upgrade it into a Factory (up to 9 parallel slots at once!).\n"
                                 + "• Install 8x Speed Upgrades + 8x Energy Upgrades (+ Muffling Upgrades) in every machine!\n"
                                 + "• Use the Configurator (Shift+Right-Click pipe ends) to toggle Pull / Push / Normal on Logistical Transporters, Mechanical Pipes & Pressurized Tubes."),
-                        new Entry("Step 3: Ore Multiplication (2x -> 3x -> 4x -> 5x!)", COLOR_MINT, "Scale up as your power grows",
+                        new Entry("Step 3: Ore Multiplication (2x -> 3x -> 4x -> 5x!)", COLOR_MINT, "See next chapter '★ Mekanism Chem' for exact reactions!",
                                 "• 2x (Early): Enrichment Chamber -> Energized Smelter.\n"
                                 + "• 3x (Mid): Electrolytic Separator (Water -> Hydrogen + Oxygen) -> pump Oxygen into Purification Chamber (Raw Ore -> Clumps) -> Crusher -> Enrichment Chamber -> Smelter.\n"
                                 + "• 4x (Late): Thermal Evaporation Plant (Water -> Brine) -> Electrolytic Separator (Chlorine) -> Chemical Infuser (HCl Gas) -> Chemical Injection Chamber (Shards) -> 3x chain.\n"
@@ -727,6 +734,80 @@ public class HorizonCodexScreen extends Screen {
                                 + "3. Pipe Radioactive Waste via Pressurized Tubes to a Solar Neutron Activator (sunlight!) -> Polonium -> PRC -> Polonium Pellets to forge the invincible MekaSuit & Meka-Tool!"),
                         new Entry("Step 6: Fusion Reactor & Antimatter (SPS)", COLOR_GOLD, "Infinite Endgame Power",
                                 "Pump Deuterium (Electric Pump w/ Filter Upgrade -> Heavy Water -> Separator) + Tritium (Thermal Evap -> Liquid Lithium -> Solar Neutron Activator) into a Fusion Reactor and fire a 400 MFE Laser Amplifier pulse into the Laser Focus Matrix to ignite infinite clean power!")
+                )
+        ));
+
+        // 12. ★ Mekanism Chemical Reactions Reference
+        list.add(new Chapter(
+                "★ Mekanism Chem",
+                "Mekanism — Chemical Reactions & Chains Guide",
+                "Complete Machine-by-Machine Reference: HCl, Sulfuric Acid, Ethylene/HDPE, Fissile Fuel, Polonium, Antimatter & Fusion",
+                List.of(
+                        new Entry("1. Electrolytic Splits & Infuser Enrichment", COLOR_CYAN, "Foundation Reactions Used by Almost Every Chain",
+                                "• Electrolytic Separator (Water): 2 mB Water -> 2 mB Hydrogen (H2) + 1 mB Oxygen (O2)\n"
+                                + "• Electrolytic Separator (Brine): 10 mB Brine -> 1 mB Sodium (Na) + 1 mB Chlorine (Cl)\n"
+                                + "• Electrolytic Separator (Heavy Water): 2 mB Heavy Water -> 2 mB Deuterium + 1 mB Oxygen\n"
+                                + "• TIP: Always set unused side tank to 'Dump Excess' (NOT 'Dump'!) so the separator never stalls when one output fills!\n"
+                                + "• Metallurgic Infuser (ALWAYS Enrich first -> 80 mB vs 10 mB):\n"
+                                + "   - Enriched Carbon + Iron -> Enriched Iron -> + Carbon -> Steel Dust -> Steel\n"
+                                + "   - Enriched Redstone + Iron -> Infused Alloy | + Osmium -> Basic Control Circuit\n"
+                                + "   - Enriched Diamond + Infused Alloy -> Reinforced Alloy\n"
+                                + "   - Enriched Refined Obsidian + Reinforced Alloy -> Atomic Alloy\n"
+                                + "   - Enriched Tin (10 mB) + 3 Copper -> 4 Bronze"),
+                        new Entry("2. Hydrogen Chloride (HCl) & 4x Ore Chain", COLOR_MINT, "Thermal Evap -> Separator -> Chemical Infuser -> Injection",
+                                "• Step A — Brine: Thermal Evaporation Plant (build 4x4 base, up to 18 tall, heated by Solar/Resistive Heater): Water -> Brine\n"
+                                + "• Step B — Chlorine: Electrolytic Separator: Brine -> Chlorine + Sodium (dump excess Sodium or save for coolant!)\n"
+                                + "• Step C — HCl Gas: Chemical Infuser: 1 mB Hydrogen + 1 mB Chlorine -> 1 mB Hydrogen Chloride (HCl)\n"
+                                + "• 4x Ore Chain: 3 Raw Ore + HCl -> [Chemical Injection Chamber] -> 8 Shards -> (+ O2 in Purification Chamber) -> 8 Clumps -> [Crusher] -> 8 Dirty Dust -> [Enrichment Chamber] -> 8 Dust -> [Smelter] -> 8 Ingots!"),
+                        new Entry("3. Sulfuric Acid (H2SO4) & 5x Ore Slurry Chain", COLOR_GOLD, "Sulfur -> SO2 -> SO3 + Water Vapor -> Sulfuric Acid",
+                                "• Sulfur Sources: Crusher (Gunpowder -> Sulfur) OR PRC (1 Coal/Charcoal + 100 mB Water + 100 mB Oxygen -> 1 Sulfur Dust + 100 mB Hydrogen) OR Nether Sulfur!\n"
+                                + "• Step A — SO2: Chemical Oxidizer: 1 Sulfur Dust -> 100 mB Sulfur Dioxide (SO2)\n"
+                                + "• Step B — SO3: Chemical Infuser: 2 mB SO2 + 1 mB Oxygen -> 2 mB Sulfur Trioxide (SO3)\n"
+                                + "• Step C — Water Vapor: Rotary Condensentrator (DECONDENSENTRATING mode!): Water (fluid) -> Water Vapor (gas)\n"
+                                + "• Step D — H2SO4: Chemical Infuser: 1 mB Sulfur Trioxide + 1 mB Water Vapor -> 1 mB Sulfuric Acid (H2SO4)\n"
+                                + "• 5x Ore Chain: 3 Raw Ore + 200 mB Sulfuric Acid -> [Chemical Dissolution Chamber] -> 2000 mB Dirty Slurry -> (+ Water in Chemical Washer) -> 2000 mB Clean Slurry -> [Chemical Crystallizer] -> 10 Crystals -> feed into 4x Injection (+HCl) -> 3x Purification (+O2) -> Crusher -> Enrichment -> Smelter (10 Ingots per 3 Raw Ore = 3.33x Raw / 5x Ore Block!)"),
+                        new Entry("4. Bio-Fuel, Ethylene Power & HDPE Plastic", COLOR_LILAC, "Best Mid-Game Power + Needed for Mulch, MekaSuit & Rockets",
+                                "• Step A — Bio Fuel: Crusher (Melon Slices, Potatoes, Apples, Saplings, Wheat -> 2 to 5 Bio Fuel each)\n"
+                                + "• Step B — Ethylene Gas: Pressurized Reaction Chamber (PRC #1):\n"
+                                + "   2 Bio Fuel + 10 mB Water + 100 mB Hydrogen -> 1 Substrate + 100 mB Ethylene Gas\n"
+                                + "• Power Route: Pipe Ethylene Gas directly into a Gas-Burning Generator (massive steady FE!)\n"
+                                + "• Plastic Route:\n"
+                                + "   1. Rotary Condensentrator (CONDENSENTRATING mode!): Ethylene Gas -> Liquid Ethylene\n"
+                                + "   2. PRC #2: 1 Substrate + 50 mB Liquid Ethylene + 10 mB Oxygen -> 1 HDPE Pellet\n"
+                                + "   3. Enrichment Chamber: 3 HDPE Pellets -> 1 HDPE Sheet!"),
+                        new Entry("5. Fissile Fuel Chain (Uranium -> UF6 -> Fission)", COLOR_SUNSET, "Uranium + Fluorite + Sulfuric Acid -> Fissile Fuel",
+                                "• Branch A (Uranium Oxide):\n"
+                                + "   1. Enrichment Chamber: 2 Uranium Ingots (or 1 Raw/Dust) -> Yellow Cake Uranium\n"
+                                + "   2. Chemical Oxidizer: 1 Yellow Cake Uranium -> 250 mB Uranium Oxide (UO2)\n"
+                                + "• Branch B (Hydrofluoric Acid):\n"
+                                + "   3. Chemical Dissolution Chamber: 1 Fluorite + 200 mB Sulfuric Acid -> 200 mB Hydrofluoric Acid (HF)\n"
+                                + "• Combine & Centrifuge:\n"
+                                + "   4. Chemical Infuser: 1 mB Uranium Oxide + 1 mB Hydrofluoric Acid -> 2 mB Uranium Hexafluoride (UF6)\n"
+                                + "   5. Isotopic Centrifuge: 1 mB Uranium Hexafluoride -> 1 mB Fissile Fuel!\n"
+                                + "• Pipe Fissile Fuel into your Fission Reactor Fuel Port via Pressurized Tubes!"),
+                        new Entry("6. Nuclear Waste, Polonium, Plutonium & Antimatter", COLOR_SUNSET, "NEVER break a tube/barrel containing Radioactive Gas!",
+                                "• Fission Reactor: Fissile Fuel + Water -> Steam (pipe to Turbine) + Nuclear Waste (pipe via Pressurized Tubes)\n"
+                                + "• Polonium (for MekaSuit & SPS): Solar Neutron Activator (direct sky access, Overworld/End): 10 mB Nuclear Waste -> 1 mB Polonium\n"
+                                + "• Plutonium (for Reprocessed Fissile Fuel & Pellets): Isotopic Centrifuge: 10 mB Nuclear Waste -> 1 mB Plutonium\n"
+                                + "• Pellets (PRC): 1 Fluorite Dust + 1000 mB Water + 1000 mB Polonium (or Plutonium) -> 1 Pellet + 1000 mB Spent Nuclear Waste\n"
+                                + "• Spent Nuclear Waste: Pipe into Radioactive Waste Barrels (decays safely over time — never break them while full!)\n"
+                                + "• Antimatter (Supercritical Phase Shifter / SPS): 1000 mB Polonium + 400 MFE -> 1 mB Antimatter -> [Chemical Crystallizer] (1000 mB -> 1 Antimatter Pellet) -> fuels the Antiprotonic Nucleosynthesizer!"),
+                        new Entry("7. Fusion Reactor Fuel (Deuterium, Tritium & D-T)", COLOR_GOLD, "Infinite Clean Power — Zero Radioactive Waste!",
+                                "• Deuterium: Place an Electric Pump with a Filter Upgrade over an infinite Water source -> Heavy Water -> [Electrolytic Separator] -> Deuterium (+ Oxygen)\n"
+                                + "• Tritium:\n"
+                                + "   1. Thermal Evaporation Plant #2: Brine -> Liquid Lithium\n"
+                                + "   2. Rotary Condensentrator (Decondensentrating): Liquid Lithium -> Lithium Gas\n"
+                                + "   3. Solar Neutron Activator (sunlight!): 1 mB Lithium Gas -> 1 mB Tritium\n"
+                                + "• D-T Fuel (Ignition + Max Output): Chemical Infuser: 1 mB Deuterium + 1 mB Tritium -> 2 mB D-T Fuel\n"
+                                + "• Ignition: Fill a Hohlraum with 1000 mB D-T Fuel, put it in the Fusion Reactor Controller, charge a Laser Amplifier to 400+ MFE aimed at the Laser Focus Matrix, trigger redstone, and keep Deuterium + Tritium flowing!"),
+                        new Entry("8. Sodium Coolant Loop & Pipe Cheatsheet", COLOR_CYAN, "High-Burn-Rate Fission Cooling + Quick Pipe Reference",
+                                "• Sodium Fission Loop (3x safer high burn rates):\n"
+                                + "   Brine -> Separator -> Sodium Gas -> Rotary Condensentrator (Condensentrate) -> Liquid Sodium -> Fission Reactor -> Superheated Sodium -> Thermoelectric Boiler (+ Water) -> Steam (to Turbine) + Cooled Sodium (loops back to Reactor!)\n"
+                                + "• Quick Mekanism Pipe Guide (Shift+Right-Click end with Configurator to Pull/Push):\n"
+                                + "   - Pressurized Tubes: ALL Gases, Slurries, Infuse Types, Pigments & Radioactive Chemicals\n"
+                                + "   - Mechanical Pipes: Fluids (Water, Brine, Heavy Water, Steam Fluid, Liquid Lithium/Ethylene/Sodium)\n"
+                                + "   - Universal Cables: Forge Energy (FE) | Logistical Transporters: Items | Thermodynamic Conductors: Heat\n"
+                                + "   - Rotary Condensentrator Toggle: 'Decondensentrating' = Fluid -> Gas | 'Condensentrating' = Gas -> Fluid!")
                 )
         ));
 

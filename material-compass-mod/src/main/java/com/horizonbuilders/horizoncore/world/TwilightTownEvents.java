@@ -39,8 +39,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * and registers /twilighttown & /horizoncodex utility commands.
  */
 public class TwilightTownEvents {
-    private static final int WARD_BELOW_ORIGIN = 6;
-    private static final int WARD_ABOVE_ORIGIN = 42;
+    private static final int WARD_BELOW_ORIGIN = 8;
+    private static final int WARD_ABOVE_ORIGIN = 52;
     private long lastWardChimeTick = -100L;
 
     @SubscribeEvent
@@ -409,6 +409,17 @@ public class TwilightTownEvents {
 
     private static int getWardHalfExtent() {
         return TwilightTownGenerator.RADIUS + HorizonConfig.TWILIGHT_TOWN_WARD_PADDING.get();
+    }
+
+    public static boolean isInsideActiveSanctuary(ServerLevel level, BlockPos pos) {
+        if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get() || !level.dimension().equals(Level.OVERWORLD)) {
+            return false;
+        }
+        TwilightTownData data = TwilightTownData.get(level);
+        if (!data.isGenerated()) {
+            return false;
+        }
+        return isInsideSanctuary(data.getOrigin(), pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
     }
 
     private static boolean isInsideSanctuary(BlockPos origin, double x, double y, double z) {

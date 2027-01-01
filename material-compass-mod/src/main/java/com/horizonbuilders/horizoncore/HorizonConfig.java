@@ -43,6 +43,10 @@ public final class HorizonConfig {
     // --- Keybind Preset ---
     public static final ModConfigSpec.BooleanValue AUTO_APPLY_KEYBIND_PRESET;
 
+    // --- Gaia's Terraformer Staff ---
+    public static final ModConfigSpec.BooleanValue TERRAFORMER_ENABLED;
+    public static final ModConfigSpec.IntValue TERRAFORMER_MAX_RADIUS;
+
     public static final ModConfigSpec SPEC;
 
     static {
@@ -156,6 +160,16 @@ public final class HorizonConfig {
         AUTO_APPLY_KEYBIND_PRESET = BUILDER
                 .comment("Automatically apply the Horizon Builders conflict-free keybind preset once per presetVersion (preserves video/audio settings and later manual rebinds).")
                 .define("autoApplyKeybindPreset", true);
+
+        BUILDER.pop().push("terraformer");
+
+        TERRAFORMER_ENABLED = BUILDER
+                .comment("Enable Gaia's Terraformer Staff (Flatten, Excavate, Raise, Smooth, Surface Paint) and /terraundo.")
+                .define("enabled", true);
+
+        TERRAFORMER_MAX_RADIUS = BUILDER
+                .comment("Maximum horizontal brush radius in blocks allowed for Gaia's Terraformer Staff.")
+                .defineInRange("maxRadius", 9, 2, 12);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

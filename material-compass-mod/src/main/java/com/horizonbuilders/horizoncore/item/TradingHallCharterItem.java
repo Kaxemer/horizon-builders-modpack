@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -101,7 +103,7 @@ public class TradingHallCharterItem extends Item {
             spawnFootprintPreview(sl, origin, forward, right);
 
             player.sendOverlayMessage(
-                    Component.literal("✦ Guild Trading Hall Constructed! (8 Stalls + Central Trading Post Pedestal)")
+                    Component.literal("✦ Guild Trading Hall Constructed! (All 8 Stalls Populated + Trading Post Pedestal)")
                             .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
             );
 
@@ -299,8 +301,17 @@ public class TradingHallCharterItem extends Item {
                 sl.setBlock(local(origin, forward, right, counterX, 2, sz + 1), Blocks.OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP), Block.UPDATE_CLIENTS);
 
                 // Green carpet in stall floor (stops pathfinding glitches)
-                sl.setBlock(local(origin, forward, right, stallX, 0, sz), greenCarpet, Block.UPDATE_CLIENTS);
+                BlockPos stallFloor = local(origin, forward, right, stallX, 0, sz);
+                sl.setBlock(stallFloor, greenCarpet, Block.UPDATE_CLIENTS);
                 sl.setBlock(local(origin, forward, right, stallX, 0, sz + 1), Blocks.WOOL.white().defaultBlockState(), Block.UPDATE_CLIENTS);
+
+                // Populate every stall with a persistent villager facing the central aisle!
+                var villager = EntityTypes.VILLAGER.create(sl, EntitySpawnReason.STRUCTURE);
+                if (villager != null) {
+                    villager.snapTo(stallFloor.getX() + 0.5D, stallFloor.getY() + 0.1D, stallFloor.getZ() + 0.5D, faceAisle.toYRot(), 0.0F);
+                    villager.setPersistenceRequired();
+                    sl.addFreshEntity(villager);
+                }
             }
         }
 
@@ -340,7 +351,8 @@ public class TradingHallCharterItem extends Item {
             TooltipFlag flag
     ) {
         tooltip.accept(Component.literal("Constructs a mob-proof 8-Stall Guild Trading Hall (11×15)").withStyle(ChatFormatting.GREEN));
-        tooltip.accept(Component.literal("Includes workstations, central Trading Post pedestal, bell & chests").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.literal("All 8 stands pre-populated with persistent villagers & workstations!").withStyle(ChatFormatting.GOLD));
+        tooltip.accept(Component.literal("Includes central Trading Post pedestal, bell, chests & anvil").withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.literal("Sneak + Right-Click: Preview footprint").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.accept(Component.literal("Right-Click Ground: Build facing your direction").withStyle(ChatFormatting.DARK_GRAY));
     }
