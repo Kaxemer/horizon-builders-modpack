@@ -296,7 +296,7 @@ public class HorizonCodexScreen extends Screen {
         );
         graphics.text(
                 this.font,
-                Component.literal("v1.16.1 • MC 26.3 • 121 Mods"),
+                Component.literal("v1.16.2 • MC 26.3 • 121 Mods"),
                 bookLeft + 10,
                 bookTop + 20,
                 COLOR_SUNSET,
@@ -450,7 +450,8 @@ public class HorizonCodexScreen extends Screen {
                                 "• /twilighttown locate — Shows the exact coordinates of your world's Twilight Town, Ward & Indestructible status.\n"
                                 + "• /twilighttown ward — Shows the Sanctuary Ward safe-zone bounds and active status.\n"
                                 + "• /twilighttown protect <on|off> (OP) — Toggle indestructible block/explosion protection live anytime (Creative mode always allows editing).\n"
-                                + "• /twilighttown build (OP) — Builds the expanded Twilight Town at a temperate spot near you in an existing world.")
+                                + "• /twilighttown terraform (OP) — Re-terraforms the smooth 360° meadow apron & gateway roads around Twilight Town and sweeps any loose ground items.\n"
+                                + "• /twilighttown build (OP) — Finds a flat temperate meadow, builds & terraforms Twilight Town cleanly, and sets World Spawn.")
                 )
         ));
 

@@ -54,6 +54,7 @@ public class TwilightTownEvents {
     private static final int WARD_BELOW_ORIGIN = 8;
     private static final int WARD_ABOVE_ORIGIN = 52;
     private long lastWardChimeTick = -100L;
+    private int postGenCleanupTicks = 0;
 
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -73,11 +74,12 @@ public class TwilightTownEvents {
             return;
         }
 
-        HorizonCoreMod.LOGGER.info("Searching for a temperate, snow-free Overworld site for Twilight Town...");
+        HorizonCoreMod.LOGGER.info("Searching for a flat, temperate, snow-free Overworld site for Twilight Town...");
         BlockPos origin = TwilightTownGenerator.findTemperateSite(overworld, 0, 0);
         BlockPos spawnPos = TwilightTownGenerator.buildTwilightTown(overworld, origin);
         overworld.setRespawnData(new LevelData.RespawnData(GlobalPos.of(Level.OVERWORLD, spawnPos), 180.0F, 0.0F));
         data.setGenerated(origin);
+        postGenCleanupTicks = 120;
         HorizonCoreMod.LOGGER.info(
                 "Generated Twilight Town starting hub at ({}, {}, {}) — World Spawn set to ({}, {}, {})",
                 origin.getX(), origin.getY(), origin.getZ(),
@@ -217,18 +219,28 @@ public class TwilightTownEvents {
         if (!overworld.dimension().equals(Level.OVERWORLD)) {
             return;
         }
-        if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get()) {
-            return;
-        }
-        if ((overworld.getGameTime() % 5L) != 0L) {
-            return;
-        }
         TwilightTownData data = TwilightTownData.get(overworld);
         if (!data.isGenerated()) {
             return;
         }
         BlockPos origin = data.getOrigin();
         if (!overworld.isLoaded(origin)) {
+            return;
+        }
+
+        // Delayed post-generation cleanup: sweeps any ownerless flowers/seeds/dirt/saplings
+        // or falling blocks spawned by first-tick chunk/leaf/water updates around Twilight Town.
+        if (postGenCleanupTicks > 0) {
+            postGenCleanupTicks--;
+            if ((postGenCleanupTicks % 5) == 0) {
+                TwilightTownGenerator.cleanupLooseEntities(overworld, origin, true);
+            }
+        }
+
+        if (!HorizonConfig.TWILIGHT_TOWN_SANCTUARY_WARD.get()) {
+            return;
+        }
+        if ((overworld.getGameTime() % 5L) != 0L) {
             return;
         }
 
@@ -578,11 +590,31 @@ public class TwilightTownEvents {
                                     BlockPos spawnPos = TwilightTownGenerator.buildTwilightTown(overworld, origin);
                                     overworld.setRespawnData(new LevelData.RespawnData(GlobalPos.of(Level.OVERWORLD, spawnPos), 180.0F, 0.0F));
                                     TwilightTownData.get(overworld).setGenerated(origin);
+                                    postGenCleanupTicks = 120;
                                     ctx.getSource().sendSuccess(
-                                            () -> Component.literal("✦ Built Twilight Town at ")
+                                            () -> Component.literal("✦ Built & terraformed Twilight Town at ")
                                                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                                                     .append(Component.literal(spawnPos.getX() + ", " + spawnPos.getY() + ", " + spawnPos.getZ()).withStyle(ChatFormatting.AQUA))
                                                     .append(Component.literal(" with Indestructible Sanctuary Ward active and updated World Spawn!").withStyle(ChatFormatting.GRAY)),
+                                            true
+                                    );
+                                    return 1;
+                                }))
+                        .then(Commands.literal("terraform")
+                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .executes(ctx -> {
+                                    ServerLevel overworld = ctx.getSource().getServer().overworld();
+                                    TwilightTownData data = TwilightTownData.get(overworld);
+                                    if (!data.isGenerated()) {
+                                        ctx.getSource().sendFailure(Component.literal("Twilight Town has not been generated yet. Run /twilighttown build first."));
+                                        return 0;
+                                    }
+                                    int swept = TwilightTownGenerator.terraformApronAndClean(overworld, data.getOrigin());
+                                    postGenCleanupTicks = 80;
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.literal("✦ Re-terraformed Twilight Town's 360° meadow apron & gateway roads ")
+                                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                                                    .append(Component.literal("(swept " + swept + " loose ground items/blocks).").withStyle(ChatFormatting.GRAY)),
                                             true
                                     );
                                     return 1;

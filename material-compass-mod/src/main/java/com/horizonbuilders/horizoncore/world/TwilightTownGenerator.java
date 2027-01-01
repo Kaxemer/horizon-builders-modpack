@@ -10,10 +10,13 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
@@ -41,7 +45,10 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Generates an expanded 69x69 Kingdom Hearts–inspired "Twilight Town" starting city
@@ -60,28 +67,43 @@ import net.minecraft.world.level.levelgen.Heightmap;
  */
 public final class TwilightTownGenerator {
     public static final int RADIUS = 34;
+    public static final int TERRAFORM_APRON = 26;
+    private static final int FRINGE_CLEANUP_RADIUS = 5;
+
+    /**
+     * Suppresses item drops, block-entity loot spills, and cascading neighbor updates
+     * while clearing natural hills, trees, flowers, grass, snow, and ruins.
+     */
+    private static final int SILENT_REPLACE_FLAGS =
+            Block.UPDATE_CLIENTS
+                    | Block.UPDATE_KNOWN_SHAPE
+                    | Block.UPDATE_SUPPRESS_DROPS
+                    | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS;
 
     private static final List<String> BLOCKED_BIOME_KEYWORDS = List.of(
             "snow", "ice", "frozen", "cold", "glacier", "tundra", "arctic", "frost", "winter",
             "ocean", "river", "beach", "shore", "swamp", "mangrove", "marsh", "bog",
             "desert", "badlands", "mesa", "peaks", "peak", "cliff", "jungle", "mushroom",
-            "volcan", "wasteland", "ash", "wither", "cave", "deep_dark", "canyon", "crag"
+            "volcan", "wasteland", "ash", "wither", "cave", "deep_dark", "canyon", "crag",
+            "ravine", "gorge", "hollow", "sinkhole", "crater", "fjord", "slope", "ridge",
+            "mountain", "hills", "highland", "valley", "basin", "chasm"
     );
 
     private static final List<String> PREFERRED_BIOME_KEYWORDS = List.of(
-            "meadow", "sunflower_plains", "plains", "cherry", "flower_forest",
-            "lavender", "orchard", "highland", "valley", "clover", "pasture", "blooming", "pastel"
+            "plains", "sunflower_plains", "meadow", "clover", "pasture", "fields",
+            "orchard", "blooming", "cherry", "lavender", "pastel", "flower_forest"
     );
 
     private static final List<String> GOOD_BIOME_KEYWORDS = List.of(
-            "forest", "birch", "savanna", "woodland", "oak", "shrubland", "steppe", "fields", "grove"
+            "forest", "birch", "savanna", "woodland", "oak", "shrubland", "steppe", "grove"
     );
 
     private TwilightTownGenerator() {}
 
     /**
-     * Searches outward from (startX, startZ) using fast biome noise sampling to find a
-     * guaranteed sunny/temperate, snow-free, non-ocean Overworld spot for Twilight Town.
+     * Searches outward from (startX, startZ) using fast zero-chunk-load biome AND
+     * noise heightmap flatness scoring to find a genuinely flat, dry, sunny,
+     * snow-free Overworld spot so Twilight Town never spawns in a hole or cliffside.
      */
     public static BlockPos findTemperateSite(ServerLevel level, int startX, int startZ) {
         int bestX = startX;
@@ -102,20 +124,25 @@ public final class TwilightTownGenerator {
                     if (ring > 0 && x != minX && x != maxX && z != minZ && z != maxZ) {
                         continue;
                     }
-                    int score = scoreArea(level, x, z);
+                    int biomeScore = scoreArea(level, x, z);
+                    if (biomeScore < 0) {
+                        continue;
+                    }
+                    int flatnessScore = scoreTerrainFlatness(level, x, z);
                     int distPenalty = ring * 2;
-                    int total = score - distPenalty;
+                    int total = biomeScore + flatnessScore - distPenalty;
                     if (total > bestScore) {
                         bestScore = total;
                         bestX = x;
                         bestZ = z;
                     }
-                    if (score >= 95) {
+                    // Early exit only when BOTH biome is ideal AND terrain is genuinely flat & dry
+                    if (biomeScore >= 90 && flatnessScore >= 85) {
                         return resolveSiteElevation(level, x, z);
                     }
                 }
             }
-            if (ring >= 8 && bestScore >= 40) {
+            if (ring >= 10 && bestScore >= 135) {
                 break;
             }
         }
@@ -123,13 +150,77 @@ public final class TwilightTownGenerator {
         return resolveSiteElevation(level, bestX, bestZ);
     }
 
+    /**
+     * Evaluates terrain flatness & dryness across a 97x97 footprint (+-48 blocks)
+     * using ChunkGenerator.getBaseHeight (pure noise math, zero chunk generation).
+     */
+    private static int scoreTerrainFlatness(ServerLevel level, int cx, int cz) {
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        RandomState randomState = level.getChunkSource().randomState();
+        int sea = level.getSeaLevel();
+
+        int minH = Integer.MAX_VALUE;
+        int maxH = Integer.MIN_VALUE;
+        int sumH = 0;
+        int belowSea = 0;
+        int count = 0;
+
+        for (int dx = -48; dx <= 48; dx += 24) {
+            for (int dz = -48; dz <= 48; dz += 24) {
+                int h = generator.getBaseHeight(cx + dx, cz + dz, Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
+                if (h < minH) minH = h;
+                if (h > maxH) maxH = h;
+                sumH += h;
+                if (h <= sea) {
+                    belowSea++;
+                }
+                count++;
+            }
+        }
+
+        int spread = maxH - minH;
+        int avgH = sumH / Math.max(1, count);
+        int score = 0;
+
+        // Strongly reward flat open ground and penalize holes, ravines, and steep slopes
+        if (spread <= 6) {
+            score += 95;
+        } else if (spread <= 10) {
+            score += 75;
+        } else if (spread <= 15) {
+            score += 45;
+        } else if (spread <= 22) {
+            score += 10;
+        } else {
+            score -= (spread - 15) * 10;
+        }
+
+        // Penalize water basins, rivers, sinkholes, and submerged flats
+        if (belowSea >= 5) {
+            score -= 450;
+        } else if (belowSea >= 2) {
+            score -= 220;
+        } else if (minH <= sea) {
+            score -= 90;
+        }
+
+        // Prefer comfortable mid-elevation meadows (sea+2 .. 105) over sky peaks
+        if (avgH > 120) {
+            score -= (avgH - 120) * 5;
+        } else if (avgH >= sea + 2 && avgH <= 96) {
+            score += 15;
+        }
+
+        return score;
+    }
+
     private static int scoreArea(ServerLevel level, int cx, int cz) {
         int center = scoreBiome(level, cx, cz);
         if (center < 0) {
             return center;
         }
-        // Sample 4 points 40 blocks out so the expanded 69x69 city sits cleanly on temperate land
-        int[][] offsets = {{40, 0}, {-40, 0}, {0, 40}, {0, -40}};
+        // Sample 4 points 44 blocks out so the expanded 69x69 city & apron sit cleanly on temperate land
+        int[][] offsets = {{44, 0}, {-44, 0}, {0, 44}, {0, -44}};
         int sum = center * 2;
         for (int[] off : offsets) {
             int s = scoreBiome(level, cx + off[0], cz + off[1]);
@@ -186,55 +277,37 @@ public final class TwilightTownGenerator {
         return (temp >= 0.5F && temp <= 1.0F) ? 55 : 25;
     }
 
+    /**
+     * Picks a proud terrace elevation (70th percentile across +-42 blocks) using true solid ground
+     * (ignoring tree canopies, flowers & grass) so Twilight Town sits comfortably above local dips
+     * and never spawns sunken in a hole.
+     */
     private static BlockPos resolveSiteElevation(ServerLevel level, int cx, int cz) {
-        int[] samples = new int[25];
+        int[] samples = new int[49];
         int idx = 0;
-        for (int dx = -24; dx <= 24; dx += 12) {
-            for (int dz = -24; dz <= 24; dz += 12) {
-                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx + dx, cz + dz);
-                samples[idx++] = y;
+        for (int dx = -42; dx <= 42; dx += 14) {
+            for (int dz = -42; dz <= 42; dz += 14) {
+                samples[idx++] = findTrueGroundY(level, cx + dx, cz + dz) + 1;
             }
         }
         Arrays.sort(samples);
-        int medianY = samples[samples.length / 2];
-        int baseY = Math.max(level.getSeaLevel() + 2, Math.min(medianY, 130));
+        int proudY = samples[(int) (samples.length * 0.70)];
+        int baseY = Math.max(level.getSeaLevel() + 3, Math.min(proudY, 128));
         return new BlockPos(cx, baseY, cz);
     }
 
     /**
-     * Constructs the expanded 69x69 Twilight Town centered at origin (cx, baseY, cz) and returns the plaza spawn pos.
+     * Constructs the expanded 69x69 Twilight Town centered at origin (cx, baseY, cz),
+     * smoothly terraforms a 26-block 360° meadow apron around the city, removes all
+     * loose ground clutter/dropped items, and returns the plaza spawn pos.
      */
     public static BlockPos buildTwilightTown(ServerLevel level, BlockPos origin) {
         int ox = origin.getX();
         int oy = origin.getY();
         int oz = origin.getZ();
 
-        // 1. Clear airspace & lay solid terraced stone foundation + paved plaza floor
-        for (int dx = -RADIUS; dx <= RADIUS; dx++) {
-            for (int dz = -RADIUS; dz <= RADIUS; dz++) {
-                boolean rim = Math.abs(dx) == RADIUS || Math.abs(dz) == RADIUS;
-
-                // Clear trees, hills, snow layers, and overhangs up to y + 44 (fits 38-tall Clock Tower cleanly)
-                for (int dy = 1; dy <= 44; dy++) {
-                    setBlock(level, ox + dx, oy + dy, oz + dz, Blocks.AIR.defaultBlockState());
-                }
-
-                // Foundation skirt downward so town sits cleanly like a Mediterranean stone terrace
-                for (int dy = -1; dy >= -22; dy--) {
-                    BlockPos p = new BlockPos(ox + dx, oy + dy, oz + dz);
-                    BlockState existing = level.getBlockState(p);
-                    if (existing.isSolidRender() && dy < -3) {
-                        break;
-                    }
-                    BlockState fill = rim
-                            ? ((dx + dz + dy) % 3 == 0 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState()
-                            : (dy >= -2 ? Blocks.COBBLESTONE : Blocks.DIRT).defaultBlockState();
-                    setBlock(level, ox + dx, oy + dy, oz + dz, fill);
-                }
-
-                setBlock(level, ox + dx, oy, oz + dz, pickPlazaFloor(dx, dz));
-            }
-        }
+        // 1. Full-height top-down silent clearing, solid foundation, paved plaza & 360° smooth terraforming apron
+        terraformSite(level, ox, oy, oz, true);
 
         // 2. Perimeter stone-brick courtyard wall, 4 corner watchtowers & 3 grand arched gateways
         buildPerimeterWallsAndGateways(level, ox, oy, oz);
@@ -274,11 +347,285 @@ public final class TwilightTownGenerator {
         buildSandlotCourtyard(level, ox - 23, oy, oz + 23);
         buildSunsetKoiGarden(level, ox - 10, oy, oz + 24);
 
-        // 9. Streetlamps, Cherry Blossom Planters & Outer Access Stair Ramps
+        // 9. Streetlamps, Persistent Cherry Blossom Planters & Bi-Directional Gateway Approaches
         buildStreetlampsAndGreenery(level, ox, oy, oz);
         buildOuterAccessStairs(level, ox, oy, oz);
 
+        // 10. Sweep any dropped items (flowers, seeds, dirt, saplings) & falling blocks across the full site
+        cleanupLooseEntities(level, origin, false);
+
         return new BlockPos(ox, oy + 1, oz + 7);
+    }
+
+    /**
+     * Re-terraforms the 26-block outer meadow apron around an existing Twilight Town, rebuilds the
+     * 3 smooth gateway approach roads, and sweeps loose items/falling blocks without touching buildings.
+     */
+    public static int terraformApronAndClean(ServerLevel level, BlockPos origin) {
+        terraformSite(level, origin.getX(), origin.getY(), origin.getZ(), false);
+        buildOuterAccessStairs(level, origin.getX(), origin.getY(), origin.getZ());
+        return cleanupLooseEntities(level, origin, true);
+    }
+
+    /**
+     * Terraforms the entire 121x121 Twilight Town footprint:
+     * - When clearInterior is true, clears the 69x69 town interior top-down from sky height with
+     *   drop-suppression, builds a deep solid stone terrace foundation, and lays the plaza floor.
+     * - Always blends a smooth 26-block 360° rolling grass apron from the town walls into surrounding
+     *   terrain, removing hills/overhangs/pits/trees/flowers/tall grass/loose dirt, sealing exposed
+     *   water/lava cuts, and trimming overhanging canopy debris along the outer fringe.
+     */
+    private static void terraformSite(ServerLevel level, int ox, int oy, int oz, boolean clearInterior) {
+        int totalR = RADIUS + TERRAFORM_APRON;
+        int fringeR = totalR + FRINGE_CLEANUP_RADIUS;
+        int span = fringeR * 2 + 1;
+        int[][] naturalGround = new int[span][span];
+        int[][] surfaceTop = new int[span][span];
+        boolean[][] hadWater = new boolean[span][span];
+
+        // Pass 1: Snapshot true solid ground height & top non-air height BEFORE modifying blocks
+        for (int dx = -fringeR; dx <= fringeR; dx++) {
+            int ix = dx + fringeR;
+            int wx = ox + dx;
+            for (int dz = -fringeR; dz <= fringeR; dz++) {
+                int iz = dz + fringeR;
+                int wz = oz + dz;
+                int topY = Math.max(
+                        level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz),
+                        level.getHeight(Heightmap.Types.MOTION_BLOCKING, wx, wz)
+                );
+                surfaceTop[ix][iz] = Math.min(level.getMaxY(), topY);
+                int groundY = findTrueGroundY(level, wx, wz);
+                naturalGround[ix][iz] = groundY;
+                BlockState gs = level.getBlockState(new BlockPos(wx, groundY, wz));
+                hadWater[ix][iz] = !gs.getFluidState().isEmpty();
+            }
+        }
+
+        int sea = level.getSeaLevel();
+
+        // Pass 2: Sculpt interior (if requested) + smooth 360° terraforming apron top-down
+        for (int dx = -totalR; dx <= totalR; dx++) {
+            int ix = dx + fringeR;
+            int wx = ox + dx;
+            for (int dz = -totalR; dz <= totalR; dz++) {
+                int iz = dz + fringeR;
+                int wz = oz + dz;
+
+                boolean insideTown = Math.abs(dx) <= RADIUS && Math.abs(dz) <= RADIUS;
+                if (insideTown) {
+                    if (!clearInterior) {
+                        continue;
+                    }
+                    boolean rim = Math.abs(dx) == RADIUS || Math.abs(dz) == RADIUS;
+
+                    // Clear TOP-DOWN from highest terrain/canopy (at least oy + 52) so nothing hangs or drops
+                    int clearFrom = Math.min(level.getMaxY(), Math.max(surfaceTop[ix][iz] + 2, oy + 52));
+                    for (int y = clearFrom; y >= oy + 1; y--) {
+                        BlockPos p = new BlockPos(wx, y, wz);
+                        if (!level.getBlockState(p).isAir()) {
+                            setTerrainSilent(level, wx, y, wz, Blocks.AIR.defaultBlockState());
+                        }
+                    }
+
+                    // Deep solid stone terrace foundation so caves/holes never undermine the city
+                    for (int dy = -1; dy >= -28; dy--) {
+                        int y = oy + dy;
+                        if (y <= level.getMinY() + 1) {
+                            break;
+                        }
+                        BlockState existing = level.getBlockState(new BlockPos(wx, y, wz));
+                        if (dy < -3 && existing.isSolidRender() && !isLooseGravityBlock(existing)) {
+                            break;
+                        }
+                        BlockState fill = rim
+                                ? ((dx + dz + dy) % 3 == 0 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState()
+                                : (dy >= -3 ? Blocks.COBBLESTONE : Blocks.STONE).defaultBlockState();
+                        setTerrainSilent(level, wx, y, wz, fill);
+                    }
+
+                    setTerrainSilent(level, wx, oy, wz, pickPlazaFloor(dx, dz));
+                    continue;
+                }
+
+                // Smooth rounded-box distance outside the town wall
+                int ex = Math.max(0, Math.abs(dx) - RADIUS);
+                int ez = Math.max(0, Math.abs(dz) - RADIUS);
+                double dist = Math.hypot(ex, ez);
+                if (dist > TERRAFORM_APRON) {
+                    continue;
+                }
+
+                int naturalY = naturalGround[ix][iz];
+                int targetY = computeApronTargetY(dx, dz, dist, oy, naturalY, sea, hadWater[ix][iz]);
+
+                // Clear TOP-DOWN from highest overhang/tree/flower down to targetY + 1 with zero item drops
+                int clearFrom = Math.min(level.getMaxY(), Math.max(surfaceTop[ix][iz] + 2, Math.max(oy + 12, targetY + 12)));
+                for (int y = clearFrom; y >= targetY + 1; y--) {
+                    BlockPos p = new BlockPos(wx, y, wz);
+                    if (!level.getBlockState(p).isAir()) {
+                        setTerrainSilent(level, wx, y, wz, Blocks.AIR.defaultBlockState());
+                    }
+                }
+
+                // Lay lush clean grass turf (no loose flowers, weeds, tall grass, snow, or bare dirt)
+                boolean keepShoreWater = hadWater[ix][iz] && targetY < sea && dist > TERRAFORM_APRON * 0.65D;
+                if (keepShoreWater) {
+                    for (int y = sea - 1; y > targetY; y--) {
+                        setTerrainSilent(level, wx, y, wz, Blocks.WATER.defaultBlockState());
+                    }
+                    setTerrainSilent(level, wx, targetY, wz, Blocks.DIRT.defaultBlockState());
+                } else {
+                    setTerrainSilent(level, wx, targetY, wz, Blocks.GRASS_BLOCK.defaultBlockState());
+                }
+
+                // Solid subsurface fill downward to seal caves, ravines, and loose sand/gravel pockets
+                for (int depth = 1; depth <= 30; depth++) {
+                    int y = targetY - depth;
+                    if (y <= level.getMinY() + 1) {
+                        break;
+                    }
+                    BlockState existing = level.getBlockState(new BlockPos(wx, y, wz));
+                    if (depth > 4 && existing.isSolidRender() && !isLooseGravityBlock(existing)) {
+                        break;
+                    }
+                    BlockState fill = (depth <= 3) ? Blocks.DIRT.defaultBlockState() : Blocks.STONE.defaultBlockState();
+                    setTerrainSilent(level, wx, y, wz, fill);
+                }
+            }
+        }
+
+        // Pass 3: Outer fringe safety halo (trim cut-off floating leaves/vines & seal exposed cliff fluids)
+        for (int dx = -fringeR; dx <= fringeR; dx++) {
+            int ix = dx + fringeR;
+            int wx = ox + dx;
+            for (int dz = -fringeR; dz <= fringeR; dz++) {
+                int iz = dz + fringeR;
+                int wz = oz + dz;
+                int ex = Math.max(0, Math.abs(dx) - RADIUS);
+                int ez = Math.max(0, Math.abs(dz) - RADIUS);
+                double dist = Math.hypot(ex, ez);
+                if (dist <= TERRAFORM_APRON || dist > TERRAFORM_APRON + FRINGE_CLEANUP_RADIUS) {
+                    continue;
+                }
+
+                int natY = naturalGround[ix][iz];
+                int topY = surfaceTop[ix][iz];
+                for (int y = topY; y >= natY + 1; y--) {
+                    BlockPos p = new BlockPos(wx, y, wz);
+                    BlockState st = level.getBlockState(p);
+                    if (st.isAir()) {
+                        continue;
+                    }
+                    // Seal any water/lava perched right on the edge of our cut so it cannot flood the apron
+                    if (dist <= TERRAFORM_APRON + 2.0D && !st.getFluidState().isEmpty()) {
+                        setTerrainSilent(level, wx, y, wz, Blocks.STONE.defaultBlockState());
+                        continue;
+                    }
+                    // Trim overhanging leaves/vines/snow/plants in the fringe so nothing decays onto the apron
+                    if (st.is(BlockTags.LEAVES) || st.is(BlockTags.SNOW) || st.is(Blocks.VINE) || st.is(Blocks.GLOW_LICHEN)) {
+                        setTerrainSilent(level, wx, y, wz, Blocks.AIR.defaultBlockState());
+                    }
+                }
+            }
+        }
+    }
+
+    private static int computeApronTargetY(
+            int dx,
+            int dz,
+            double dist,
+            int oy,
+            int naturalY,
+            int sea,
+            boolean hadWater
+    ) {
+        boolean onGateway = (Math.abs(dx) <= 3 && dz > RADIUS)
+                || (Math.abs(dz) <= 3 && Math.abs(dx) > RADIUS);
+        int shoulderY = onGateway ? oy : (oy - 1);
+
+        // Flat, clean 3-block meadow shoulder right outside the stone walls & gateways
+        double flatShoulder = 3.0D;
+        if (dist <= flatShoulder) {
+            return shoulderY;
+        }
+
+        // Smoothstep S-curve transition from the flat shoulder to the surrounding natural terrain
+        double u = Math.max(0.0D, Math.min(1.0D, (dist - flatShoulder) / (TERRAFORM_APRON - flatShoulder)));
+        double smooth = u * u * (3.0D - 2.0D * u);
+
+        // Keep gentle dry grass embankments near water so ponds/rivers don't create vertical walls
+        int effectiveNaturalY = (hadWater && naturalY < sea && u < 0.65D) ? sea : naturalY;
+        return (int) Math.round(shoulderY * (1.0D - smooth) + effectiveNaturalY * smooth);
+    }
+
+    /**
+     * Finds the true solid ground Y at (x, z) by stepping down through trees, leaves, logs,
+     * snow layers, flowers, tall grass, ferns, shrubs, and other non-solid surface clutter.
+     */
+    private static int findTrueGroundY(ServerLevel level, int x, int z) {
+        int y = Math.min(level.getMaxY(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z));
+        int minY = level.getMinY() + 2;
+        while (y > minY) {
+            BlockState st = level.getBlockState(new BlockPos(x, y, z));
+            if (!isSurfaceClutter(st)) {
+                return y;
+            }
+            y--;
+        }
+        return Math.max(level.getSeaLevel(), minY);
+    }
+
+    private static boolean isSurfaceClutter(BlockState state) {
+        if (state.isAir()) {
+            return true;
+        }
+        if (!state.getFluidState().isEmpty()) {
+            return false; // Stop at water/lava surface so lakes/rivers are measured accurately
+        }
+        if (state.is(BlockTags.LEAVES)
+                || state.is(BlockTags.LOGS)
+                || state.is(BlockTags.SNOW)
+                || state.is(BlockTags.FLOWERS)
+                || state.is(BlockTags.SAPLINGS)
+                || state.is(BlockTags.REPLACEABLE_BY_TREES)
+                || state.is(BlockTags.REPLACEABLE)) {
+            return true;
+        }
+        return !state.isSolidRender();
+    }
+
+    private static boolean isLooseGravityBlock(BlockState state) {
+        return state.is(Blocks.SAND)
+                || state.is(Blocks.RED_SAND)
+                || state.is(Blocks.GRAVEL)
+                || state.is(Blocks.SUSPICIOUS_SAND)
+                || state.is(Blocks.SUSPICIOUS_GRAVEL);
+    }
+
+    /**
+     * Removes loose dropped ItemEntities (flowers, seeds, dirt, saplings, sticks) and any
+     * FallingBlockEntities across the entire 121x121 terraformed Twilight Town footprint.
+     * When ownerlessOnly is true, skips items dropped by players (getOwner() != null).
+     */
+    public static int cleanupLooseEntities(ServerLevel level, BlockPos origin, boolean ownerlessOnly) {
+        int r = RADIUS + TERRAFORM_APRON + FRINGE_CLEANUP_RADIUS + 4;
+        AABB box = new AABB(
+                origin.getX() - r, origin.getY() - 24, origin.getZ() - r,
+                origin.getX() + r + 1, Math.min(level.getMaxY(), origin.getY() + 96), origin.getZ() + r + 1
+        );
+        int removed = 0;
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, box)) {
+            if (!ownerlessOnly || item.getOwner() == null) {
+                item.discard();
+                removed++;
+            }
+        }
+        for (FallingBlockEntity falling : level.getEntitiesOfClass(FallingBlockEntity.class, box)) {
+            falling.discard();
+            removed++;
+        }
+        return removed;
     }
 
     private static BlockState pickPlazaFloor(int dx, int dz) {
@@ -1700,6 +2047,8 @@ public final class TwilightTownGenerator {
     }
 
     private static void plantMiniCherryTree(ServerLevel level, int tx, int oy, int tz) {
+        BlockState persistentCherryLeaves = Blocks.CHERRY_LEAVES.defaultBlockState()
+                .setValue(LeavesBlock.PERSISTENT, true);
         setBlock(level, tx, oy, tz, Blocks.GRASS_BLOCK.defaultBlockState());
         setBlock(level, tx - 1, oy + 1, tz, Blocks.OAK_TRAPDOOR.defaultBlockState());
         setBlock(level, tx + 1, oy + 1, tz, Blocks.OAK_TRAPDOOR.defaultBlockState());
@@ -1708,41 +2057,63 @@ public final class TwilightTownGenerator {
         }
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                setBlock(level, tx + dx, oy + 4, tz + dz, Blocks.CHERRY_LEAVES.defaultBlockState());
+                setBlock(level, tx + dx, oy + 4, tz + dz, persistentCherryLeaves);
                 if (Math.abs(dx) + Math.abs(dz) <= 1) {
-                    setBlock(level, tx + dx, oy + 5, tz + dz, Blocks.CHERRY_LEAVES.defaultBlockState());
+                    setBlock(level, tx + dx, oy + 5, tz + dz, persistentCherryLeaves);
                 }
             }
         }
     }
 
     private static void buildOuterAccessStairs(ServerLevel level, int ox, int oy, int oz) {
-        // Stepped stone paths extending outward 8 blocks from South, East & West gateways to meet natural terrain
-        for (int step = 1; step <= 8; step++) {
-            int sz = oz + RADIUS + step;
-            for (int dx = -2; dx <= 2; dx++) {
-                int groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ox + dx, sz) - 1;
-                int targetY = Math.max(groundY, oy - step);
-                if (targetY < oy) {
-                    for (int y = targetY; y >= targetY - 5; y--) {
-                        setBlock(level, ox + dx, y, sz, Blocks.COBBLESTONE.defaultBlockState());
+        // Smooth, bi-directional (uphill, flat, or downhill) lantern-lit sandstone & stone-brick
+        // approach avenues extending 16 blocks out of South, East, and West gateways across the apron.
+        buildGatewayApproach(level, ox, oy, oz + RADIUS, 0, 1);
+        buildGatewayApproach(level, ox + RADIUS, oy, oz, 1, 0);
+        buildGatewayApproach(level, ox - RADIUS, oy, oz, -1, 0);
+    }
+
+    private static void buildGatewayApproach(ServerLevel level, int startX, int oy, int startZ, int dirX, int dirZ) {
+        int perpX = -dirZ;
+        int perpZ = dirX;
+        int prevY = oy;
+
+        for (int step = 1; step <= 16; step++) {
+            int cx = startX + dirX * step;
+            int cz = startZ + dirZ * step;
+            int sampledY = findTrueGroundY(level, cx, cz);
+            // Smooth 1-block max step change per block so players & horses walk effortlessly up or down
+            int roadY = Math.max(prevY - 1, Math.min(prevY + 1, sampledY));
+            prevY = roadY;
+
+            for (int lat = -3; lat <= 3; lat++) {
+                int x = cx + perpX * lat;
+                int z = cz + perpZ * lat;
+                boolean curb = Math.abs(lat) == 3;
+
+                // Clear 7 blocks of headroom above the road silently so no overhanging grass/dirt remains
+                for (int dy = 7; dy >= 1; dy--) {
+                    BlockPos airPos = new BlockPos(x, roadY + dy, z);
+                    if (!level.getBlockState(airPos).isAir()) {
+                        setTerrainSilent(level, x, roadY + dy, z, Blocks.AIR.defaultBlockState());
                     }
-                    setBlock(level, ox + dx, targetY + 1, sz, Blocks.AIR.defaultBlockState());
-                    setBlock(level, ox + dx, targetY + 2, sz, Blocks.AIR.defaultBlockState());
                 }
-            }
-            for (int dir : new int[]{-1, 1}) {
-                int sx = ox + dir * (RADIUS + step);
-                for (int dz = -2; dz <= 2; dz++) {
-                    int groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx, oz + dz) - 1;
-                    int targetY = Math.max(groundY, oy - step);
-                    if (targetY < oy) {
-                        for (int y = targetY; y >= targetY - 5; y--) {
-                            setBlock(level, sx, y, oz + dz, Blocks.COBBLESTONE.defaultBlockState());
-                        }
-                        setBlock(level, sx, targetY + 1, oz + dz, Blocks.AIR.defaultBlockState());
-                        setBlock(level, sx, targetY + 2, oz + dz, Blocks.AIR.defaultBlockState());
-                    }
+
+                BlockState deck = curb
+                        ? Blocks.BRICKS.defaultBlockState()
+                        : (((step + lat) & 1) == 0 ? Blocks.SMOOTH_SANDSTONE : Blocks.STONE_BRICKS).defaultBlockState();
+                setTerrainSilent(level, x, roadY, z, deck);
+
+                // Solid stone support underneath so approaches never float over dips
+                for (int dy = 1; dy <= 5; dy++) {
+                    setTerrainSilent(level, x, roadY - dy, z,
+                            dy <= 2 ? Blocks.COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
+                }
+
+                // Warm welcoming gateway lanterns along the curbs at steps 6 and 12
+                if (curb && (step == 6 || step == 12)) {
+                    setBlock(level, x, roadY + 1, z, Blocks.STONE_BRICK_WALL.defaultBlockState());
+                    setBlock(level, x, roadY + 2, z, Blocks.LANTERN.defaultBlockState());
                 }
             }
         }
@@ -1783,5 +2154,9 @@ public final class TwilightTownGenerator {
 
     private static void setBlock(ServerLevel level, int x, int y, int z, BlockState state) {
         level.setBlock(new BlockPos(x, y, z), state, Block.UPDATE_CLIENTS);
+    }
+
+    private static void setTerrainSilent(ServerLevel level, int x, int y, int z, BlockState state) {
+        level.setBlock(new BlockPos(x, y, z), state, SILENT_REPLACE_FLAGS);
     }
 }
